@@ -8,13 +8,13 @@ Plain HTML, CSS and a small amount of vanilla JavaScript. No build step, no fram
 
 ```
 public/                         Everything served to visitors
-  index.html                    Home page (hero, promises, services, how it works)
+  index.html                    Home page (hero, status board, promises, service bays, process)
   minecraft-hosting.html        Division 01 — Minecraft Server Hosting
   3d-printing.html              Division 02 — 3D Printing
   car-repair.html               Division 03 — Car Repair
   it-services.html              Division 04 — IT Managed Services
   assets/css/styles.css         All styles and animations (shared)
-  assets/js/main.js             Mobile menu, scroll fade-ins, footer year, contact form submit
+  assets/js/main.js             Mobile menu, scroll animations, status board, footer year, contact form
   assets/favicon.svg            Three-bar mark
 wrangler.jsonc                  Cloudflare config: serve public/ as static assets
 ```
@@ -27,21 +27,24 @@ All colors live as CSS variables at the top of `public/assets/css/styles.css`.
 
 | Token | Value | Use |
 |---|---|---|
-| `--bg` | `#F4F1EA` | Page background (warm off-white) |
-| `--surface` | `#FFFDF8` | Cards and alternate sections |
-| `--ink` | `#141414` | Headings, primary buttons |
-| `--ink2` / `--muted` | `#3B3833` / `#6B675F` | Body and secondary text |
-| `--red` | `#C8102E` | Brand accent: logo bar, headline full stops, highlights |
-| `--red-ink` | `#A30D25` | Small red text on light backgrounds |
-| `--dark` | `#121212` | Contact section, footer, featured plan |
+| `--ink` | `#0D0D0D` | Main background, header, footer |
+| `--ivory` | `#F2EEE6` | Text on dark, light sections |
+| `--red` | `#C8102E` | Brand red: buttons, contact section, promises band, featured plan |
+| `--red-on-dark` | `#FF5A68` | Small red text on black |
+| `--red-ink` | `#A30D25` | Small red text on ivory |
+| `--ok` / `--warn` | `#3DDC84` / `#F5B83D` | Status colors on the board and mock-ups |
 
-Fonts (Google Fonts): **Archivo** (condensed bold for headlines, regular width for body) and **JetBrains Mono** for the console text in the mock-ups.
+Fonts (Google Fonts): **Archivo**. Headlines use the `.display` class (weight 900, condensed to 62% width, uppercase); body text is regular width. **JetBrains Mono** is used for small labels, the status board and the console in the mock-ups.
 
-Each service is illustrated with a small HTML/CSS "product" mock-up instead of artwork: a Minecraft server panel, a 3D print job, a car inspection report and an IT status board. They are decorative (`aria-hidden`) examples. Real photos of your work can replace or sit alongside them later.
+Signature pieces:
+
+- **HQ board** (`.board`): a split-flap "departures board" of example jobs. Each row cycles through the messages in its `data-msgs` attribute (`[job, status, ok|warn|bad]`; job up to 16 characters, status up to 12). It is labelled "Example jobs".
+- **Product mock-ups** (`.ui`): a Minecraft server panel, a 3D print job, a car inspection report and an IT status board, built in HTML/CSS. They are decorative examples (`aria-hidden`), and animate in when scrolled into view.
+- **Home hero**: the four giant words are links to the four service pages.
 
 ## Motion
 
-Kept deliberately light: sections fade up as they scroll into view, cards lift on hover, and the mock-ups have a blinking console cursor and a pulsing print layer. Everything is switched off for visitors whose device has "reduce motion" turned on.
+Sections fade up as they scroll into view, mock-up rows and console lines appear one by one, print layers build up, and the board flips every few seconds. Everything is switched off for visitors whose device has "reduce motion" turned on.
 
 ## Before launch — fill in placeholders
 

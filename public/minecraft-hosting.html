@@ -7,11 +7,11 @@
 <meta name="description" content="Managed, performance-tuned Minecraft server hosting for private worlds, modded communities and networks.">
 <meta property="og:title" content="Minecraft Server Hosting — TripleJ HQ">
 <meta property="og:description" content="Managed, performance-tuned Minecraft server hosting for private worlds, modded communities and networks.">
-<meta name="theme-color" content="#F4F1EA">
+<meta name="theme-color" content="#0D0D0D">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/styles.css">
 <script>document.documentElement.classList.add('js')</script>
 <script src="assets/js/main.js" defer></script>
@@ -30,21 +30,22 @@
       <a href="car-repair.html">Car Repair</a>
       <a href="it-services.html">Managed IT</a>
     </nav>
-    <a class="btn sm header-cta" href="#contact">Get a quote</a>
+    <a class="btn sm header-cta" href="#contact">Get a quote <span class="ar" aria-hidden="true">→</span></a>
   </div>
 </header>
 
 <main id="main">
 
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-copy reveal">
-        <span class="eyebrow">Minecraft server hosting</span>
-        <h1>Minecraft servers, set up and looked after<span class="dot">.</span></h1>
-        <p class="lead">Managed, performance-tuned hosting for private worlds, modded communities and multi-server networks. We configure it, keep it updated and back it up — you keep full admin access.</p>
-        <div class="btn-row"><a class="btn" href="#mc-plans">See plans <span class="ar" aria-hidden="true">→</span></a><a class="btn ghost" href="#contact">Ask about a custom setup</a></div>
-      </div>
-      <div class="reveal d2">
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy reveal">
+          <span class="label">Minecraft server hosting</span>
+          <h1 class="display">Your world.<br>Always on.</h1>
+          <p class="lead">Managed, performance-tuned hosting for private worlds, modded communities and multi-server networks. We configure it, keep it updated and back it up — you keep full admin access.</p>
+          <div class="btn-row"><a class="btn" href="#mc-plans">See plans <span class="ar" aria-hidden="true">→</span></a><a class="btn ghost" href="#contact">Ask about a custom setup</a></div>
+        </div>
+<div class="live reveal d2">
 <div class="ui" aria-hidden="true">
   <div class="ui-bar"><span class="ui-dots"><i></i><i></i><i></i></span><span class="ui-title">survival-smp · Paper</span><span class="pill ok">Online</span></div>
   <div class="ui-stats">
@@ -53,44 +54,59 @@
     <div class="ui-stat"><span>Memory</span><b>5.1 / 8 GB</b><div class="meter"><i style="width:64%"></i></div></div>
     <div class="ui-stat"><span>Uptime</span><b>14d 6h</b></div>
   </div>
-<pre class="console"><span class="t">[09:12:04 INFO]</span> Preparing level "world"
-<span class="t">[09:12:09 INFO]</span> <span class="g">Done (5.218s)! For help, type "help"</span>
-<span class="t">[09:40:22 INFO]</span> alex_builds joined the game
-<span class="t">[10:00:00 INFO]</span> <span class="c">[Backup]</span> world snapshot saved (1.2 GB)
-<span class="t">[10:03:51 INFO]</span> mira_k joined the game
-&gt; <span class="caret"></span></pre>
+<pre class="console"><span class="ln" style="--i:0"><span class="t">[09:12:04 INFO]</span> Preparing level "world"</span><span class="ln" style="--i:1"><span class="t">[09:12:09 INFO]</span> <span class="g">Done (5.218s)! For help, type "help"</span></span><span class="ln" style="--i:2"><span class="t">[09:40:22 INFO]</span> alex_builds joined the game</span><span class="ln" style="--i:3"><span class="t">[10:00:00 INFO]</span> <span class="c">[Backup]</span> world snapshot saved (1.2 GB)</span><span class="ln" style="--i:4"><span class="t">[10:03:51 INFO]</span> mira_k joined the game</span><span class="ln" style="--i:5">&gt; <span class="caret"></span></span></pre>
   <div class="ui-actions"><span class="ui-btn">Console</span><span class="ui-btn">Files</span><span class="ui-btn">Backups</span><span class="ui-btn pri">Restart</span></div>
 </div>
+</div>
       </div>
-    </div>
-    <div class="wrap facts-wrap reveal">
-      <dl class="facts">
-        <div class="fact"><dt>Server software</dt><dd>Paper · Fabric · Forge</dd></div>
-        <div class="fact"><dt>Backups</dt><dd>Automated, scheduled</dd></div>
-        <div class="fact"><dt>Setup</dt><dd>[TIMEFRAME]</dd></div>
-        <div class="fact"><dt>Support</dt><dd>[SUPPORT HOURS]</dd></div>
+      <div class="board reveal d2" role="img" aria-label="Example status board. Server A: Survival-Smp, online 12/20; Server B: Modpack-Smp, online 7/10; Network: Network-Hub, proxy ok">
+        <div class="board-head"><b>HQ board</b><span>Example jobs</span></div>
+        <div class="board-row ok" data-msgs="[[&quot;SURVIVAL-SMP&quot;, &quot;ONLINE 12/20&quot;, &quot;ok&quot;], [&quot;SURVIVAL-SMP&quot;, &quot;BACKUP DONE&quot;, &quot;ok&quot;]]">
+          <span class="lamp" aria-hidden="true"></span>
+          <span class="board-label">Server A</span>
+          <span class="tiles job" aria-hidden="true"><span class="fl">S</span><span class="fl">U</span><span class="fl">R</span><span class="fl">V</span><span class="fl">I</span><span class="fl">V</span><span class="fl">A</span><span class="fl">L</span><span class="fl">-</span><span class="fl">S</span><span class="fl">M</span><span class="fl">P</span><span class="fl"> </span><span class="fl"> </span><span class="fl"> </span><span class="fl"> </span></span>
+          <span class="tiles status" aria-hidden="true"><span class="fl">O</span><span class="fl">N</span><span class="fl">L</span><span class="fl">I</span><span class="fl">N</span><span class="fl">E</span><span class="fl"> </span><span class="fl">1</span><span class="fl">2</span><span class="fl">/</span><span class="fl">2</span><span class="fl">0</span></span>
+        </div>
+        <div class="board-row ok" data-msgs="[[&quot;MODPACK-SMP&quot;, &quot;ONLINE 7/10&quot;, &quot;ok&quot;], [&quot;MODPACK-SMP&quot;, &quot;UPDATING&quot;, &quot;warn&quot;]]">
+          <span class="lamp" aria-hidden="true"></span>
+          <span class="board-label">Server B</span>
+          <span class="tiles job" aria-hidden="true"><span class="fl">M</span><span class="fl">O</span><span class="fl">D</span><span class="fl">P</span><span class="fl">A</span><span class="fl">C</span><span class="fl">K</span><span class="fl">-</span><span class="fl">S</span><span class="fl">M</span><span class="fl">P</span><span class="fl"> </span><span class="fl"> </span><span class="fl"> </span><span class="fl"> </span><span class="fl"> </span></span>
+          <span class="tiles status" aria-hidden="true"><span class="fl">O</span><span class="fl">N</span><span class="fl">L</span><span class="fl">I</span><span class="fl">N</span><span class="fl">E</span><span class="fl"> </span><span class="fl">7</span><span class="fl">/</span><span class="fl">1</span><span class="fl">0</span><span class="fl"> </span></span>
+        </div>
+        <div class="board-row ok" data-msgs="[[&quot;NETWORK-HUB&quot;, &quot;PROXY OK&quot;, &quot;ok&quot;], [&quot;CREATIVE-01&quot;, &quot;ONLINE 3/10&quot;, &quot;ok&quot;]]">
+          <span class="lamp" aria-hidden="true"></span>
+          <span class="board-label">Network</span>
+          <span class="tiles job" aria-hidden="true"><span class="fl">N</span><span class="fl">E</span><span class="fl">T</span><span class="fl">W</span><span class="fl">O</span><span class="fl">R</span><span class="fl">K</span><span class="fl">-</span><span class="fl">H</span><span class="fl">U</span><span class="fl">B</span><span class="fl"> </span><span class="fl"> </span><span class="fl"> </span><span class="fl"> </span><span class="fl"> </span></span>
+          <span class="tiles status" aria-hidden="true"><span class="fl">P</span><span class="fl">R</span><span class="fl">O</span><span class="fl">X</span><span class="fl">Y</span><span class="fl"> </span><span class="fl">O</span><span class="fl">K</span><span class="fl"> </span><span class="fl"> </span><span class="fl"> </span><span class="fl"> </span></span>
+        </div>
+      </div>
+      <dl class="facts reveal">
+          <div class="fact"><dt>Server software</dt><dd>Paper · Fabric · Forge</dd></div>
+          <div class="fact"><dt>Backups</dt><dd>Automated, scheduled</dd></div>
+          <div class="fact"><dt>Setup</dt><dd>[TIMEFRAME]</dd></div>
+          <div class="fact"><dt>Support</dt><dd>[SUPPORT HOURS]</dd></div>
       </dl>
     </div>
   </section>
 
-  <section class="section alt">
+  <section class="sec light">
     <div class="wrap">
-      <div class="section-head reveal">
-        <div><span class="eyebrow">Included</span><h2>With every server<span class="dot">.</span></h2></div>
+      <div class="sec-head reveal">
+        <div><span class="label">Included</span><h2 class="display">With every<br>server.</h2></div>
       </div>
-      <div class="features">
-        <div class="feature reveal"><span class="k">01</span><h3>Flexible configuration</h3><p>Vanilla, plugin-based or fully modded — and version changes that never cost you your world.</p></div>
-        <div class="feature reveal d1"><span class="k">02</span><h3>Automated backups</h3><p>Scheduled world snapshots, restored on request.</p></div>
-        <div class="feature reveal d2"><span class="k">03</span><h3>Network protection</h3><p>Firewalled hosts, whitelisting and access controls to keep your community secure.</p></div>
-        <div class="feature reveal"><span class="k">04</span><h3>Full admin access</h3><p>Web console, file management and plugin installation stay in your hands.</p></div>
+      <div class="rows">
+        <div class="row reveal"><span class="n">01</span><h3>Flexible configuration</h3><p>Vanilla, plugin-based or fully modded — and version changes that never cost you your world.</p></div>
+        <div class="row reveal"><span class="n">02</span><h3>Automated backups</h3><p>Scheduled world snapshots, restored on request.</p></div>
+        <div class="row reveal"><span class="n">03</span><h3>Network protection</h3><p>Firewalled hosts, whitelisting and access controls to keep your community secure.</p></div>
+        <div class="row reveal"><span class="n">04</span><h3>Full admin access</h3><p>Web console, file management and plugin installation stay in your hands.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="mc-plans">
+  <section class="sec dark" id="mc-plans">
     <div class="wrap">
-      <div class="section-head reveal">
-        <div><span class="eyebrow">Plans</span><h2>Pick a size<span class="dot">.</span></h2></div>
+      <div class="sec-head reveal">
+        <div><span class="label">Plans</span><h2 class="display">Pick a size.</h2></div>
         <p>Not sure which fits? Tell us about your players and mods and we’ll recommend one.</p>
       </div>
       <div class="plans">
@@ -104,7 +120,7 @@
           <div class="plan-name">Plus<span class="badge">Recommended</span></div>
           <div class="price">[$X]<small> / month</small></div>
           <ul class="ticks"><li>[X] GB memory</li><li>Up to [X] concurrent players</li><li>Modpack support</li><li>Hourly backups</li></ul>
-          <a class="btn light" href="#contact">Choose Plus</a>
+          <a class="btn ivory" href="#contact">Choose Plus</a>
         </div>
         <div class="plan reveal">
           <div class="plan-name">Network</div>
@@ -119,9 +135,9 @@
   <section class="contact" id="contact">
     <div class="wrap">
       <div class="contact-copy reveal">
-        <span class="eyebrow">Get a quote</span>
-        <h2>Tell us what you need<span class="dot">.</span></h2>
-        <p class="lead">Send a few details and we’ll reply within [TIMEFRAME] with a straight answer and next steps.</p>
+        <span class="label">Get a quote</span>
+        <h2 class="display">Let’s talk.</h2>
+        <p class="lead">Tell us what you need. We’ll reply within [TIMEFRAME] with a straight answer and a written quote.</p>
         <dl class="contact-list">
           <div><dt>Phone</dt><dd>[YOUR PHONE]</dd></div>
           <div><dt>Email</dt><dd>[YOUR EMAIL]</dd></div>
@@ -146,7 +162,7 @@
         <div class="field"><label for="tj-msg">How can we help?</label><textarea id="tj-msg" name="message" rows="4" required></textarea></div>
         <div class="form-foot">
           <p class="form-note" id="form-note" role="status"></p>
-          <button type="submit" class="btn light">Send request <span class="ar" aria-hidden="true">→</span></button>
+          <button type="submit" class="btn">Send request <span class="ar" aria-hidden="true">→</span></button>
         </div>
       </form>
     </div>
@@ -159,7 +175,7 @@
     <div class="footer-grid">
       <div class="footer-about">
         <a class="logo" href="index.html" aria-label="TripleJ HQ home"><span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>TripleJ <b>HQ</b></span></a>
-        <p>Minecraft server hosting, 3D printing, car repair and managed IT — one shop, one standard.</p>
+        <p>Minecraft server hosting, 3D printing, car repair and managed IT. One shop, one standard.</p>
       </div>
       <div>
         <h4>Services</h4>

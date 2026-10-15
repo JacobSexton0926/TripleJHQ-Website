@@ -7,11 +7,11 @@
 <meta name="description" content="Managed IT for small businesses and organizations: help desk, Microsoft 365, backup, networking and VoIP.">
 <meta property="og:title" content="Managed IT Services — TripleJ HQ">
 <meta property="og:description" content="Managed IT for small businesses and organizations: help desk, Microsoft 365, backup, networking and VoIP.">
-<meta name="theme-color" content="#F4F1EA">
+<meta name="theme-color" content="#0D0D0D">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/styles.css">
 <script>document.documentElement.classList.add('js')</script>
 <script src="assets/js/main.js" defer></script>
@@ -30,62 +30,83 @@
       <a href="car-repair.html">Car Repair</a>
       <a href="it-services.html" aria-current="page">Managed IT</a>
     </nav>
-    <a class="btn sm header-cta" href="#contact">Get a quote</a>
+    <a class="btn sm header-cta" href="#contact">Get a quote <span class="ar" aria-hidden="true">→</span></a>
   </div>
 </header>
 
 <main id="main">
 
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-copy reveal">
-        <span class="eyebrow">Managed IT services</span>
-        <h1>Business IT, managed for you<span class="dot">.</span></h1>
-        <p class="lead">Support, Microsoft 365, backup, networking and phones for small businesses and public organizations — under one predictable monthly agreement.</p>
-        <div class="btn-row"><a class="btn" href="#contact">Request an assessment <span class="ar" aria-hidden="true">→</span></a><a class="btn ghost" href="#it-plans">Plans</a></div>
-      </div>
-      <div class="reveal d2">
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy reveal">
+          <span class="label">Managed IT services</span>
+          <h1 class="display">IT that<br>just works.</h1>
+          <p class="lead">Help desk, Microsoft 365, backup, networking and phones for small businesses and public organizations — under one predictable monthly agreement.</p>
+          <div class="btn-row"><a class="btn" href="#contact">Request an assessment <span class="ar" aria-hidden="true">→</span></a><a class="btn ghost" href="#it-plans">Plans</a></div>
+        </div>
+<div class="live reveal d2">
 <div class="ui" aria-hidden="true">
   <div class="ui-bar"><span class="ui-dots"><i></i><i></i><i></i></span><span class="ui-title">Office overview</span><span class="pill ok">All systems normal</span></div>
   <ul class="ui-rows">
-    <li class="ui-row"><span class="name">Backups<small>Last run 2:00 AM · restore verified</small></span><span class="pill ok">OK</span></li>
-    <li class="ui-row"><span class="name">Updates<small>24 of 24 devices patched</small></span><span class="pill ok">OK</span></li>
-    <li class="ui-row"><span class="name">Microsoft 365<small>MFA on for 18 of 18 users</small></span><span class="pill ok">OK</span></li>
-    <li class="ui-row"><span class="name">Firewall<small>Online · no alerts</small></span><span class="pill ok">OK</span></li>
-    <li class="ui-row"><span class="name">Help desk<small>Printer offline, 2nd floor</small></span><span class="pill warn">In progress</span></li>
+    <li class="ui-row" style="--i:0"><span class="name">Backups<small>Last run 2:00 AM · restore verified</small></span><span class="pill ok">OK</span></li>
+    <li class="ui-row" style="--i:1"><span class="name">Updates<small>24 of 24 devices patched</small></span><span class="pill ok">OK</span></li>
+    <li class="ui-row" style="--i:2"><span class="name">Microsoft 365<small>MFA on for 18 of 18 users</small></span><span class="pill ok">OK</span></li>
+    <li class="ui-row" style="--i:3"><span class="name">Firewall<small>Online · no alerts</small></span><span class="pill ok">OK</span></li>
+    <li class="ui-row" style="--i:4"><span class="name">Help desk<small>Printer offline, 2nd floor</small></span><span class="pill warn">In progress</span></li>
   </ul>
 </div>
+</div>
       </div>
-    </div>
-    <div class="wrap facts-wrap reveal">
-      <dl class="facts">
-        <div class="fact"><dt>Support</dt><dd>Remote and on-site</dd></div>
-        <div class="fact"><dt>Response time</dt><dd>[SLA]</dd></div>
-        <div class="fact"><dt>Billing</dt><dd>Per user, monthly</dd></div>
-        <div class="fact"><dt>Coverage</dt><dd>[SERVICE AREA]</dd></div>
+      <div class="board reveal d2" role="img" aria-label="Example status board. Network: Office Lan, all normal; Backups: Nightly 02:00, verified; Help desk: Printer 2Nd Fl, in progress">
+        <div class="board-head"><b>HQ board</b><span>Example jobs</span></div>
+        <div class="board-row ok" data-msgs="[[&quot;OFFICE LAN&quot;, &quot;ALL NORMAL&quot;, &quot;ok&quot;], [&quot;FIREWALL&quot;, &quot;NO ALERTS&quot;, &quot;ok&quot;]]">
+          <span class="lamp" aria-hidden="true"></span>
+          <span class="board-label">Network</span>
+          <span class="tiles job" aria-hidden="true"><span class="fl">O</span><span class="fl">F</span><span class="fl">F</span><span class="fl">I</span><span class="fl">C</span><span class="fl">E</span><span class="fl"> </span><span class="fl">L</span><span class="fl">A</span><span class="fl">N</span><span class="fl"> </span><span class="fl"> </span><span class="fl"> </span><span class="fl"> </span><span class="fl"> </span><span class="fl"> </span></span>
+          <span class="tiles status" aria-hidden="true"><span class="fl">A</span><span class="fl">L</span><span class="fl">L</span><span class="fl"> </span><span class="fl">N</span><span class="fl">O</span><span class="fl">R</span><span class="fl">M</span><span class="fl">A</span><span class="fl">L</span><span class="fl"> </span><span class="fl"> </span></span>
+        </div>
+        <div class="board-row ok" data-msgs="[[&quot;NIGHTLY 02:00&quot;, &quot;VERIFIED&quot;, &quot;ok&quot;], [&quot;RESTORE TEST&quot;, &quot;PASSED&quot;, &quot;ok&quot;]]">
+          <span class="lamp" aria-hidden="true"></span>
+          <span class="board-label">Backups</span>
+          <span class="tiles job" aria-hidden="true"><span class="fl">N</span><span class="fl">I</span><span class="fl">G</span><span class="fl">H</span><span class="fl">T</span><span class="fl">L</span><span class="fl">Y</span><span class="fl"> </span><span class="fl">0</span><span class="fl">2</span><span class="fl">:</span><span class="fl">0</span><span class="fl">0</span><span class="fl"> </span><span class="fl"> </span><span class="fl"> </span></span>
+          <span class="tiles status" aria-hidden="true"><span class="fl">V</span><span class="fl">E</span><span class="fl">R</span><span class="fl">I</span><span class="fl">F</span><span class="fl">I</span><span class="fl">E</span><span class="fl">D</span><span class="fl"> </span><span class="fl"> </span><span class="fl"> </span><span class="fl"> </span></span>
+        </div>
+        <div class="board-row warn" data-msgs="[[&quot;PRINTER 2ND FL&quot;, &quot;IN PROGRESS&quot;, &quot;warn&quot;], [&quot;PRINTER 2ND FL&quot;, &quot;RESOLVED&quot;, &quot;ok&quot;]]">
+          <span class="lamp" aria-hidden="true"></span>
+          <span class="board-label">Help desk</span>
+          <span class="tiles job" aria-hidden="true"><span class="fl">P</span><span class="fl">R</span><span class="fl">I</span><span class="fl">N</span><span class="fl">T</span><span class="fl">E</span><span class="fl">R</span><span class="fl"> </span><span class="fl">2</span><span class="fl">N</span><span class="fl">D</span><span class="fl"> </span><span class="fl">F</span><span class="fl">L</span><span class="fl"> </span><span class="fl"> </span></span>
+          <span class="tiles status" aria-hidden="true"><span class="fl">I</span><span class="fl">N</span><span class="fl"> </span><span class="fl">P</span><span class="fl">R</span><span class="fl">O</span><span class="fl">G</span><span class="fl">R</span><span class="fl">E</span><span class="fl">S</span><span class="fl">S</span><span class="fl"> </span></span>
+        </div>
+      </div>
+      <dl class="facts reveal">
+          <div class="fact"><dt>Support</dt><dd>Remote and on-site</dd></div>
+          <div class="fact"><dt>Response time</dt><dd>[SLA]</dd></div>
+          <div class="fact"><dt>Billing</dt><dd>Per user, monthly</dd></div>
+          <div class="fact"><dt>Coverage</dt><dd>[SERVICE AREA]</dd></div>
       </dl>
     </div>
   </section>
 
-  <section class="section alt">
+  <section class="sec light">
     <div class="wrap">
-      <div class="section-head reveal">
-        <div><span class="eyebrow">Capabilities</span><h2>Everything your office runs on<span class="dot">.</span></h2></div>
+      <div class="sec-head reveal">
+        <div><span class="label">Capabilities</span><h2 class="display">Everything your<br>office runs on.</h2></div>
       </div>
-      <div class="features">
-        <div class="feature reveal"><span class="k">01</span><h3>Help desk</h3><p>Fast remote and on-site help for your people and equipment.</p></div>
-        <div class="feature reveal d1"><span class="k">02</span><h3>Microsoft 365</h3><p>Exchange Online, Teams, licensing, security policy and onboarding/offboarding.</p></div>
-        <div class="feature reveal d2"><span class="k">03</span><h3>Backup and recovery</h3><p>Monitored backups of servers, workstations and files, with routine restore tests.</p></div>
-        <div class="feature reveal"><span class="k">04</span><h3>Network and security</h3><p>Firewall, switching and Wi-Fi management alongside endpoint protection.</p></div>
-        <div class="feature reveal d1"><span class="k">05</span><h3>VoIP phones</h3><p>Business phone system setup and ongoing administration.</p></div>
+      <div class="rows">
+        <div class="row reveal"><span class="n">01</span><h3>Help desk</h3><p>Remote and on-site help for your people and equipment.</p></div>
+        <div class="row reveal"><span class="n">02</span><h3>Microsoft 365</h3><p>Exchange Online, Teams, licensing, security policy and onboarding/offboarding.</p></div>
+        <div class="row reveal"><span class="n">03</span><h3>Backup and recovery</h3><p>Monitored backups of servers, workstations and files, with routine restore tests.</p></div>
+        <div class="row reveal"><span class="n">04</span><h3>Network and security</h3><p>Firewall, switching and Wi-Fi management alongside endpoint protection.</p></div>
+        <div class="row reveal"><span class="n">05</span><h3>VoIP phones</h3><p>Business phone system setup and ongoing administration.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="it-plans">
+  <section class="sec dark" id="it-plans">
     <div class="wrap">
-      <div class="section-head reveal">
-        <div><span class="eyebrow">Plans</span><h2>Priced per user<span class="dot">.</span></h2></div>
+      <div class="sec-head reveal">
+        <div><span class="label">Plans</span><h2 class="display">Priced per user.</h2></div>
         <p>Start with an assessment and we’ll recommend the right level.</p>
       </div>
       <div class="plans">
@@ -99,7 +120,7 @@
           <div class="plan-name">Professional<span class="badge">Recommended</span></div>
           <div class="price">[$X]<small> / user / mo</small></div>
           <ul class="ticks"><li>Everything in Essentials</li><li>Microsoft 365 administration</li><li>Managed backup</li><li>On-site support</li></ul>
-          <a class="btn light" href="#contact">Choose Professional</a>
+          <a class="btn ivory" href="#contact">Choose Professional</a>
         </div>
         <div class="plan reveal">
           <div class="plan-name">Enterprise</div>
@@ -114,9 +135,9 @@
   <section class="contact" id="contact">
     <div class="wrap">
       <div class="contact-copy reveal">
-        <span class="eyebrow">Get a quote</span>
-        <h2>Tell us what you need<span class="dot">.</span></h2>
-        <p class="lead">Send a few details and we’ll reply within [TIMEFRAME] with a straight answer and next steps.</p>
+        <span class="label">Get a quote</span>
+        <h2 class="display">Let’s talk.</h2>
+        <p class="lead">Tell us what you need. We’ll reply within [TIMEFRAME] with a straight answer and a written quote.</p>
         <dl class="contact-list">
           <div><dt>Phone</dt><dd>[YOUR PHONE]</dd></div>
           <div><dt>Email</dt><dd>[YOUR EMAIL]</dd></div>
@@ -141,7 +162,7 @@
         <div class="field"><label for="tj-msg">How can we help?</label><textarea id="tj-msg" name="message" rows="4" required></textarea></div>
         <div class="form-foot">
           <p class="form-note" id="form-note" role="status"></p>
-          <button type="submit" class="btn light">Send request <span class="ar" aria-hidden="true">→</span></button>
+          <button type="submit" class="btn">Send request <span class="ar" aria-hidden="true">→</span></button>
         </div>
       </form>
     </div>
@@ -154,7 +175,7 @@
     <div class="footer-grid">
       <div class="footer-about">
         <a class="logo" href="index.html" aria-label="TripleJ HQ home"><span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>TripleJ <b>HQ</b></span></a>
-        <p>Minecraft server hosting, 3D printing, car repair and managed IT — one shop, one standard.</p>
+        <p>Minecraft server hosting, 3D printing, car repair and managed IT. One shop, one standard.</p>
       </div>
       <div>
         <h4>Services</h4>
