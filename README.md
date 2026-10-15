@@ -2,20 +2,21 @@
 
 Static marketing site for **TripleJ HQ**: Minecraft Server Hosting, 3D Printing, Car Repair and IT Managed Services.
 
-Plain HTML, CSS and a small amount of vanilla JavaScript. No build step, no framework. It runs as-is on GitHub Pages, Netlify, Cloudflare Pages or any web host.
+Plain HTML, CSS and a small amount of vanilla JavaScript. No build step, no framework. It is deployed with Cloudflare Workers (static assets); the site itself is in `public/` and runs as-is on any web host.
 
 ## Structure
 
 ```
-index.html               Overview / home page (hero, showreel, division gallery, process, manifesto)
-minecraft-hosting.html   Division 01 — Minecraft Server Hosting
-3d-printing.html         Division 02 — 3D Printing
-car-repair.html          Division 03 — Car Repair
-it-services.html         Division 04 — IT Managed Services
-assets/css/styles.css    All styles and animations (shared)
-assets/js/main.js        Showreel play/pause, footer year, contact form submit
-assets/favicon.svg       Three-bar mark
-.nojekyll                Tells GitHub Pages to serve files as-is
+public/                         Everything served to visitors
+  index.html                    Overview / home page (hero, showreel, division gallery, process, manifesto)
+  minecraft-hosting.html        Division 01 — Minecraft Server Hosting
+  3d-printing.html              Division 02 — 3D Printing
+  car-repair.html               Division 03 — Car Repair
+  it-services.html              Division 04 — IT Managed Services
+  assets/css/styles.css         All styles and animations (shared)
+  assets/js/main.js             Showreel play/pause, footer year, contact form submit
+  assets/favicon.svg            Three-bar mark
+wrangler.jsonc                  Cloudflare config: serve public/ as static assets
 ```
 
 Every page shares the same header, contact section and footer. If you change one, change all five.
@@ -57,13 +58,15 @@ Search the project for `[` to find every placeholder:
 
 The form posts to `https://formspree.io/f/YOUR_FORM_ID`. Create a free form at formspree.io and replace `YOUR_FORM_ID` in **all five** HTML files. Until then, the form shows a "not connected" message instead of submitting.
 
-## Deploy on GitHub Pages
+## Deploy on Cloudflare
 
-1. Push these files to the root of a GitHub repository.
-2. In the repository, go to **Settings → Pages**.
-3. Under **Source**, choose **Deploy from a branch**, then branch `main` and folder `/ (root)`.
-4. The site goes live at `https://<username>.github.io/<repo>/`.
-5. Optional: to use a custom domain, add it under Settings → Pages and point your DNS at GitHub.
+The repo is connected to the Cloudflare Workers project `triplejhq-website`. Every push builds and deploys automatically:
+
+- Build command: none
+- Deploy command: `npx wrangler deploy`
+- `wrangler.jsonc` tells Cloudflare to serve only the `public/` folder.
+
+The live site is at the project's `*.workers.dev` address, shown in the Cloudflare dashboard. A custom domain can be added there under **Settings → Domains & Routes**.
 
 ## Prompt for Claude Code
 
