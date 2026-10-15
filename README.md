@@ -8,43 +8,40 @@ Plain HTML, CSS and a small amount of vanilla JavaScript. No build step, no fram
 
 ```
 public/                         Everything served to visitors
-  index.html                    Overview / home page (hero, showreel, division gallery, process, manifesto)
+  index.html                    Home page (hero, promises, services, how it works)
   minecraft-hosting.html        Division 01 — Minecraft Server Hosting
   3d-printing.html              Division 02 — 3D Printing
   car-repair.html               Division 03 — Car Repair
   it-services.html              Division 04 — IT Managed Services
   assets/css/styles.css         All styles and animations (shared)
-  assets/js/main.js             Showreel play/pause, footer year, contact form submit
+  assets/js/main.js             Mobile menu, scroll fade-ins, footer year, contact form submit
   assets/favicon.svg            Three-bar mark
 wrangler.jsonc                  Cloudflare config: serve public/ as static assets
 ```
 
-Every page shares the same header, contact section and footer. If you change one, change all five.
+Every page shares the same header, contact section and footer. If you change one, change all five. On phones the navigation collapses into a Menu button.
 
 ## Design system
 
+All colors live as CSS variables at the top of `public/assets/css/styles.css`.
+
 | Token | Value | Use |
 |---|---|---|
-| Ink | `#0B0B0B` | Page background |
-| Ivory | `#EDE9E1` | Primary text, light sections |
-| Red | `#C8102E` | Accent fills, rules, curtain |
-| Red (text on dark) | `#E5484D` | Small red text on black |
-| Red (text on light) | `#9A0E23` | Small red text on ivory |
-| Muted | `#9C978E` | Secondary text |
-| Line | `#2A2A2A` | Hairlines and borders |
+| `--bg` | `#F4F1EA` | Page background (warm off-white) |
+| `--surface` | `#FFFDF8` | Cards and alternate sections |
+| `--ink` | `#141414` | Headings, primary buttons |
+| `--ink2` / `--muted` | `#3B3833` / `#6B675F` | Body and secondary text |
+| `--red` | `#C8102E` | Brand accent: logo bar, headline full stops, highlights |
+| `--red-ink` | `#A30D25` | Small red text on light backgrounds |
+| `--dark` | `#121212` | Contact section, footer, featured plan |
 
-Fonts (Google Fonts): **Instrument Serif** for display, **Hanken Grotesk** for body, **IBM Plex Mono** for labels.
+Fonts (Google Fonts): **Archivo** (condensed bold for headlines, regular width for body) and **JetBrains Mono** for the console text in the mock-ups.
+
+Each service is illustrated with a small HTML/CSS "product" mock-up instead of artwork: a Minecraft server panel, a 3D print job, a car inspection report and an IT status board. They are decorative (`aria-hidden`) examples. Real photos of your work can replace or sit alongside them later.
 
 ## Motion
 
-All animation is CSS. Every effect is switched off for visitors whose device has "reduce motion" turned on.
-
-- Page curtain (black, then red) wipes up on every page load.
-- Headlines rise line by line. Content fades up as it scrolls into view.
-- Home showreel: a 16-second, 4-scene loop with story-style progress bars and a play/pause button.
-- Home "divisions" gallery scrolls horizontally as the page scrolls down. This uses CSS scroll-driven animations (Chrome/Edge). Other browsers fall back to a swipeable row.
-- Scroll progress bar under the header (Chrome/Edge).
-- Animated SVG artwork for each division.
+Kept deliberately light: sections fade up as they scroll into view, cards lift on hover, and the mock-ups have a blinking console cursor and a pulsing print layer. Everything is switched off for visitors whose device has "reduce motion" turned on.
 
 ## Before launch — fill in placeholders
 

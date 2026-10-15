@@ -7,161 +7,184 @@
 <meta name="description" content="Managed, performance-tuned Minecraft server hosting for private worlds, modded communities and networks.">
 <meta property="og:title" content="Minecraft Server Hosting — TripleJ HQ">
 <meta property="og:description" content="Managed, performance-tuned Minecraft server hosting for private worlds, modded communities and networks.">
-<meta name="theme-color" content="#0B0B0B">
+<meta name="theme-color" content="#F4F1EA">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Hanken+Grotesk:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/styles.css">
+<script>document.documentElement.classList.add('js')</script>
 <script src="assets/js/main.js" defer></script>
 </head>
 <body>
-<a href="#main" class="label" style="position:absolute;left:-9999px;top:0" onfocus="this.style.left='16px'" onblur="this.style.left='-9999px'">Skip to content</a>
-<div class="tj" style="min-height: 100vh; display: flex; flex-direction: column">
+<a class="skip" href="#main">Skip to content</a>
 
-  <svg class="grain" aria-hidden="true"><filter id="tjgrain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"></feTurbulence></filter><rect width="100%" height="100%" filter="url(#tjgrain)"></rect></svg>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="TripleJ HQ home"><span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>TripleJ <b>HQ</b></span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
+    <nav class="nav" id="site-nav" aria-label="Primary">
+      <a href="index.html">Overview</a>
+      <a href="minecraft-hosting.html" aria-current="page">Server Hosting</a>
+      <a href="3d-printing.html">3D Printing</a>
+      <a href="car-repair.html">Car Repair</a>
+      <a href="it-services.html">Managed IT</a>
+    </nav>
+    <a class="btn sm header-cta" href="#contact">Get a quote</a>
+  </div>
+</header>
 
-  <header style="position: sticky; top: 0; z-index: 30; background: rgba(11,11,11,0.82); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid #1F1F1F">
-    <div class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap">
-      <a href="index.html" aria-label="TripleJ HQ home" style="appearance: none; background: transparent; border: 0; padding: 0; cursor: pointer; display: flex; align-items: center; gap: 14px; min-height: 76px; color: #EDE9E1">
-        <span aria-hidden="true" style="display: flex; gap: 3px">
-          <span style="width: 3px; height: 24px; background: #EDE9E1"></span>
-          <span style="width: 3px; height: 24px; background: #EDE9E1"></span>
-          <span style="width: 3px; height: 24px; background: #C8102E"></span>
-        </span>
-        <span class="serif" style="font-size: 28px; line-height: 1">TripleJ <span class="it red">HQ</span></span>
-      </a>
-      <nav aria-label="Primary" style="display: flex; gap: 36px; overflow-x: auto; max-width: 100%">
-        <a class="tab" href="index.html">Overview</a>
-          <a class="tab on" href="minecraft-hosting.html" aria-current="page">Server Hosting</a>
-          <a class="tab" href="3d-printing.html">3D Printing</a>
-          <a class="tab" href="car-repair.html">Car Repair</a>
-          <a class="tab" href="it-services.html">Managed IT</a>
-      </nav>
-      <a class="btn" href="#contact" style="min-height: 44px; padding: 0 22px; font-size: 14px">Inquire <span class="ar">→</span></a>
+<main id="main">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy reveal">
+        <span class="eyebrow">Minecraft server hosting</span>
+        <h1>Minecraft servers, set up and looked after<span class="dot">.</span></h1>
+        <p class="lead">Managed, performance-tuned hosting for private worlds, modded communities and multi-server networks. We configure it, keep it updated and back it up — you keep full admin access.</p>
+        <div class="btn-row"><a class="btn" href="#mc-plans">See plans <span class="ar" aria-hidden="true">→</span></a><a class="btn ghost" href="#contact">Ask about a custom setup</a></div>
+      </div>
+      <div class="reveal d2">
+<div class="ui" aria-hidden="true">
+  <div class="ui-bar"><span class="ui-dots"><i></i><i></i><i></i></span><span class="ui-title">survival-smp · Paper</span><span class="pill ok">Online</span></div>
+  <div class="ui-stats">
+    <div class="ui-stat"><span>Players</span><b>12 / 20</b></div>
+    <div class="ui-stat"><span>TPS</span><b>20.0</b></div>
+    <div class="ui-stat"><span>Memory</span><b>5.1 / 8 GB</b><div class="meter"><i style="width:64%"></i></div></div>
+    <div class="ui-stat"><span>Uptime</span><b>14d 6h</b></div>
+  </div>
+<pre class="console"><span class="t">[09:12:04 INFO]</span> Preparing level "world"
+<span class="t">[09:12:09 INFO]</span> <span class="g">Done (5.218s)! For help, type "help"</span>
+<span class="t">[09:40:22 INFO]</span> alex_builds joined the game
+<span class="t">[10:00:00 INFO]</span> <span class="c">[Backup]</span> world snapshot saved (1.2 GB)
+<span class="t">[10:03:51 INFO]</span> mira_k joined the game
+&gt; <span class="caret"></span></pre>
+  <div class="ui-actions"><span class="ui-btn">Console</span><span class="ui-btn">Files</span><span class="ui-btn">Backups</span><span class="ui-btn pri">Restart</span></div>
+</div>
+      </div>
     </div>
-    <div class="prog" aria-hidden="true"></div>
-  </header>
-
-  <main id="main" style="flex: 1">
-    <div class="curtain" aria-hidden="true"><div class="c1"></div><div class="c2"><i></i><i style="animation-delay: .06s"></i><i style="animation-delay: .12s"></i></div></div>
-    <section style="padding: 104px 0 112px">
-      <div class="wrap" style="display: flex; flex-wrap: wrap; gap: 72px; align-items: center">
-        <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 32px">
-          <div class="label fade" style="color: #9C978E; animation-delay: .8s">Division <span class="red">01</span> / Minecraft Server Hosting</div>
-          <h1 class="serif" style="margin: 0; font-size: clamp(64px, 9vw, 150px); line-height: 0.9">
-            <span class="ln"><span style="animation-delay: .7s">Worlds,</span></span>
-            <span class="ln"><span class="it red" style="animation-delay: .85s">kept alive.</span></span>
-          </h1>
-          <p class="fade" style="margin: 0; max-width: 560px; font-size: 19px; line-height: 1.65; color: #B8B3AA; animation-delay: 1.1s">Managed, performance-tuned hosting for private worlds, modded communities and multi-server networks. Configured, maintained and backed up on your behalf.</p>
-          <div class="fade" style="display: flex; gap: 14px; flex-wrap: wrap; animation-delay: 1.25s"><a class="btn" href="#mc-plans">View plans <span class="ar">→</span></a><a class="btn line" href="#contact">Discuss a custom build</a></div>
-        </div>
-        <div class="frame fade" style="flex: 1 1 360px; max-width: 460px; animation-delay: 1s" aria-hidden="true">
-          <span class="tk" style="top: -1px; left: -1px; border-width: 2px 0 0 2px"></span><span class="tk" style="top: -1px; right: -1px; border-width: 2px 2px 0 0"></span><span class="tk" style="bottom: -1px; left: -1px; border-width: 0 0 2px 2px"></span><span class="tk" style="bottom: -1px; right: -1px; border-width: 0 2px 2px 0"></span>
-          <svg viewBox="0 0 200 200" fill="none" stroke="#EDE9E1" stroke-width="1" style="width: 100%; height: 100%; overflow: visible">
-            <g class="bob"><path d="M100 52 L148 80 L100 108 L52 80 Z" fill="#C8102E" stroke="#C8102E"></path><path d="M52 80 L100 108 L100 164 L52 136 Z" fill="#141414"></path><path d="M148 80 L100 108 L100 164 L148 136 Z" fill="#1E1E1E"></path><path d="M68 89.3 V145.3 M84 98.7 V154.7 M52 98.7 L100 126.7 M52 117.3 L100 145.3" stroke="#3A3A3A"></path><path d="M132 89.3 V145.3 M116 98.7 V154.7 M148 98.7 L100 126.7 M148 117.3 L100 145.3" stroke="#3A3A3A"></path></g>
-            <g transform="translate(150 10) scale(0.28)"><g class="bob" style="animation-delay: -1.5s"><path d="M100 40 L152 70 L100 100 L48 70 Z" fill="#EDE9E1"></path><path d="M48 70 L100 100 L100 160 L48 130 Z" stroke-width="4"></path><path d="M152 70 L100 100 L100 160 L152 130 Z" stroke-width="4"></path></g></g>
-            <g transform="translate(-6 128) scale(0.22)"><g class="bob" style="animation-delay: -3s"><path d="M100 40 L152 70 L100 100 L48 70 Z" fill="#C8102E" stroke="#C8102E"></path><path d="M48 70 L100 100 L100 160 L48 130 Z" stroke-width="4"></path><path d="M152 70 L100 100 L100 160 L152 130 Z" stroke-width="4"></path></g></g>
-          </svg>
-        </div>
-      </div>
-      <div class="wrap" style="margin-top: 88px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0 40px">
-        <div class="fact rv"><span class="label muted">Server software</span><span class="serif" style="font-size: 26px">Paper · Fabric · Forge</span></div>
-        <div class="fact rv"><span class="label muted">Backups</span><span class="serif" style="font-size: 26px">Automated, scheduled</span></div>
-        <div class="fact rv"><span class="label muted">Setup</span><span class="serif" style="font-size: 26px">[TIMEFRAME]</span></div>
-        <div class="fact rv"><span class="label muted">Support</span><span class="serif" style="font-size: 26px">[SUPPORT HOURS]</span></div>
-      </div>
-    </section>
-    <section style="padding: 40px 0 120px">
-      <div class="wrap">
-        <h2 class="serif rv" style="margin: 0 0 48px; font-size: clamp(40px, 5vw, 72px)">Included with <span class="it">every</span> server</h2>
-        <div class="srow rv"><span class="label red">i.</span><h3 class="serif" style="margin: 0; font-size: 34px">Flexible configuration</h3><p class="muted" style="margin: 0; font-size: 16px; line-height: 1.65">Vanilla, plugin-based or fully modded environments, with version changes that never cost you your world.</p></div>
-        <div class="srow rv"><span class="label red">ii.</span><h3 class="serif" style="margin: 0; font-size: 34px">Automated backups</h3><p class="muted" style="margin: 0; font-size: 16px; line-height: 1.65">Scheduled world snapshots, restored on request.</p></div>
-        <div class="srow rv"><span class="label red">iii.</span><h3 class="serif" style="margin: 0; font-size: 34px">Network protection</h3><p class="muted" style="margin: 0; font-size: 16px; line-height: 1.65">Firewalled hosts, whitelisting and access controls to keep your community secure.</p></div>
-        <div class="srow rv" style="border-bottom: 1px solid #2A2A2A"><span class="label red">iv.</span><h3 class="serif" style="margin: 0; font-size: 34px">Full administrative access</h3><p class="muted" style="margin: 0; font-size: 16px; line-height: 1.65">Web console, file management and plugin installation remain in your hands.</p></div>
-      </div>
-    </section>
-    <section id="mc-plans" style="padding: 0 0 140px">
-      <div class="wrap" style="display: flex; flex-direction: column; gap: 48px">
-        <h2 class="serif rv" style="margin: 0; font-size: clamp(40px, 5vw, 72px)">Plans</h2>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px">
-          <div class="plan rv"><div class="label muted">Standard</div><div class="serif" style="font-size: 64px; line-height: 1">[$X]<span class="muted" style="font-size: 18px; font-family: 'Hanken Grotesk', sans-serif"> / month</span></div><ul><li>[X] GB memory</li><li>Up to [X] concurrent players</li><li>Vanilla and plugin servers</li><li>Daily backups</li></ul><a class="btn line" href="#contact" style="margin-top: auto">Select</a></div>
-          <div class="plan feat rv"><div class="label" style="color: #9A0E23">Recommended</div><div class="serif" style="font-size: 64px; line-height: 1">[$X]<span class="muted" style="font-size: 18px; font-family: 'Hanken Grotesk', sans-serif"> / month</span></div><ul><li>[X] GB memory</li><li>Up to [X] concurrent players</li><li>Modpack support</li><li>Hourly backups</li></ul><a class="btn dark" href="#contact" style="margin-top: auto">Select <span class="ar">→</span></a></div>
-          <div class="plan rv"><div class="label muted">Network</div><div class="serif" style="font-size: 64px; line-height: 1">[$X]<span class="muted" style="font-size: 18px; font-family: 'Hanken Grotesk', sans-serif"> / month</span></div><ul><li>Multiple linked servers</li><li>Velocity or BungeeCord proxy</li><li>Custom domain</li><li>Priority support</li></ul><a class="btn line" href="#contact" style="margin-top: auto">Select</a></div>
-        </div>
-      </div>
-    </section>
-
-  <!-- ===================== CONTACT ===================== -->
-  <section id="contact" style="position: relative; background: #EDE9E1; color: #0B0B0B; padding: 150px 0 140px">
-    <div class="seal" aria-hidden="true">
-      <svg class="spin-slow" viewBox="0 0 200 200" style="width: 100%; height: 100%; overflow: visible">
-        <circle cx="100" cy="100" r="98" fill="#0B0B0B"></circle>
-        <defs><path id="tjring" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"></path></defs>
-        <text style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 3px; fill: #EDE9E1; text-transform: uppercase"><textPath href="#tjring">TripleJ HQ · Four Disciplines · One Standard · </textPath></text>
-      </svg>
-      <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 4px"><span style="width: 4px; height: 30px; background: #EDE9E1"></span><span style="width: 4px; height: 30px; background: #EDE9E1"></span><span style="width: 4px; height: 30px; background: #C8102E"></span></div>
+    <div class="wrap facts-wrap reveal">
+      <dl class="facts">
+        <div class="fact"><dt>Server software</dt><dd>Paper · Fabric · Forge</dd></div>
+        <div class="fact"><dt>Backups</dt><dd>Automated, scheduled</dd></div>
+        <div class="fact"><dt>Setup</dt><dd>[TIMEFRAME]</dd></div>
+        <div class="fact"><dt>Support</dt><dd>[SUPPORT HOURS]</dd></div>
+      </dl>
     </div>
-    <div class="wrap" style="display: flex; flex-wrap: wrap; gap: 88px; align-items: flex-start">
-      <div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
-        <div class="label rv" style="color: #9A0E23">Contact</div>
-        <h2 class="serif rv" style="margin: 0; font-size: clamp(64px, 9vw, 140px); line-height: 0.9">Let's <span class="it" style="color: #9A0E23">begin.</span></h2>
-        <p class="rv" style="margin: 0; max-width: 420px; font-size: 18px; line-height: 1.65; color: #3A3732">Share a few details and a member of our team will respond within [TIMEFRAME].</p>
-        <dl class="rv" style="margin: 12px 0 0; display: flex; flex-direction: column; gap: 20px">
-          <div><dt class="label" style="color: #6B675F; font-size: 11px">Telephone</dt><dd class="serif" style="margin: 6px 0 0; font-size: 26px">[YOUR PHONE]</dd></div>
-          <div><dt class="label" style="color: #6B675F; font-size: 11px">Email</dt><dd class="serif" style="margin: 6px 0 0; font-size: 26px">[YOUR EMAIL]</dd></div>
-          <div><dt class="label" style="color: #6B675F; font-size: 11px">Address</dt><dd class="serif" style="margin: 6px 0 0; font-size: 26px">[YOUR ADDRESS]</dd></div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div><span class="eyebrow">Included</span><h2>With every server<span class="dot">.</span></h2></div>
+      </div>
+      <div class="features">
+        <div class="feature reveal"><span class="k">01</span><h3>Flexible configuration</h3><p>Vanilla, plugin-based or fully modded — and version changes that never cost you your world.</p></div>
+        <div class="feature reveal d1"><span class="k">02</span><h3>Automated backups</h3><p>Scheduled world snapshots, restored on request.</p></div>
+        <div class="feature reveal d2"><span class="k">03</span><h3>Network protection</h3><p>Firewalled hosts, whitelisting and access controls to keep your community secure.</p></div>
+        <div class="feature reveal"><span class="k">04</span><h3>Full admin access</h3><p>Web console, file management and plugin installation stay in your hands.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="mc-plans">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div><span class="eyebrow">Plans</span><h2>Pick a size<span class="dot">.</span></h2></div>
+        <p>Not sure which fits? Tell us about your players and mods and we’ll recommend one.</p>
+      </div>
+      <div class="plans">
+        <div class="plan reveal">
+          <div class="plan-name">Standard</div>
+          <div class="price">[$X]<small> / month</small></div>
+          <ul class="ticks"><li>[X] GB memory</li><li>Up to [X] concurrent players</li><li>Vanilla and plugin servers</li><li>Daily backups</li></ul>
+          <a class="btn ghost" href="#contact">Choose Standard</a>
+        </div>
+        <div class="plan feat reveal">
+          <div class="plan-name">Plus<span class="badge">Recommended</span></div>
+          <div class="price">[$X]<small> / month</small></div>
+          <ul class="ticks"><li>[X] GB memory</li><li>Up to [X] concurrent players</li><li>Modpack support</li><li>Hourly backups</li></ul>
+          <a class="btn light" href="#contact">Choose Plus</a>
+        </div>
+        <div class="plan reveal">
+          <div class="plan-name">Network</div>
+          <div class="price">[$X]<small> / month</small></div>
+          <ul class="ticks"><li>Multiple linked servers</li><li>Velocity or BungeeCord proxy</li><li>Custom domain</li><li>Priority support</li></ul>
+          <a class="btn ghost" href="#contact">Choose Network</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="contact-copy reveal">
+        <span class="eyebrow">Get a quote</span>
+        <h2>Tell us what you need<span class="dot">.</span></h2>
+        <p class="lead">Send a few details and we’ll reply within [TIMEFRAME] with a straight answer and next steps.</p>
+        <dl class="contact-list">
+          <div><dt>Phone</dt><dd>[YOUR PHONE]</dd></div>
+          <div><dt>Email</dt><dd>[YOUR EMAIL]</dd></div>
+          <div><dt>Address</dt><dd>[YOUR ADDRESS]</dd></div>
         </dl>
       </div>
-      <form class="rv" id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" style="flex: 1.4 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 36px">
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 36px">
+      <form class="form reveal d1" id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <div class="form-grid">
           <div class="field"><label for="tj-name">Full name</label><input id="tj-name" name="name" type="text" autocomplete="name" required></div>
-          <div class="field"><label for="tj-org">Organization (optional)</label><input id="tj-org" name="organization" type="text"></div>
+          <div class="field"><label for="tj-org">Organization (optional)</label><input id="tj-org" name="organization" type="text" autocomplete="organization"></div>
           <div class="field"><label for="tj-email">Email</label><input id="tj-email" name="email" type="email" autocomplete="email" required></div>
-          <div class="field"><label for="tj-phone">Telephone</label><input id="tj-phone" name="phone" type="tel"></div>
+          <div class="field"><label for="tj-phone">Phone</label><input id="tj-phone" name="phone" type="tel" autocomplete="tel"></div>
         </div>
-        <div class="field"><label for="tj-svc">Division</label>
+        <div class="field"><label for="tj-svc">Service</label>
           <select id="tj-svc" name="division">
-            <option value="mc" selected>Minecraft Server Hosting</option>
-            <option value="p3">3D Printing</option>
-            <option value="car">Car Repair</option>
-            <option value="it">IT Managed Services</option>
+              <option value="mc" selected>Minecraft Server Hosting</option>
+              <option value="p3">3D Printing</option>
+              <option value="car">Car Repair</option>
+              <option value="it">IT Managed Services</option>
           </select>
         </div>
-        <div class="field"><label for="tj-msg">How can we help?</label><textarea id="tj-msg" name="message" rows="3" required></textarea></div>
-        <p class="form-note" id="form-note" role="status"></p>
-        <button type="submit" class="btn dark" style="align-self: flex-start">Submit inquiry <span class="ar">→</span></button>
+        <div class="field"><label for="tj-msg">How can we help?</label><textarea id="tj-msg" name="message" rows="4" required></textarea></div>
+        <div class="form-foot">
+          <p class="form-note" id="form-note" role="status"></p>
+          <button type="submit" class="btn light">Send request <span class="ar" aria-hidden="true">→</span></button>
+        </div>
       </form>
     </div>
   </section>
 
-  </main>
+</main>
 
-  <footer style="background: #0B0B0B; color: #9C978E; padding: 96px 0 40px; overflow: hidden">
-    <div class="wrap" style="display: flex; flex-direction: column; gap: 72px">
-      <div style="display: flex; flex-wrap: wrap; gap: 56px; justify-content: space-between">
-        <p class="serif" style="margin: 0; max-width: 380px; font-size: 30px; line-height: 1.2; color: #EDE9E1">Four disciplines. <span class="it red">One standard.</span></p>
-        <nav aria-label="Footer" style="display: flex; flex-direction: column; gap: 2px">
-          <div class="label" style="color: #6B675F; font-size: 11px; margin-bottom: 12px">Divisions</div>
-          <a class="ftab" href="index.html">Overview</a>
-          <a class="ftab on" href="minecraft-hosting.html" aria-current="page">Server Hosting</a>
-          <a class="ftab" href="3d-printing.html">3D Printing</a>
-          <a class="ftab" href="car-repair.html">Car Repair</a>
-          <a class="ftab" href="it-services.html">Managed IT</a>
-        </nav>
-        <div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px">
-          <div class="label" style="color: #6B675F; font-size: 11px; margin-bottom: 6px">Contact</div>
-          <span>[YOUR PHONE]</span><span>[YOUR EMAIL]</span><span>[YOUR ADDRESS]</span>
-        </div>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="logo" href="index.html" aria-label="TripleJ HQ home"><span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>TripleJ <b>HQ</b></span></a>
+        <p>Minecraft server hosting, 3D printing, car repair and managed IT — one shop, one standard.</p>
       </div>
-      <div class="serif rv" aria-hidden="true" style="font-size: clamp(96px, 21vw, 320px); line-height: 0.8; color: #EDE9E1; white-space: nowrap; letter-spacing: -0.04em">TripleJ <span class="it" style="color: #C8102E">HQ</span></div>
-      <div style="display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13px; border-top: 1px solid #222222; padding-top: 24px">
-        <span>© <span id="yr">2026</span> TripleJ HQ. All rights reserved.</span>
-        <span>Privacy · Terms</span>
+      <div>
+        <h4>Services</h4>
+        <ul>
+            <li><a href="minecraft-hosting.html">Server Hosting</a></li>
+            <li><a href="3d-printing.html">3D Printing</a></li>
+            <li><a href="car-repair.html">Car Repair</a></li>
+            <li><a href="it-services.html">Managed IT</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>[YOUR PHONE]</li>
+          <li>[YOUR EMAIL]</li>
+          <li>[YOUR ADDRESS]</li>
+        </ul>
       </div>
     </div>
-  </footer>
+    <div class="footer-bottom">
+      <span>© <span id="yr">2026</span> TripleJ HQ. All rights reserved.</span>
+      <span>Privacy · Terms</span>
+    </div>
+  </div>
+</footer>
 
-</div>
 </body>
 </html>
