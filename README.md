@@ -71,8 +71,6 @@ The live site is at the project's `*.workers.dev` address, shown in the Cloudfla
 ## Prompt for Claude Code
 
 > This repo is a finished static website for TripleJ HQ (see README.md). Keep the design, copy and animations exactly as they are. Please:
-> 1. Initialize git, commit everything and push to a new GitHub repo named `triplejhq-site`.
-> 2. Enable GitHub Pages from the `main` branch root.
-> 3. Replace these placeholders across all five pages with my real details: [list them here].
-> 4. Replace `YOUR_FORM_ID` with my Formspree form ID: [ID].
-> 5. Check that every page loads with no console errors and works at phone width.
+> 1. Replace these placeholders across all five pages in `public/` with my real details: [list them here].
+> 2. Replace `YOUR_FORM_ID` with my Formspree form ID: [ID].
+> 3. Check that every page loads with no console errors and works at phone width.
