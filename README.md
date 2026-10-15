@@ -2,7 +2,7 @@
 
 Static marketing site for **TripleJ HQ**: Minecraft Server Hosting, 3D Printing, Car Repair and IT Managed Services.
 
-Plain HTML, CSS and a small amount of vanilla JavaScript. No build step, no framework. It is deployed with Cloudflare Workers (static assets); the site itself is in `public/` and runs as-is on any web host.
+Plain HTML, CSS and vanilla JavaScript (with self-hosted GSAP and Lenis for animation). No build step, no framework. It is deployed with Cloudflare Workers (static assets); the site itself is in `public/` and runs as-is on any web host.
 
 ## Structure
 
@@ -14,7 +14,8 @@ public/                         Everything served to visitors
   car-repair.html               Division 03 — Car Repair
   it-services.html              Division 04 — IT Managed Services
   assets/css/styles.css         All styles and animations (shared)
-  assets/js/main.js             Mobile menu, scroll animations, status board, footer year, contact form
+  assets/js/main.js             All motion (intro, page transitions, board, scroll effects), menu, contact form
+  assets/vendor/                GSAP 3.15 + ScrollTrigger + SplitText (free "no charge" license) and Lenis 1.3 (MIT), self-hosted
   assets/favicon.svg            Three-bar mark
 wrangler.jsonc                  Cloudflare config: serve public/ as static assets
 ```
@@ -44,7 +45,16 @@ Signature pieces:
 
 ## Motion
 
-Sections fade up as they scroll into view, mock-up rows and console lines appear one by one, print layers build up, and the board flips every few seconds. Everything is switched off for visitors whose device has "reduce motion" turned on.
+Built with GSAP (ScrollTrigger, SplitText) and Lenis smooth scrolling, all self-hosted in `assets/vendor/`.
+
+- **Intro**: on a visitor's first page view, the three logo bars draw in and the page is revealed by a black-then-red wipe. Moving between pages plays a short red/black wipe.
+- **Hero**: headline letters rise in one by one; on desktop a red spotlight follows the mouse across the four words.
+- **HQ board**: real split-flap tiles (top and bottom halves flip in 3D). The board wakes up blank and clatters into place, then cycles every few seconds.
+- **Services (desktop)**: the section pins in place and each service swaps in with a 3D tilt as you scroll, with snapping between them. On phones they simply stack.
+- **Live mock-ups**: the Minecraft console keeps logging joins and chat, the print job's layer count and progress keep climbing, the IT help-desk ticket toggles to resolved.
+- **Details**: scroll-scrubbed statement, process line that lights each step, magnetic buttons with rolling labels, 3D tilt and glare on cards, cursor ring, header that hides on scroll down, scroll progress bar, curtain-reveal footer.
+
+Everything is switched off for visitors whose device has "reduce motion" turned on, and the site still works fully if JavaScript doesn't load.
 
 ## Before launch — fill in placeholders
 

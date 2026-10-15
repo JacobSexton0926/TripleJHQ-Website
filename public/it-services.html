@@ -13,25 +13,31 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/styles.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>(function(d){d.classList.add('js');try{if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('anim');var s=window.sessionStorage;if(s.getItem('tj-pt')==='1')d.classList.add('pt-enter');else if(!s.getItem('tj-seen'))d.classList.add('intro')}catch(e){}})(document.documentElement)</script>
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/vendor/SplitText.min.js" defer></script>
+<script src="assets/vendor/lenis.min.js" defer></script>
 <script src="assets/js/main.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="pt" aria-hidden="true"><div class="pt-red"></div><div class="pt-ink"><span class="pt-mark"><i></i><i></i><i></i></span></div></div>
 
 <header class="site-header">
   <div class="wrap">
     <a class="logo" href="index.html" aria-label="TripleJ HQ home"><span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>TripleJ <b>HQ</b></span></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
     <nav class="nav" id="site-nav" aria-label="Primary">
-      <a href="index.html">Overview</a>
-      <a href="minecraft-hosting.html">Server Hosting</a>
-      <a href="3d-printing.html">3D Printing</a>
-      <a href="car-repair.html">Car Repair</a>
-      <a href="it-services.html" aria-current="page">Managed IT</a>
+      <a href="index.html"><span class="roll"><span data-text="Overview">Overview</span></span></a>
+      <a href="minecraft-hosting.html"><span class="roll"><span data-text="Server Hosting">Server Hosting</span></span></a>
+      <a href="3d-printing.html"><span class="roll"><span data-text="3D Printing">3D Printing</span></span></a>
+      <a href="car-repair.html"><span class="roll"><span data-text="Car Repair">Car Repair</span></span></a>
+      <a href="it-services.html" aria-current="page"><span class="roll"><span data-text="Managed IT">Managed IT</span></span></a>
     </nav>
-    <a class="btn sm header-cta" href="#contact">Get a quote <span class="ar" aria-hidden="true">→</span></a>
+    <a class="btn sm header-cta" href="#contact"><span class="roll"><span data-text="Get a quote">Get a quote</span></span> <span class="ar" aria-hidden="true">→</span></a>
   </div>
+  <span class="progress" aria-hidden="true"></span>
 </header>
 
 <main id="main">
@@ -39,13 +45,13 @@
   <section class="page-hero">
     <div class="wrap">
       <div class="hero-grid">
-        <div class="hero-copy reveal">
+        <div class="hero-copy reveal" data-hero>
           <span class="label">Managed IT services</span>
           <h1 class="display">IT that<br>just works.</h1>
           <p class="lead">Help desk, Microsoft 365, backup, networking and phones for small businesses and public organizations — under one predictable monthly agreement.</p>
-          <div class="btn-row"><a class="btn" href="#contact">Request an assessment <span class="ar" aria-hidden="true">→</span></a><a class="btn ghost" href="#it-plans">Plans</a></div>
+          <div class="btn-row"><a class="btn" href="#contact"><span class="roll"><span data-text="Request an assessment">Request an assessment</span></span> <span class="ar" aria-hidden="true">→</span></a><a class="btn ghost" href="#it-plans"><span class="roll"><span data-text="Plans">Plans</span></span></a></div>
         </div>
-<div class="live reveal d2">
+<div class="live reveal d2" data-hero>
 <div class="ui" aria-hidden="true">
   <div class="ui-bar"><span class="ui-dots"><i></i><i></i><i></i></span><span class="ui-title">Office overview</span><span class="pill ok">All systems normal</span></div>
   <ul class="ui-rows">
@@ -53,7 +59,7 @@
     <li class="ui-row" style="--i:1"><span class="name">Updates<small>24 of 24 devices patched</small></span><span class="pill ok">OK</span></li>
     <li class="ui-row" style="--i:2"><span class="name">Microsoft 365<small>MFA on for 18 of 18 users</small></span><span class="pill ok">OK</span></li>
     <li class="ui-row" style="--i:3"><span class="name">Firewall<small>Online · no alerts</small></span><span class="pill ok">OK</span></li>
-    <li class="ui-row" style="--i:4"><span class="name">Help desk<small>Printer offline, 2nd floor</small></span><span class="pill warn">In progress</span></li>
+    <li class="ui-row js-ticket" style="--i:4"><span class="name">Help desk<small>Printer offline, 2nd floor</small></span><span class="pill warn">In progress</span></li>
   </ul>
 </div>
 </div>
@@ -63,20 +69,20 @@
         <div class="board-row ok" data-msgs="[[&quot;OFFICE LAN&quot;, &quot;ALL NORMAL&quot;, &quot;ok&quot;], [&quot;FIREWALL&quot;, &quot;NO ALERTS&quot;, &quot;ok&quot;]]">
           <span class="lamp" aria-hidden="true"></span>
           <span class="board-label">Network</span>
-          <span class="tiles job" aria-hidden="true"><span class="fl">O</span><span class="fl">F</span><span class="fl">F</span><span class="fl">I</span><span class="fl">C</span><span class="fl">E</span><span class="fl"> </span><span class="fl">L</span><span class="fl">A</span><span class="fl">N</span><span class="fl"> </span><span class="fl"> </span><span class="fl"> </span><span class="fl"> </span><span class="fl"> </span><span class="fl"> </span></span>
-          <span class="tiles status" aria-hidden="true"><span class="fl">A</span><span class="fl">L</span><span class="fl">L</span><span class="fl"> </span><span class="fl">N</span><span class="fl">O</span><span class="fl">R</span><span class="fl">M</span><span class="fl">A</span><span class="fl">L</span><span class="fl"> </span><span class="fl"> </span></span>
+          <span class="tiles job" aria-hidden="true"><span class="fl" data-c="O"><span class="h u"><b>O</b></span><span class="h l"><b>O</b></span></span><span class="fl" data-c="F"><span class="h u"><b>F</b></span><span class="h l"><b>F</b></span></span><span class="fl" data-c="F"><span class="h u"><b>F</b></span><span class="h l"><b>F</b></span></span><span class="fl" data-c="I"><span class="h u"><b>I</b></span><span class="h l"><b>I</b></span></span><span class="fl" data-c="C"><span class="h u"><b>C</b></span><span class="h l"><b>C</b></span></span><span class="fl" data-c="E"><span class="h u"><b>E</b></span><span class="h l"><b>E</b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span><span class="fl" data-c="L"><span class="h u"><b>L</b></span><span class="h l"><b>L</b></span></span><span class="fl" data-c="A"><span class="h u"><b>A</b></span><span class="h l"><b>A</b></span></span><span class="fl" data-c="N"><span class="h u"><b>N</b></span><span class="h l"><b>N</b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span></span>
+          <span class="tiles status" aria-hidden="true"><span class="fl" data-c="A"><span class="h u"><b>A</b></span><span class="h l"><b>A</b></span></span><span class="fl" data-c="L"><span class="h u"><b>L</b></span><span class="h l"><b>L</b></span></span><span class="fl" data-c="L"><span class="h u"><b>L</b></span><span class="h l"><b>L</b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span><span class="fl" data-c="N"><span class="h u"><b>N</b></span><span class="h l"><b>N</b></span></span><span class="fl" data-c="O"><span class="h u"><b>O</b></span><span class="h l"><b>O</b></span></span><span class="fl" data-c="R"><span class="h u"><b>R</b></span><span class="h l"><b>R</b></span></span><span class="fl" data-c="M"><span class="h u"><b>M</b></span><span class="h l"><b>M</b></span></span><span class="fl" data-c="A"><span class="h u"><b>A</b></span><span class="h l"><b>A</b></span></span><span class="fl" data-c="L"><span class="h u"><b>L</b></span><span class="h l"><b>L</b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span></span>
         </div>
         <div class="board-row ok" data-msgs="[[&quot;NIGHTLY 02:00&quot;, &quot;VERIFIED&quot;, &quot;ok&quot;], [&quot;RESTORE TEST&quot;, &quot;PASSED&quot;, &quot;ok&quot;]]">
           <span class="lamp" aria-hidden="true"></span>
           <span class="board-label">Backups</span>
-          <span class="tiles job" aria-hidden="true"><span class="fl">N</span><span class="fl">I</span><span class="fl">G</span><span class="fl">H</span><span class="fl">T</span><span class="fl">L</span><span class="fl">Y</span><span class="fl"> </span><span class="fl">0</span><span class="fl">2</span><span class="fl">:</span><span class="fl">0</span><span class="fl">0</span><span class="fl"> </span><span class="fl"> </span><span class="fl"> </span></span>
-          <span class="tiles status" aria-hidden="true"><span class="fl">V</span><span class="fl">E</span><span class="fl">R</span><span class="fl">I</span><span class="fl">F</span><span class="fl">I</span><span class="fl">E</span><span class="fl">D</span><span class="fl"> </span><span class="fl"> </span><span class="fl"> </span><span class="fl"> </span></span>
+          <span class="tiles job" aria-hidden="true"><span class="fl" data-c="N"><span class="h u"><b>N</b></span><span class="h l"><b>N</b></span></span><span class="fl" data-c="I"><span class="h u"><b>I</b></span><span class="h l"><b>I</b></span></span><span class="fl" data-c="G"><span class="h u"><b>G</b></span><span class="h l"><b>G</b></span></span><span class="fl" data-c="H"><span class="h u"><b>H</b></span><span class="h l"><b>H</b></span></span><span class="fl" data-c="T"><span class="h u"><b>T</b></span><span class="h l"><b>T</b></span></span><span class="fl" data-c="L"><span class="h u"><b>L</b></span><span class="h l"><b>L</b></span></span><span class="fl" data-c="Y"><span class="h u"><b>Y</b></span><span class="h l"><b>Y</b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span><span class="fl" data-c="0"><span class="h u"><b>0</b></span><span class="h l"><b>0</b></span></span><span class="fl" data-c="2"><span class="h u"><b>2</b></span><span class="h l"><b>2</b></span></span><span class="fl" data-c=":"><span class="h u"><b>:</b></span><span class="h l"><b>:</b></span></span><span class="fl" data-c="0"><span class="h u"><b>0</b></span><span class="h l"><b>0</b></span></span><span class="fl" data-c="0"><span class="h u"><b>0</b></span><span class="h l"><b>0</b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span></span>
+          <span class="tiles status" aria-hidden="true"><span class="fl" data-c="V"><span class="h u"><b>V</b></span><span class="h l"><b>V</b></span></span><span class="fl" data-c="E"><span class="h u"><b>E</b></span><span class="h l"><b>E</b></span></span><span class="fl" data-c="R"><span class="h u"><b>R</b></span><span class="h l"><b>R</b></span></span><span class="fl" data-c="I"><span class="h u"><b>I</b></span><span class="h l"><b>I</b></span></span><span class="fl" data-c="F"><span class="h u"><b>F</b></span><span class="h l"><b>F</b></span></span><span class="fl" data-c="I"><span class="h u"><b>I</b></span><span class="h l"><b>I</b></span></span><span class="fl" data-c="E"><span class="h u"><b>E</b></span><span class="h l"><b>E</b></span></span><span class="fl" data-c="D"><span class="h u"><b>D</b></span><span class="h l"><b>D</b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span></span>
         </div>
         <div class="board-row warn" data-msgs="[[&quot;PRINTER 2ND FL&quot;, &quot;IN PROGRESS&quot;, &quot;warn&quot;], [&quot;PRINTER 2ND FL&quot;, &quot;RESOLVED&quot;, &quot;ok&quot;]]">
           <span class="lamp" aria-hidden="true"></span>
           <span class="board-label">Help desk</span>
-          <span class="tiles job" aria-hidden="true"><span class="fl">P</span><span class="fl">R</span><span class="fl">I</span><span class="fl">N</span><span class="fl">T</span><span class="fl">E</span><span class="fl">R</span><span class="fl"> </span><span class="fl">2</span><span class="fl">N</span><span class="fl">D</span><span class="fl"> </span><span class="fl">F</span><span class="fl">L</span><span class="fl"> </span><span class="fl"> </span></span>
-          <span class="tiles status" aria-hidden="true"><span class="fl">I</span><span class="fl">N</span><span class="fl"> </span><span class="fl">P</span><span class="fl">R</span><span class="fl">O</span><span class="fl">G</span><span class="fl">R</span><span class="fl">E</span><span class="fl">S</span><span class="fl">S</span><span class="fl"> </span></span>
+          <span class="tiles job" aria-hidden="true"><span class="fl" data-c="P"><span class="h u"><b>P</b></span><span class="h l"><b>P</b></span></span><span class="fl" data-c="R"><span class="h u"><b>R</b></span><span class="h l"><b>R</b></span></span><span class="fl" data-c="I"><span class="h u"><b>I</b></span><span class="h l"><b>I</b></span></span><span class="fl" data-c="N"><span class="h u"><b>N</b></span><span class="h l"><b>N</b></span></span><span class="fl" data-c="T"><span class="h u"><b>T</b></span><span class="h l"><b>T</b></span></span><span class="fl" data-c="E"><span class="h u"><b>E</b></span><span class="h l"><b>E</b></span></span><span class="fl" data-c="R"><span class="h u"><b>R</b></span><span class="h l"><b>R</b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span><span class="fl" data-c="2"><span class="h u"><b>2</b></span><span class="h l"><b>2</b></span></span><span class="fl" data-c="N"><span class="h u"><b>N</b></span><span class="h l"><b>N</b></span></span><span class="fl" data-c="D"><span class="h u"><b>D</b></span><span class="h l"><b>D</b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span><span class="fl" data-c="F"><span class="h u"><b>F</b></span><span class="h l"><b>F</b></span></span><span class="fl" data-c="L"><span class="h u"><b>L</b></span><span class="h l"><b>L</b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span></span>
+          <span class="tiles status" aria-hidden="true"><span class="fl" data-c="I"><span class="h u"><b>I</b></span><span class="h l"><b>I</b></span></span><span class="fl" data-c="N"><span class="h u"><b>N</b></span><span class="h l"><b>N</b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span><span class="fl" data-c="P"><span class="h u"><b>P</b></span><span class="h l"><b>P</b></span></span><span class="fl" data-c="R"><span class="h u"><b>R</b></span><span class="h l"><b>R</b></span></span><span class="fl" data-c="O"><span class="h u"><b>O</b></span><span class="h l"><b>O</b></span></span><span class="fl" data-c="G"><span class="h u"><b>G</b></span><span class="h l"><b>G</b></span></span><span class="fl" data-c="R"><span class="h u"><b>R</b></span><span class="h l"><b>R</b></span></span><span class="fl" data-c="E"><span class="h u"><b>E</b></span><span class="h l"><b>E</b></span></span><span class="fl" data-c="S"><span class="h u"><b>S</b></span><span class="h l"><b>S</b></span></span><span class="fl" data-c="S"><span class="h u"><b>S</b></span><span class="h l"><b>S</b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span></span>
         </div>
       </div>
       <dl class="facts reveal">
@@ -114,19 +120,19 @@
           <div class="plan-name">Essentials</div>
           <div class="price">[$X]<small> / user / mo</small></div>
           <ul class="ticks"><li>Remote help desk</li><li>Patch management</li><li>Endpoint protection</li></ul>
-          <a class="btn ghost" href="#contact">Choose Essentials</a>
+          <a class="btn ghost" href="#contact"><span class="roll"><span data-text="Choose Essentials">Choose Essentials</span></span></a>
         </div>
         <div class="plan feat reveal">
           <div class="plan-name">Professional<span class="badge">Recommended</span></div>
           <div class="price">[$X]<small> / user / mo</small></div>
           <ul class="ticks"><li>Everything in Essentials</li><li>Microsoft 365 administration</li><li>Managed backup</li><li>On-site support</li></ul>
-          <a class="btn ivory" href="#contact">Choose Professional</a>
+          <a class="btn ivory" href="#contact"><span class="roll"><span data-text="Choose Professional">Choose Professional</span></span></a>
         </div>
         <div class="plan reveal">
           <div class="plan-name">Enterprise</div>
           <div class="price">[$X]<small> / user / mo</small></div>
           <ul class="ticks"><li>Everything in Professional</li><li>Network and firewall management</li><li>VoIP administration</li><li>Security policy and planning</li></ul>
-          <a class="btn ghost" href="#contact">Choose Enterprise</a>
+          <a class="btn ghost" href="#contact"><span class="roll"><span data-text="Choose Enterprise">Choose Enterprise</span></span></a>
         </div>
       </div>
     </div>
@@ -162,7 +168,7 @@
         <div class="field"><label for="tj-msg">How can we help?</label><textarea id="tj-msg" name="message" rows="4" required></textarea></div>
         <div class="form-foot">
           <p class="form-note" id="form-note" role="status"></p>
-          <button type="submit" class="btn">Send request <span class="ar" aria-hidden="true">→</span></button>
+          <button type="submit" class="btn"><span class="roll"><span data-text="Send request">Send request</span></span> <span class="ar" aria-hidden="true">→</span></button>
         </div>
       </form>
     </div>
@@ -195,6 +201,7 @@
         </ul>
       </div>
     </div>
+    <div class="footer-mark" aria-hidden="true">TripleJ <b>HQ</b></div>
     <div class="footer-bottom">
       <span>© <span id="yr">2026</span> TripleJ HQ. All rights reserved.</span>
       <span>Privacy · Terms</span>

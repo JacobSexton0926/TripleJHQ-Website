@@ -13,25 +13,31 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/styles.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>(function(d){d.classList.add('js');try{if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('anim');var s=window.sessionStorage;if(s.getItem('tj-pt')==='1')d.classList.add('pt-enter');else if(!s.getItem('tj-seen'))d.classList.add('intro')}catch(e){}})(document.documentElement)</script>
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/vendor/SplitText.min.js" defer></script>
+<script src="assets/vendor/lenis.min.js" defer></script>
 <script src="assets/js/main.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="pt" aria-hidden="true"><div class="pt-red"></div><div class="pt-ink"><span class="pt-mark"><i></i><i></i><i></i></span></div></div>
 
 <header class="site-header">
   <div class="wrap">
     <a class="logo" href="index.html" aria-label="TripleJ HQ home"><span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>TripleJ <b>HQ</b></span></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
     <nav class="nav" id="site-nav" aria-label="Primary">
-      <a href="index.html">Overview</a>
-      <a href="minecraft-hosting.html" aria-current="page">Server Hosting</a>
-      <a href="3d-printing.html">3D Printing</a>
-      <a href="car-repair.html">Car Repair</a>
-      <a href="it-services.html">Managed IT</a>
+      <a href="index.html"><span class="roll"><span data-text="Overview">Overview</span></span></a>
+      <a href="minecraft-hosting.html" aria-current="page"><span class="roll"><span data-text="Server Hosting">Server Hosting</span></span></a>
+      <a href="3d-printing.html"><span class="roll"><span data-text="3D Printing">3D Printing</span></span></a>
+      <a href="car-repair.html"><span class="roll"><span data-text="Car Repair">Car Repair</span></span></a>
+      <a href="it-services.html"><span class="roll"><span data-text="Managed IT">Managed IT</span></span></a>
     </nav>
-    <a class="btn sm header-cta" href="#contact">Get a quote <span class="ar" aria-hidden="true">→</span></a>
+    <a class="btn sm header-cta" href="#contact"><span class="roll"><span data-text="Get a quote">Get a quote</span></span> <span class="ar" aria-hidden="true">→</span></a>
   </div>
+  <span class="progress" aria-hidden="true"></span>
 </header>
 
 <main id="main">
@@ -39,22 +45,22 @@
   <section class="page-hero">
     <div class="wrap">
       <div class="hero-grid">
-        <div class="hero-copy reveal">
+        <div class="hero-copy reveal" data-hero>
           <span class="label">Minecraft server hosting</span>
           <h1 class="display">Your world.<br>Always on.</h1>
           <p class="lead">Managed, performance-tuned hosting for private worlds, modded communities and multi-server networks. We configure it, keep it updated and back it up — you keep full admin access.</p>
-          <div class="btn-row"><a class="btn" href="#mc-plans">See plans <span class="ar" aria-hidden="true">→</span></a><a class="btn ghost" href="#contact">Ask about a custom setup</a></div>
+          <div class="btn-row"><a class="btn" href="#mc-plans"><span class="roll"><span data-text="See plans">See plans</span></span> <span class="ar" aria-hidden="true">→</span></a><a class="btn ghost" href="#contact"><span class="roll"><span data-text="Ask about a custom setup">Ask about a custom setup</span></span></a></div>
         </div>
-<div class="live reveal d2">
+<div class="live reveal d2" data-hero>
 <div class="ui" aria-hidden="true">
   <div class="ui-bar"><span class="ui-dots"><i></i><i></i><i></i></span><span class="ui-title">survival-smp · Paper</span><span class="pill ok">Online</span></div>
   <div class="ui-stats">
-    <div class="ui-stat"><span>Players</span><b>12 / 20</b></div>
+    <div class="ui-stat"><span>Players</span><b class="js-players">12 / 20</b></div>
     <div class="ui-stat"><span>TPS</span><b>20.0</b></div>
     <div class="ui-stat"><span>Memory</span><b>5.1 / 8 GB</b><div class="meter"><i style="width:64%"></i></div></div>
     <div class="ui-stat"><span>Uptime</span><b>14d 6h</b></div>
   </div>
-<pre class="console"><span class="ln" style="--i:0"><span class="t">[09:12:04 INFO]</span> Preparing level "world"</span><span class="ln" style="--i:1"><span class="t">[09:12:09 INFO]</span> <span class="g">Done (5.218s)! For help, type "help"</span></span><span class="ln" style="--i:2"><span class="t">[09:40:22 INFO]</span> alex_builds joined the game</span><span class="ln" style="--i:3"><span class="t">[10:00:00 INFO]</span> <span class="c">[Backup]</span> world snapshot saved (1.2 GB)</span><span class="ln" style="--i:4"><span class="t">[10:03:51 INFO]</span> mira_k joined the game</span><span class="ln" style="--i:5">&gt; <span class="caret"></span></span></pre>
+<pre class="console js-console"><span class="ln" style="--i:0"><span class="t">[09:12:04 INFO]</span> Preparing level "world"</span><span class="ln" style="--i:1"><span class="t">[09:12:09 INFO]</span> <span class="g">Done (5.218s)! For help, type "help"</span></span><span class="ln" style="--i:2"><span class="t">[09:40:22 INFO]</span> alex_builds joined the game</span><span class="ln" style="--i:3"><span class="t">[10:00:00 INFO]</span> <span class="c">[Backup]</span> world snapshot saved (1.2 GB)</span><span class="ln" style="--i:4"><span class="t">[10:03:51 INFO]</span> mira_k joined the game</span><span class="ln" style="--i:5">&gt; <span class="caret"></span></span></pre>
   <div class="ui-actions"><span class="ui-btn">Console</span><span class="ui-btn">Files</span><span class="ui-btn">Backups</span><span class="ui-btn pri">Restart</span></div>
 </div>
 </div>
@@ -64,20 +70,20 @@
         <div class="board-row ok" data-msgs="[[&quot;SURVIVAL-SMP&quot;, &quot;ONLINE 12/20&quot;, &quot;ok&quot;], [&quot;SURVIVAL-SMP&quot;, &quot;BACKUP DONE&quot;, &quot;ok&quot;]]">
           <span class="lamp" aria-hidden="true"></span>
           <span class="board-label">Server A</span>
-          <span class="tiles job" aria-hidden="true"><span class="fl">S</span><span class="fl">U</span><span class="fl">R</span><span class="fl">V</span><span class="fl">I</span><span class="fl">V</span><span class="fl">A</span><span class="fl">L</span><span class="fl">-</span><span class="fl">S</span><span class="fl">M</span><span class="fl">P</span><span class="fl"> </span><span class="fl"> </span><span class="fl"> </span><span class="fl"> </span></span>
-          <span class="tiles status" aria-hidden="true"><span class="fl">O</span><span class="fl">N</span><span class="fl">L</span><span class="fl">I</span><span class="fl">N</span><span class="fl">E</span><span class="fl"> </span><span class="fl">1</span><span class="fl">2</span><span class="fl">/</span><span class="fl">2</span><span class="fl">0</span></span>
+          <span class="tiles job" aria-hidden="true"><span class="fl" data-c="S"><span class="h u"><b>S</b></span><span class="h l"><b>S</b></span></span><span class="fl" data-c="U"><span class="h u"><b>U</b></span><span class="h l"><b>U</b></span></span><span class="fl" data-c="R"><span class="h u"><b>R</b></span><span class="h l"><b>R</b></span></span><span class="fl" data-c="V"><span class="h u"><b>V</b></span><span class="h l"><b>V</b></span></span><span class="fl" data-c="I"><span class="h u"><b>I</b></span><span class="h l"><b>I</b></span></span><span class="fl" data-c="V"><span class="h u"><b>V</b></span><span class="h l"><b>V</b></span></span><span class="fl" data-c="A"><span class="h u"><b>A</b></span><span class="h l"><b>A</b></span></span><span class="fl" data-c="L"><span class="h u"><b>L</b></span><span class="h l"><b>L</b></span></span><span class="fl" data-c="-"><span class="h u"><b>-</b></span><span class="h l"><b>-</b></span></span><span class="fl" data-c="S"><span class="h u"><b>S</b></span><span class="h l"><b>S</b></span></span><span class="fl" data-c="M"><span class="h u"><b>M</b></span><span class="h l"><b>M</b></span></span><span class="fl" data-c="P"><span class="h u"><b>P</b></span><span class="h l"><b>P</b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span></span>
+          <span class="tiles status" aria-hidden="true"><span class="fl" data-c="O"><span class="h u"><b>O</b></span><span class="h l"><b>O</b></span></span><span class="fl" data-c="N"><span class="h u"><b>N</b></span><span class="h l"><b>N</b></span></span><span class="fl" data-c="L"><span class="h u"><b>L</b></span><span class="h l"><b>L</b></span></span><span class="fl" data-c="I"><span class="h u"><b>I</b></span><span class="h l"><b>I</b></span></span><span class="fl" data-c="N"><span class="h u"><b>N</b></span><span class="h l"><b>N</b></span></span><span class="fl" data-c="E"><span class="h u"><b>E</b></span><span class="h l"><b>E</b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span><span class="fl" data-c="1"><span class="h u"><b>1</b></span><span class="h l"><b>1</b></span></span><span class="fl" data-c="2"><span class="h u"><b>2</b></span><span class="h l"><b>2</b></span></span><span class="fl" data-c="/"><span class="h u"><b>/</b></span><span class="h l"><b>/</b></span></span><span class="fl" data-c="2"><span class="h u"><b>2</b></span><span class="h l"><b>2</b></span></span><span class="fl" data-c="0"><span class="h u"><b>0</b></span><span class="h l"><b>0</b></span></span></span>
         </div>
         <div class="board-row ok" data-msgs="[[&quot;MODPACK-SMP&quot;, &quot;ONLINE 7/10&quot;, &quot;ok&quot;], [&quot;MODPACK-SMP&quot;, &quot;UPDATING&quot;, &quot;warn&quot;]]">
           <span class="lamp" aria-hidden="true"></span>
           <span class="board-label">Server B</span>
-          <span class="tiles job" aria-hidden="true"><span class="fl">M</span><span class="fl">O</span><span class="fl">D</span><span class="fl">P</span><span class="fl">A</span><span class="fl">C</span><span class="fl">K</span><span class="fl">-</span><span class="fl">S</span><span class="fl">M</span><span class="fl">P</span><span class="fl"> </span><span class="fl"> </span><span class="fl"> </span><span class="fl"> </span><span class="fl"> </span></span>
-          <span class="tiles status" aria-hidden="true"><span class="fl">O</span><span class="fl">N</span><span class="fl">L</span><span class="fl">I</span><span class="fl">N</span><span class="fl">E</span><span class="fl"> </span><span class="fl">7</span><span class="fl">/</span><span class="fl">1</span><span class="fl">0</span><span class="fl"> </span></span>
+          <span class="tiles job" aria-hidden="true"><span class="fl" data-c="M"><span class="h u"><b>M</b></span><span class="h l"><b>M</b></span></span><span class="fl" data-c="O"><span class="h u"><b>O</b></span><span class="h l"><b>O</b></span></span><span class="fl" data-c="D"><span class="h u"><b>D</b></span><span class="h l"><b>D</b></span></span><span class="fl" data-c="P"><span class="h u"><b>P</b></span><span class="h l"><b>P</b></span></span><span class="fl" data-c="A"><span class="h u"><b>A</b></span><span class="h l"><b>A</b></span></span><span class="fl" data-c="C"><span class="h u"><b>C</b></span><span class="h l"><b>C</b></span></span><span class="fl" data-c="K"><span class="h u"><b>K</b></span><span class="h l"><b>K</b></span></span><span class="fl" data-c="-"><span class="h u"><b>-</b></span><span class="h l"><b>-</b></span></span><span class="fl" data-c="S"><span class="h u"><b>S</b></span><span class="h l"><b>S</b></span></span><span class="fl" data-c="M"><span class="h u"><b>M</b></span><span class="h l"><b>M</b></span></span><span class="fl" data-c="P"><span class="h u"><b>P</b></span><span class="h l"><b>P</b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span></span>
+          <span class="tiles status" aria-hidden="true"><span class="fl" data-c="O"><span class="h u"><b>O</b></span><span class="h l"><b>O</b></span></span><span class="fl" data-c="N"><span class="h u"><b>N</b></span><span class="h l"><b>N</b></span></span><span class="fl" data-c="L"><span class="h u"><b>L</b></span><span class="h l"><b>L</b></span></span><span class="fl" data-c="I"><span class="h u"><b>I</b></span><span class="h l"><b>I</b></span></span><span class="fl" data-c="N"><span class="h u"><b>N</b></span><span class="h l"><b>N</b></span></span><span class="fl" data-c="E"><span class="h u"><b>E</b></span><span class="h l"><b>E</b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span><span class="fl" data-c="7"><span class="h u"><b>7</b></span><span class="h l"><b>7</b></span></span><span class="fl" data-c="/"><span class="h u"><b>/</b></span><span class="h l"><b>/</b></span></span><span class="fl" data-c="1"><span class="h u"><b>1</b></span><span class="h l"><b>1</b></span></span><span class="fl" data-c="0"><span class="h u"><b>0</b></span><span class="h l"><b>0</b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span></span>
         </div>
         <div class="board-row ok" data-msgs="[[&quot;NETWORK-HUB&quot;, &quot;PROXY OK&quot;, &quot;ok&quot;], [&quot;CREATIVE-01&quot;, &quot;ONLINE 3/10&quot;, &quot;ok&quot;]]">
           <span class="lamp" aria-hidden="true"></span>
           <span class="board-label">Network</span>
-          <span class="tiles job" aria-hidden="true"><span class="fl">N</span><span class="fl">E</span><span class="fl">T</span><span class="fl">W</span><span class="fl">O</span><span class="fl">R</span><span class="fl">K</span><span class="fl">-</span><span class="fl">H</span><span class="fl">U</span><span class="fl">B</span><span class="fl"> </span><span class="fl"> </span><span class="fl"> </span><span class="fl"> </span><span class="fl"> </span></span>
-          <span class="tiles status" aria-hidden="true"><span class="fl">P</span><span class="fl">R</span><span class="fl">O</span><span class="fl">X</span><span class="fl">Y</span><span class="fl"> </span><span class="fl">O</span><span class="fl">K</span><span class="fl"> </span><span class="fl"> </span><span class="fl"> </span><span class="fl"> </span></span>
+          <span class="tiles job" aria-hidden="true"><span class="fl" data-c="N"><span class="h u"><b>N</b></span><span class="h l"><b>N</b></span></span><span class="fl" data-c="E"><span class="h u"><b>E</b></span><span class="h l"><b>E</b></span></span><span class="fl" data-c="T"><span class="h u"><b>T</b></span><span class="h l"><b>T</b></span></span><span class="fl" data-c="W"><span class="h u"><b>W</b></span><span class="h l"><b>W</b></span></span><span class="fl" data-c="O"><span class="h u"><b>O</b></span><span class="h l"><b>O</b></span></span><span class="fl" data-c="R"><span class="h u"><b>R</b></span><span class="h l"><b>R</b></span></span><span class="fl" data-c="K"><span class="h u"><b>K</b></span><span class="h l"><b>K</b></span></span><span class="fl" data-c="-"><span class="h u"><b>-</b></span><span class="h l"><b>-</b></span></span><span class="fl" data-c="H"><span class="h u"><b>H</b></span><span class="h l"><b>H</b></span></span><span class="fl" data-c="U"><span class="h u"><b>U</b></span><span class="h l"><b>U</b></span></span><span class="fl" data-c="B"><span class="h u"><b>B</b></span><span class="h l"><b>B</b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span></span>
+          <span class="tiles status" aria-hidden="true"><span class="fl" data-c="P"><span class="h u"><b>P</b></span><span class="h l"><b>P</b></span></span><span class="fl" data-c="R"><span class="h u"><b>R</b></span><span class="h l"><b>R</b></span></span><span class="fl" data-c="O"><span class="h u"><b>O</b></span><span class="h l"><b>O</b></span></span><span class="fl" data-c="X"><span class="h u"><b>X</b></span><span class="h l"><b>X</b></span></span><span class="fl" data-c="Y"><span class="h u"><b>Y</b></span><span class="h l"><b>Y</b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span><span class="fl" data-c="O"><span class="h u"><b>O</b></span><span class="h l"><b>O</b></span></span><span class="fl" data-c="K"><span class="h u"><b>K</b></span><span class="h l"><b>K</b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span></span>
         </div>
       </div>
       <dl class="facts reveal">
@@ -114,19 +120,19 @@
           <div class="plan-name">Standard</div>
           <div class="price">[$X]<small> / month</small></div>
           <ul class="ticks"><li>[X] GB memory</li><li>Up to [X] concurrent players</li><li>Vanilla and plugin servers</li><li>Daily backups</li></ul>
-          <a class="btn ghost" href="#contact">Choose Standard</a>
+          <a class="btn ghost" href="#contact"><span class="roll"><span data-text="Choose Standard">Choose Standard</span></span></a>
         </div>
         <div class="plan feat reveal">
           <div class="plan-name">Plus<span class="badge">Recommended</span></div>
           <div class="price">[$X]<small> / month</small></div>
           <ul class="ticks"><li>[X] GB memory</li><li>Up to [X] concurrent players</li><li>Modpack support</li><li>Hourly backups</li></ul>
-          <a class="btn ivory" href="#contact">Choose Plus</a>
+          <a class="btn ivory" href="#contact"><span class="roll"><span data-text="Choose Plus">Choose Plus</span></span></a>
         </div>
         <div class="plan reveal">
           <div class="plan-name">Network</div>
           <div class="price">[$X]<small> / month</small></div>
           <ul class="ticks"><li>Multiple linked servers</li><li>Velocity or BungeeCord proxy</li><li>Custom domain</li><li>Priority support</li></ul>
-          <a class="btn ghost" href="#contact">Choose Network</a>
+          <a class="btn ghost" href="#contact"><span class="roll"><span data-text="Choose Network">Choose Network</span></span></a>
         </div>
       </div>
     </div>
@@ -162,7 +168,7 @@
         <div class="field"><label for="tj-msg">How can we help?</label><textarea id="tj-msg" name="message" rows="4" required></textarea></div>
         <div class="form-foot">
           <p class="form-note" id="form-note" role="status"></p>
-          <button type="submit" class="btn">Send request <span class="ar" aria-hidden="true">→</span></button>
+          <button type="submit" class="btn"><span class="roll"><span data-text="Send request">Send request</span></span> <span class="ar" aria-hidden="true">→</span></button>
         </div>
       </form>
     </div>
@@ -195,6 +201,7 @@
         </ul>
       </div>
     </div>
+    <div class="footer-mark" aria-hidden="true">TripleJ <b>HQ</b></div>
     <div class="footer-bottom">
       <span>© <span id="yr">2026</span> TripleJ HQ. All rights reserved.</span>
       <span>Privacy · Terms</span>
