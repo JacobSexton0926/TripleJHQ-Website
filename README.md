@@ -52,7 +52,7 @@ Built with GSAP (ScrollTrigger, SplitText) and Lenis smooth scrolling, all self-
 - **HQ board**: real split-flap tiles (top and bottom halves flip in 3D). The board wakes up blank and clatters into place, then cycles every few seconds.
 - **Services (desktop)**: the section pins in place and each service swaps in with a 3D tilt as you scroll, with snapping between them. On phones they simply stack.
 - **Live mock-ups**: the Minecraft console keeps logging joins and chat, the print job's layer count and progress keep climbing, the IT help-desk ticket toggles to resolved.
-- **Details**: scroll-scrubbed statement, process line that lights each step, magnetic buttons with rolling labels, 3D tilt and glare on cards, cursor ring, header that hides on scroll down, scroll progress bar, curtain-reveal footer.
+- **Details**: scroll-scrubbed statement, process line that lights each step, magnetic buttons with rolling labels, 3D tilt and glare on cards, header that hides on scroll down, scroll progress bar, curtain-reveal footer.
 
 Everything is switched off for visitors whose device has "reduce motion" turned on, and the site still works fully if JavaScript doesn't load.
 

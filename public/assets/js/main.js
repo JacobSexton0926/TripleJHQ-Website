@@ -132,22 +132,8 @@
     }
   });
 
-  // ---------- cursor ring, magnetic buttons, tilt ----------
+  // ---------- magnetic buttons, tilt ----------
   if (fine) {
-    var ring = document.createElement('div');
-    ring.className = 'cursor';
-    ring.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(ring);
-    var cx = G.quickTo(ring, 'x', { duration: 0.45, ease: 'power3' });
-    var cy = G.quickTo(ring, 'y', { duration: 0.45, ease: 'power3' });
-    window.addEventListener('pointermove', function (e) { cx(e.clientX); cy(e.clientY); ring.classList.add('on'); }, { passive: true });
-    document.addEventListener('pointerleave', function () { ring.classList.remove('on'); });
-    document.addEventListener('pointerover', function (e) {
-      var t = e.target;
-      ring.classList.toggle('hide', !!t.closest('input, textarea, select'));
-      ring.classList.toggle('hover', !!t.closest('a, button, .ui'));
-    });
-
     $$('.btn').forEach(function (btn) {
       var bx = G.quickTo(btn, 'x', { duration: 0.6, ease: 'power3' });
       var by = G.quickTo(btn, 'y', { duration: 0.6, ease: 'power3' });

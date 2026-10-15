@@ -35,12 +35,6 @@ a{color:inherit}
 .pt-enter .pt-mark i{transform:scaleY(0)}
 @keyframes safe-hide{to{visibility:hidden}}
 
-/* ---------- cursor ring (fine pointers only, added by JS) ---------- */
-.cursor{position:fixed;left:0;top:0;z-index:300;width:36px;height:36px;margin:-18px 0 0 -18px;border:1.5px solid rgba(242,238,230,.55);border-radius:50%;pointer-events:none;opacity:0;box-shadow:0 0 0 1px rgba(0,0,0,.18);transition:width .4s var(--ease),height .4s var(--ease),margin .4s var(--ease),background-color .4s,border-color .4s,opacity .3s}
-.cursor.on{opacity:1}
-.cursor.hover{width:70px;height:70px;margin:-35px 0 0 -35px;border-color:rgba(242,238,230,.9);background:rgba(242,238,230,.12);-webkit-backdrop-filter:invert(.08);backdrop-filter:invert(.08)}
-.cursor.hide{opacity:0}
-
 /* ---------- type ---------- */
 h1,h2,h3{margin:0;font-weight:800;line-height:1;text-wrap:balance}
 p{margin:0}
@@ -426,5 +420,5 @@ a:hover > .roll > span,button:hover > .roll > span{transform:translateY(-50%)}
   *,*::before,*::after{animation:none !important;transition:none !important}
   .js .reveal{opacity:1;transform:none}
   .js .live .console .ln,.js .live .ui-rows .ui-row,.js .live .print-viz i,.js .live .meter i{opacity:1 !important;transform:none !important}
-  .pt,.cursor{display:none !important}
+  .pt{display:none !important}
 }
