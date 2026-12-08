@@ -48,12 +48,12 @@
       var rand = rng(9013);
       ctx.globalCompositeOperation = 'source-over';
       ctx.globalAlpha = 1;
-      ctx.fillStyle = 'rgba(66, 50, 27, 0.8)';
+      ctx.fillStyle = 'rgba(70, 53, 28, 0.6)';
       ctx.fillRect(0, 0, W, H);
       var tints = [[96, 72, 38], [52, 60, 30], [36, 28, 18], [128, 104, 62], [74, 58, 44]];
       for (var i = 0; i < 160; i++) {          // blotches: dust, mildew, mud
         var x = rand() * W, y = rand() * H, rad = (0.02 + rand() * 0.13) * W;
-        var c = tints[(rand() * tints.length) | 0], a = 0.18 + rand() * 0.35;
+        var c = tints[(rand() * tints.length) | 0], a = 0.14 + rand() * 0.3;
         var g = ctx.createRadialGradient(x, y, 0, x, y, rad);
         g.addColorStop(0, 'rgba(' + c + ',' + a + ')'); g.addColorStop(1, 'rgba(' + c + ',0)');
         ctx.fillStyle = g; ctx.fillRect(x - rad, y - rad, rad * 2, rad * 2);

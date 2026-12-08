@@ -89,7 +89,7 @@ button { font: inherit; color: inherit; }
 @media (max-width: 860px) { .nav { display: none; } .top .btn { margin-left: auto; } }
 
 /* ---------- hero ---------- */
-.hero { position: relative; min-height: 100svh; display: grid; align-items: end; overflow: hidden; isolation: isolate; }
+.hero { padding: 0; position: relative; min-height: 100svh; display: grid; align-items: end; overflow: hidden; isolation: isolate; }
 .hero-stage { position: absolute; inset: 0; z-index: -1; touch-action: pan-y; }
 .hero-shot { width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; }
 .grime { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; }
@@ -129,9 +129,14 @@ button { font: inherit; color: inherit; }
 .hud.done .hud-text { color: var(--soap); }
 .hud.done .hud-text b { color: var(--gold); }
 @media (max-width: 860px) {
-  .hero { align-items: start; }
-  .hero-copy { padding-top: 6rem; padding-bottom: 13rem; }
-  .hud { left: var(--gutter); right: var(--gutter); width: auto; top: auto; bottom: 1.25rem; }
+  /* phones: words first, then the picture to scrub with the meter on it */
+  .hero { min-height: 0; display: grid; grid-template-areas: "copy" "stage"; align-items: stretch; padding-bottom: 0; }
+  .hero::after { display: none; }
+  .hero-copy { grid-area: copy; padding: 5.5rem var(--gutter) 2.25rem; }
+  .hero-stage { grid-area: stage; position: relative; inset: auto; z-index: 0; aspect-ratio: 4 / 5; max-height: 78svh; width: 100%; }
+  .hero-shot { object-position: 70% 50%; }
+  .hud { grid-area: stage; align-self: end; position: relative; inset: auto; margin: 0 var(--gutter) 1.25rem; width: auto; grid-template-columns: 1fr; }
+  .hud .btn { justify-self: start; }
 }
 .sparkles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 .spark { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; animation: spark .7s ease-out forwards; }
@@ -204,7 +209,7 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--gutter); }
 .tools .section-head p { color: #46507A; }
 .shelf { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.25rem, 2.5vw, 2rem); }
 .item { display: grid; grid-template-rows: auto auto auto 1fr auto; padding: 1.3rem 1.4rem 1.5rem; border-radius: 22px; background: #fff; box-shadow: 0 2px 0 #D8DDEE, 0 18px 30px -18px rgba(14, 21, 48, .35); }
-.item img { width: 100%; aspect-ratio: 1; object-fit: contain; margin-bottom: .8rem; border-radius: 14px; background: radial-gradient(circle at 50% 45%, #E9F7FF, #DCE3F3 70%); }
+.item img { width: 62%; aspect-ratio: 1; object-fit: contain; margin: .4rem 0 1.2rem; filter: drop-shadow(0 10px 14px rgba(14, 21, 48, .16)); }
 .item h3 { font-size: 1.45rem; }
 .price { font: 700 1.2rem/1.4 var(--display); color: #0C7A44; margin: .2rem 0 .5rem; }
 .note { color: #46507A; font-size: 1rem; margin-bottom: 1rem; }
@@ -221,7 +226,7 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--gutter); }
 .forecast-view img { width: 100%; height: 100%; object-fit: cover; transition: opacity .35s ease; }
 .forecast-view img.swap { opacity: 0; }
 .forecast-cap { position: absolute; left: 1.2rem; bottom: 1.2rem; padding: .55rem .9rem; border-radius: 12px; background: rgba(14, 21, 48, .82); backdrop-filter: blur(6px); font-weight: 600; font-size: .98rem; }
-.forecast-picker { display: flex; flex-direction: column; gap: .6rem; padding: .7rem; border-radius: 22px; background: var(--night-2); }
+.forecast-picker { display: flex; flex-direction: column; gap: .6rem; padding: .7rem; border-radius: 22px; background: var(--night-2); align-self: start; }
 .forecast-picker button { display: flex; align-items: center; gap: .7rem; min-width: 9.5rem; padding: .85rem 1rem; border: 0; border-radius: 14px; background: transparent; cursor: pointer; font: 600 1rem/1 var(--body); color: var(--muted); text-align: left; }
 .forecast-picker button:hover { color: var(--soap); background: rgba(255, 255, 255, .05); }
 .forecast-picker button[aria-checked="true"] { background: var(--gold); color: var(--on-gold); }
@@ -238,7 +243,7 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--gutter); }
 .lineup { list-style: none; margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter) 1rem; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(15rem, 1fr); gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; }
 .lineup li { scroll-snap-align: start; border-radius: 20px; overflow: hidden; background: #2B3150; position: relative; }
 .lineup img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-.lineup span { position: absolute; left: .9rem; bottom: .8rem; font: 700 1.1rem/1 var(--display); text-shadow: 0 2px 6px rgba(0, 0, 0, .5); }
+.lineup span { display: block; padding: .8rem 1rem .9rem; font: 700 1.1rem/1 var(--display); background: var(--night-2); }
 
 /* ---------- after hours ---------- */
 .after { background: #0A1026; }
@@ -247,13 +252,12 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--gutter); }
 .after-grid img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .after-grid figcaption { position: absolute; inset: auto 0 0 0; padding: 3.5rem 1.3rem 1.2rem; background: linear-gradient(rgba(10, 16, 38, 0), rgba(10, 16, 38, .94) 55%); font-size: 1rem; line-height: 1.45; color: #DCE2F7; }
 .after-grid figcaption b { display: block; font: 700 1.35rem/1.15 var(--display); color: var(--soap); margin-bottom: .25rem; }
-.a-crew { grid-column: span 4; min-height: 28rem; }
-.a-night { grid-column: span 2; }
-.a-boss, .a-cat, .a-arcade { grid-column: span 2; }
+.a-wide { grid-column: span 4; min-height: 28rem; }
+.a-night, .a-boss, .a-cat, .a-people { grid-column: span 2; }
 @media (max-width: 1000px) {
   .after-grid { grid-template-columns: 1fr 1fr; }
-  .a-crew { grid-column: 1 / -1; min-height: 22rem; }
-  .a-night, .a-boss, .a-cat, .a-arcade { grid-column: span 1; }
+  .a-wide { grid-column: 1 / -1; min-height: 22rem; }
+  .a-night, .a-boss, .a-cat, .a-people { grid-column: span 1; }
 }
 @media (max-width: 560px) { .after-grid { grid-template-columns: 1fr; } .after-grid figure { grid-column: 1 / -1 !important; } }
 

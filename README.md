@@ -1,86 +1,101 @@
-# TripleJ HQ — Website
+# TripleJHQ — Website
 
-Static marketing site for **TripleJ HQ**: Minecraft Server Hosting, 3D Printing, Car Repair and IT Managed Services.
+The website for **Mega Mansion Sweep**, TripleJHQ's first-person house-cleaning game (repo:
+`JacobSexton0926/Clean-Mega-Mansion-Game`). One page that shows the game off and collects emails
+for the Steam launch.
 
-Plain HTML, CSS and vanilla JavaScript (with self-hosted GSAP and Lenis for animation). No build step, no framework. It is deployed with Cloudflare Workers (static assets); the site itself is in `public/` and runs as-is on any web host.
+Plain HTML, CSS and vanilla JavaScript. No build step, no framework, no libraries. It is deployed
+with Cloudflare Workers (static assets); the site is in `public/` and runs as-is on any web host.
 
 ## Structure
 
 ```
-public/                         Everything served to visitors
-  index.html                    Home page (hero, status board, promises, service bays, process)
-  minecraft-hosting.html        Division 01 — Minecraft Server Hosting
-  3d-printing.html              Division 02 — 3D Printing
-  car-repair.html               Division 03 — Car Repair
-  it-services.html              Division 04 — IT Managed Services
-  assets/css/styles.css         All styles and animations (shared)
-  assets/js/main.js             All motion (intro, page transitions, board, scroll effects), menu, contact form
-  assets/vendor/                GSAP 3.15 + ScrollTrigger + SplitText (free "no charge" license) and Lenis 1.3 (MIT), self-hosted
-  assets/favicon.svg            Three-bar mark
-wrangler.jsonc                  Cloudflare config: serve public/ as static assets
+public/
+  index.html                 The whole site (one page)
+  assets/css/styles.css      All styles
+  assets/js/main.js          The scrub-the-hero effect, Outsee Mail tabs, weather viewer, sign-up form
+  assets/fonts/              Fredoka + Inter (the game's own fonts, SIL Open Font License, licences included)
+  assets/img/                Every picture, as WebP (see "Pictures" below)
+  assets/favicon.svg         The TripleJHQ mark
+  _redirects                 The old service pages (Minecraft hosting, 3D printing, car repair, IT) go to /
+wrangler.jsonc               Cloudflare config: serve public/ as static assets
 ```
 
-Every page shares the same header, contact section and footer. If you change one, change all five. On phones the navigation collapses into a Menu button.
+## What is on the page
 
-## Design system
+1. **Hero.** A picture of the Mega Mansion, covered in procedurally drawn grime. Visitors drag
+   across it to scrub it off. Like the game, a spot takes a couple of passes, and the "job" is done
+   at 85% clean (the game's `finish_at`). "Spray Oxee Clean" cleans it in one go, for keyboard users,
+   phones and anyone in a hurry. With reduced motion turned on, the sparkles are off.
+2. **Story.** The game's intro slides, in the intro's own background colours.
+3. **Houses.** The twelve job offers as an Outsee Mail inbox, word for word from
+   `scripts/data/job_data.gd`, each with a picture of that house in the game.
+4. **Tools.** Six tools from the Amozan catalogue with their price and passes, drawn with the
+   game's own item icons (`scripts/ui/item_icon.gd`).
+5. **Mopsville.** A weather picker (sunrise, sunset, storm, snow, night) that swaps the town
+   picture, then the vehicle lineup.
+6. **After hours.** Clients, the bar and club, bosses, Mittens, the townspeople.
+7. **Devlog.** Milestones from the patch notes in `scripts/data/world_data.gd`.
+8. **Coming to Steam.** Email sign-up.
 
-All colors live as CSS variables at the top of `public/assets/css/styles.css`.
+## Design
+
+The palette and fonts are the game's own UI kit (`scripts/ui/ui_kit.gd`), so the site and the game
+read as one thing. Colours are CSS variables at the top of `styles.css`:
 
 | Token | Value | Use |
 |---|---|---|
-| `--ink` | `#0D0D0D` | Main background, header, footer |
-| `--ivory` | `#F2EEE6` | Text on dark, light sections |
-| `--red` | `#C8102E` | Brand red: buttons, contact section, promises band, featured plan |
-| `--red-on-dark` | `#FF5A68` | Small red text on black |
-| `--red-ink` | `#A30D25` | Small red text on ivory |
-| `--ok` / `--warn` | `#3DDC84` / `#F5B83D` | Status colors on the board and mock-ups |
+| `--night` | `#0E1530` | Page background (the game's panel base) |
+| `--night-2` / `--night-3` | `#16204A` / `#233068` | Raised panels |
+| `--gold` / `--gold-lip` | `#FFC93C` / `#B9740A` | Buttons and money, with the darker "lip" the game's buttons have |
+| `--foam` | `#5ED8FF` | Oxee Clean cyan: focus rings, the clean meter |
+| `--soap` | `#F5F8FF` | Text, the tools section |
+| `--grime` | `#5A4526` | Dirt |
 
-Fonts (Google Fonts): **Archivo**. Headlines use the `.display` class (weight 900, condensed to 62% width, uppercase); body text is regular width. **JetBrains Mono** is used for small labels, the status board and the console in the mock-ups.
+Titles are **Fredoka** (bold, rounded, the game's title font). Body text is **Inter**.
 
-Signature pieces:
+## Pictures
 
-- **HQ board** (`.board`): a split-flap "departures board" of example jobs. Each row cycles through the messages in its `data-msgs` attribute (`[job, status, ok|warn|bad]`; job up to 16 characters, status up to 12). It is labelled "Example jobs".
-- **Product mock-ups** (`.ui`): a Minecraft server panel, a 3D print job, a car inspection report and an IT status board, built in HTML/CSS. They are decorative examples (`aria-hidden`), and animate in when scrolled into view.
-- **Home hero**: the four giant words are links to the four service pages.
+Every picture is rendered from the game itself, with the game repo's own dev tools (Godot 4.5,
+`xvfb-run` for a display):
 
-## Motion
+| Picture | Tool in the game repo |
+|---|---|
+| `img/hero.webp`, `img/town/*` | `godot -- --townshots --out=DIR --views=megamansion,sunrise_elm,sunset_lake,storm_night,snow_suburb,night_main` (the hero is the `megamansion` view, flipped left to right so the house sits beside the title) |
+| `img/houses/*` | `godot -- --autotest --tour --jobs=projects,... --out=DIR` (a picture inside each house, with the game's HUD) |
+| `img/tools/*` | `ItemIcon.make(id, 480)` from `scripts/ui/item_icon.gd`, drawn on a transparent window |
+| `img/rides/*` | `godot -s res://scripts/dev/vehicle_preview.gd -- --out=DIR` |
+| `img/extra/bosses`, `cat`, `people` | `boss_preview.gd`, `cat_preview.gd`, `people_preview.gd` in `scripts/dev/` |
+| `img/extra/club.webp` | `assets/instogrom/club_floor.jpg` in the game repo |
 
-Built with GSAP (ScrollTrigger, SplitText) and Lenis smooth scrolling, all self-hosted in `assets/vendor/`.
+Convert a PNG with Pillow: `Image.open(src).convert("RGB").save(dst, "WEBP", quality=80, method=6)`.
 
-- **Intro**: on a visitor's first page view, the three logo bars draw in and the page is revealed by a black-then-red wipe. Moving between pages plays a short red/black wipe.
-- **Hero**: headline letters rise in one by one; on desktop a red spotlight follows the mouse across the four words.
-- **HQ board**: real split-flap tiles (top and bottom halves flip in 3D). The board wakes up blank and clatters into place, then cycles every few seconds.
-- **Services (desktop)**: the section pins in place and each service swaps in with a 3D tilt as you scroll, with snapping between them. On phones they simply stack.
-- **Live mock-ups**: the Minecraft console keeps logging joins and chat, the print job's layer count and progress keep climbing, the IT help-desk ticket toggles to resolved.
-- **Details**: scroll-scrubbed statement, process line that lights each step, magnetic buttons with rolling labels, 3D tilt and glare on cards, header that hides on scroll down, scroll progress bar, curtain-reveal footer.
+## Sign-up form
 
-Everything is switched off for visitors whose device has "reduce motion" turned on, and the site still works fully if JavaScript doesn't load.
+The Steam sign-up posts to `https://formspree.io/f/YOUR_FORM_ID`. Make a free form at formspree.io
+and put its id in `public/index.html`. Until then the form says sign-ups open soon instead of
+sending anything.
 
-## Before launch — fill in placeholders
+## Updating the devlog
 
-Search the project for `[` to find every placeholder:
-
-- `[YOUR PHONE]`, `[YOUR EMAIL]`, `[YOUR ADDRESS]`, `[YOUR SERVICE AREA]`, `[YEAR]`
-- Pricing: `[$X]`, `[X] GB`, `[X] concurrent players`
-- `[TIMEFRAME]`, `[SUPPORT HOURS]`, `[SHOP HOURS]`, `[SHOP ADDRESS]`, `[WARRANTY TERMS]`, `[SLA]`, `[SERVICE AREA]`, `[X × X × X mm]`, `[WARRANTY / GUARANTEE TERMS]`
-
-## Contact form
-
-The form posts to `https://formspree.io/f/YOUR_FORM_ID`. Create a free form at formspree.io and replace `YOUR_FORM_ID` in **all five** HTML files. Until then, the form shows a "not connected" message instead of submitting.
+The devlog's headline counts the patch notes in the game ("332 updates", the number of
+`"version": "v` entries in `PATCH_NOTES` in `scripts/data/world_data.gd` on Dec 8 2026). When a new
+milestone ships, change the number and the last item of the timeline in `index.html`.
 
 ## Deploy on Cloudflare
 
-The repo is connected to the Cloudflare Workers project `triplejhq-website`. Every push builds and deploys automatically:
+The repo is connected to the Cloudflare Workers project `triplejhq-website`. Every push builds and
+deploys automatically:
 
 - Build command: none
 - Deploy command: `npx wrangler deploy`
 - `wrangler.jsonc` tells Cloudflare to serve only the `public/` folder.
 
-The live site is at the project's `*.workers.dev` address, shown in the Cloudflare dashboard. A custom domain can be added there under **Settings → Domains & Routes**.
+The live site is at the project's `*.workers.dev` address, shown in the Cloudflare dashboard. A
+custom domain can be added there under **Settings → Domains & Routes**.
 
-## Prompt for Claude Code
+## Checking it locally
 
-> This repo is a finished static website for TripleJ HQ (see README.md). Keep the design, copy and animations exactly as they are. Please:
-> 1. Replace these placeholders across all five pages in `public/` with my real details: [list them here].
-> 2. Replace `YOUR_FORM_ID` with my Formspree form ID: [ID].
-> 3. Check that every page loads with no console errors and works at phone width.
+```bash
+cd public && python3 -m http.server 8000     # then open http://localhost:8000
+```
