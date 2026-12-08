@@ -3,298 +3,297 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TripleJ HQ — Minecraft Hosting, 3D Printing, Car Repair & Managed IT</title>
-<meta name="description" content="TripleJ HQ: Minecraft server hosting, 3D printing, car repair and managed IT services, held to one standard.">
-<meta property="og:title" content="TripleJ HQ — Minecraft Hosting, 3D Printing, Car Repair & Managed IT">
-<meta property="og:description" content="TripleJ HQ: Minecraft server hosting, 3D printing, car repair and managed IT services, held to one standard.">
-<meta name="theme-color" content="#0D0D0D">
+<title>Mega Mansion Sweep, a first-person cleaning game by TripleJHQ</title>
+<meta name="description" content="You failed at rap, so you started a cleaning business. Scrub your way from Apartment 4B to a trillionaire's Mega Mansion, alone or with three friends. Coming to Steam.">
+<meta property="og:title" content="Mega Mansion Sweep">
+<meta property="og:description" content="A first-person cleaning game. Twelve filthy houses, one free-roam town, one trillionaire's mansion. Coming to Steam.">
+<meta property="og:image" content="assets/img/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E1530">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/Fredoka-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/hero.webp" as="image">
 <link rel="stylesheet" href="assets/css/styles.css">
-<script>(function(d){d.classList.add('js');try{if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('anim');var s=window.sessionStorage;if(s.getItem('tj-pt')==='1')d.classList.add('pt-enter');else if(!s.getItem('tj-seen'))d.classList.add('intro')}catch(e){}})(document.documentElement)</script>
-<script src="assets/vendor/gsap.min.js" defer></script>
-<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
-<script src="assets/vendor/SplitText.min.js" defer></script>
-<script src="assets/vendor/lenis.min.js" defer></script>
+<script>document.documentElement.classList.add('js')</script>
 <script src="assets/js/main.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="pt" aria-hidden="true"><div class="pt-red"></div><div class="pt-ink"><span class="pt-mark"><i></i><i></i><i></i></span></div></div>
 
-<header class="site-header">
-  <div class="wrap">
-    <a class="logo" href="index.html" aria-label="TripleJ HQ home"><span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>TripleJ <b>HQ</b></span></a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
-    <nav class="nav" id="site-nav" aria-label="Primary">
-      <a href="index.html" aria-current="page"><span class="roll"><span data-text="Overview">Overview</span></span></a>
-      <a href="minecraft-hosting.html"><span class="roll"><span data-text="Server Hosting">Server Hosting</span></span></a>
-      <a href="3d-printing.html"><span class="roll"><span data-text="3D Printing">3D Printing</span></span></a>
-      <a href="car-repair.html"><span class="roll"><span data-text="Car Repair">Car Repair</span></span></a>
-      <a href="it-services.html"><span class="roll"><span data-text="Managed IT">Managed IT</span></span></a>
-    </nav>
-    <a class="btn sm header-cta" href="#contact"><span class="roll"><span data-text="Get a quote">Get a quote</span></span> <span class="ar" aria-hidden="true">→</span></a>
-  </div>
-  <span class="progress" aria-hidden="true"></span>
+<header class="top">
+  <a class="studio" href="#top" aria-label="TripleJHQ, back to the top">
+    <svg class="studio-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#FFC93C"/><path d="M9 8h3.4v13.2a3 3 0 0 1-3 3H8v-3h1z M14.6 8H18v13.2a3 3 0 0 1-3 3h-1.4v-3h1z M20.2 8h3.4v13.2a3 3 0 0 1-3 3h-1.4v-3h1z" fill="#0E1530"/></svg>
+    <span>TripleJHQ</span>
+  </a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#story">Story</a>
+    <a href="#houses">Houses</a>
+    <a href="#tools">Tools</a>
+    <a href="#town">Mopsville</a>
+    <a href="#devlog">Devlog</a>
+  </nav>
+  <a class="btn btn-gold btn-sm" href="#steam">Coming to Steam</a>
 </header>
 
 <main id="main">
 
-  <section class="hero home-hero">
-    <div class="wrap">
-      <div class="hero-grid">
-        <h1 class="words display"><span class="sr-only">TripleJ HQ: </span>
-          <a href="minecraft-hosting.html"><span class="wi"><span class="w">Servers.</span><span class="w-fill" aria-hidden="true">Servers.</span><span class="tag">01 · Hosting</span></span></a>
-          <a href="3d-printing.html"><span class="wi"><span class="w">Parts.</span><span class="w-fill" aria-hidden="true">Parts.</span><span class="tag">02 · 3D printing</span></span></a>
-          <a href="car-repair.html"><span class="wi"><span class="w">Cars.</span><span class="w-fill" aria-hidden="true">Cars.</span><span class="tag">03 · Car repair</span></span></a>
-          <a href="it-services.html"><span class="wi"><span class="w">Computers.</span><span class="w-fill" aria-hidden="true">Computers.</span><span class="tag">04 · IT</span></span></a>
-        </h1>
-        <div class="hero-side reveal d2" data-hero>
-          <span class="label">One shop · four services</span>
-          <p class="lead">TripleJ HQ hosts Minecraft servers, prints custom parts, fixes cars and light trucks, and runs IT for small businesses. You get a straight answer and a written quote before any work starts.</p>
-          <div class="btn-row"><a class="btn" href="#contact"><span class="roll"><span data-text="Get a quote">Get a quote</span></span> <span class="ar" aria-hidden="true">→</span></a><a class="btn ghost" href="#services"><span class="roll"><span data-text="See what we do">See what we do</span></span></a></div>
-        </div>
-      </div>
-      <div class="board reveal d2" role="img" aria-label="Example status board. Server hosting: Survival-Smp, online 12/20; 3D printing: Bracket_V3 X12, printing 46%; Car repair: Bay 1 F-150, awaiting you; Managed IT: Office Network, all normal">
-        <div class="board-head"><b>HQ board</b><span>Example jobs</span></div>
-        <div class="board-row ok" data-msgs="[[&quot;SURVIVAL-SMP&quot;, &quot;ONLINE 12/20&quot;, &quot;ok&quot;], [&quot;MODPACK-SMP&quot;, &quot;BACKUP DONE&quot;, &quot;ok&quot;], [&quot;CREATIVE-01&quot;, &quot;ONLINE 3/10&quot;, &quot;ok&quot;]]">
-          <span class="lamp" aria-hidden="true"></span>
-          <span class="board-label">Server hosting</span>
-          <span class="tiles job" aria-hidden="true"><span class="fl" data-c="S"><span class="h u"><b>S</b></span><span class="h l"><b>S</b></span></span><span class="fl" data-c="U"><span class="h u"><b>U</b></span><span class="h l"><b>U</b></span></span><span class="fl" data-c="R"><span class="h u"><b>R</b></span><span class="h l"><b>R</b></span></span><span class="fl" data-c="V"><span class="h u"><b>V</b></span><span class="h l"><b>V</b></span></span><span class="fl" data-c="I"><span class="h u"><b>I</b></span><span class="h l"><b>I</b></span></span><span class="fl" data-c="V"><span class="h u"><b>V</b></span><span class="h l"><b>V</b></span></span><span class="fl" data-c="A"><span class="h u"><b>A</b></span><span class="h l"><b>A</b></span></span><span class="fl" data-c="L"><span class="h u"><b>L</b></span><span class="h l"><b>L</b></span></span><span class="fl" data-c="-"><span class="h u"><b>-</b></span><span class="h l"><b>-</b></span></span><span class="fl" data-c="S"><span class="h u"><b>S</b></span><span class="h l"><b>S</b></span></span><span class="fl" data-c="M"><span class="h u"><b>M</b></span><span class="h l"><b>M</b></span></span><span class="fl" data-c="P"><span class="h u"><b>P</b></span><span class="h l"><b>P</b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span></span>
-          <span class="tiles status" aria-hidden="true"><span class="fl" data-c="O"><span class="h u"><b>O</b></span><span class="h l"><b>O</b></span></span><span class="fl" data-c="N"><span class="h u"><b>N</b></span><span class="h l"><b>N</b></span></span><span class="fl" data-c="L"><span class="h u"><b>L</b></span><span class="h l"><b>L</b></span></span><span class="fl" data-c="I"><span class="h u"><b>I</b></span><span class="h l"><b>I</b></span></span><span class="fl" data-c="N"><span class="h u"><b>N</b></span><span class="h l"><b>N</b></span></span><span class="fl" data-c="E"><span class="h u"><b>E</b></span><span class="h l"><b>E</b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span><span class="fl" data-c="1"><span class="h u"><b>1</b></span><span class="h l"><b>1</b></span></span><span class="fl" data-c="2"><span class="h u"><b>2</b></span><span class="h l"><b>2</b></span></span><span class="fl" data-c="/"><span class="h u"><b>/</b></span><span class="h l"><b>/</b></span></span><span class="fl" data-c="2"><span class="h u"><b>2</b></span><span class="h l"><b>2</b></span></span><span class="fl" data-c="0"><span class="h u"><b>0</b></span><span class="h l"><b>0</b></span></span></span>
-        </div>
-        <div class="board-row warn" data-msgs="[[&quot;BRACKET_V3 X12&quot;, &quot;PRINTING 46%&quot;, &quot;warn&quot;], [&quot;GASKET TPU X40&quot;, &quot;READY&quot;, &quot;ok&quot;], [&quot;HOUSING CLIP&quot;, &quot;QUOTED&quot;, &quot;ok&quot;]]">
-          <span class="lamp" aria-hidden="true"></span>
-          <span class="board-label">3D printing</span>
-          <span class="tiles job" aria-hidden="true"><span class="fl" data-c="B"><span class="h u"><b>B</b></span><span class="h l"><b>B</b></span></span><span class="fl" data-c="R"><span class="h u"><b>R</b></span><span class="h l"><b>R</b></span></span><span class="fl" data-c="A"><span class="h u"><b>A</b></span><span class="h l"><b>A</b></span></span><span class="fl" data-c="C"><span class="h u"><b>C</b></span><span class="h l"><b>C</b></span></span><span class="fl" data-c="K"><span class="h u"><b>K</b></span><span class="h l"><b>K</b></span></span><span class="fl" data-c="E"><span class="h u"><b>E</b></span><span class="h l"><b>E</b></span></span><span class="fl" data-c="T"><span class="h u"><b>T</b></span><span class="h l"><b>T</b></span></span><span class="fl" data-c="_"><span class="h u"><b>_</b></span><span class="h l"><b>_</b></span></span><span class="fl" data-c="V"><span class="h u"><b>V</b></span><span class="h l"><b>V</b></span></span><span class="fl" data-c="3"><span class="h u"><b>3</b></span><span class="h l"><b>3</b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span><span class="fl" data-c="X"><span class="h u"><b>X</b></span><span class="h l"><b>X</b></span></span><span class="fl" data-c="1"><span class="h u"><b>1</b></span><span class="h l"><b>1</b></span></span><span class="fl" data-c="2"><span class="h u"><b>2</b></span><span class="h l"><b>2</b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span></span>
-          <span class="tiles status" aria-hidden="true"><span class="fl" data-c="P"><span class="h u"><b>P</b></span><span class="h l"><b>P</b></span></span><span class="fl" data-c="R"><span class="h u"><b>R</b></span><span class="h l"><b>R</b></span></span><span class="fl" data-c="I"><span class="h u"><b>I</b></span><span class="h l"><b>I</b></span></span><span class="fl" data-c="N"><span class="h u"><b>N</b></span><span class="h l"><b>N</b></span></span><span class="fl" data-c="T"><span class="h u"><b>T</b></span><span class="h l"><b>T</b></span></span><span class="fl" data-c="I"><span class="h u"><b>I</b></span><span class="h l"><b>I</b></span></span><span class="fl" data-c="N"><span class="h u"><b>N</b></span><span class="h l"><b>N</b></span></span><span class="fl" data-c="G"><span class="h u"><b>G</b></span><span class="h l"><b>G</b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span><span class="fl" data-c="4"><span class="h u"><b>4</b></span><span class="h l"><b>4</b></span></span><span class="fl" data-c="6"><span class="h u"><b>6</b></span><span class="h l"><b>6</b></span></span><span class="fl" data-c="%"><span class="h u"><b>%</b></span><span class="h l"><b>%</b></span></span></span>
-        </div>
-        <div class="board-row warn" data-msgs="[[&quot;BAY 1 F-150&quot;, &quot;AWAITING YOU&quot;, &quot;warn&quot;], [&quot;BAY 2 CIVIC&quot;, &quot;OIL SERVICE&quot;, &quot;warn&quot;], [&quot;BAY 3 SILVERADO&quot;, &quot;DIAGNOSING&quot;, &quot;warn&quot;]]">
-          <span class="lamp" aria-hidden="true"></span>
-          <span class="board-label">Car repair</span>
-          <span class="tiles job" aria-hidden="true"><span class="fl" data-c="B"><span class="h u"><b>B</b></span><span class="h l"><b>B</b></span></span><span class="fl" data-c="A"><span class="h u"><b>A</b></span><span class="h l"><b>A</b></span></span><span class="fl" data-c="Y"><span class="h u"><b>Y</b></span><span class="h l"><b>Y</b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span><span class="fl" data-c="1"><span class="h u"><b>1</b></span><span class="h l"><b>1</b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span><span class="fl" data-c="F"><span class="h u"><b>F</b></span><span class="h l"><b>F</b></span></span><span class="fl" data-c="-"><span class="h u"><b>-</b></span><span class="h l"><b>-</b></span></span><span class="fl" data-c="1"><span class="h u"><b>1</b></span><span class="h l"><b>1</b></span></span><span class="fl" data-c="5"><span class="h u"><b>5</b></span><span class="h l"><b>5</b></span></span><span class="fl" data-c="0"><span class="h u"><b>0</b></span><span class="h l"><b>0</b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span></span>
-          <span class="tiles status" aria-hidden="true"><span class="fl" data-c="A"><span class="h u"><b>A</b></span><span class="h l"><b>A</b></span></span><span class="fl" data-c="W"><span class="h u"><b>W</b></span><span class="h l"><b>W</b></span></span><span class="fl" data-c="A"><span class="h u"><b>A</b></span><span class="h l"><b>A</b></span></span><span class="fl" data-c="I"><span class="h u"><b>I</b></span><span class="h l"><b>I</b></span></span><span class="fl" data-c="T"><span class="h u"><b>T</b></span><span class="h l"><b>T</b></span></span><span class="fl" data-c="I"><span class="h u"><b>I</b></span><span class="h l"><b>I</b></span></span><span class="fl" data-c="N"><span class="h u"><b>N</b></span><span class="h l"><b>N</b></span></span><span class="fl" data-c="G"><span class="h u"><b>G</b></span><span class="h l"><b>G</b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span><span class="fl" data-c="Y"><span class="h u"><b>Y</b></span><span class="h l"><b>Y</b></span></span><span class="fl" data-c="O"><span class="h u"><b>O</b></span><span class="h l"><b>O</b></span></span><span class="fl" data-c="U"><span class="h u"><b>U</b></span><span class="h l"><b>U</b></span></span></span>
-        </div>
-        <div class="board-row ok" data-msgs="[[&quot;OFFICE NETWORK&quot;, &quot;ALL NORMAL&quot;, &quot;ok&quot;], [&quot;BACKUPS 02:00&quot;, &quot;VERIFIED&quot;, &quot;ok&quot;], [&quot;PRINTER 2ND FL&quot;, &quot;IN PROGRESS&quot;, &quot;warn&quot;]]">
-          <span class="lamp" aria-hidden="true"></span>
-          <span class="board-label">Managed IT</span>
-          <span class="tiles job" aria-hidden="true"><span class="fl" data-c="O"><span class="h u"><b>O</b></span><span class="h l"><b>O</b></span></span><span class="fl" data-c="F"><span class="h u"><b>F</b></span><span class="h l"><b>F</b></span></span><span class="fl" data-c="F"><span class="h u"><b>F</b></span><span class="h l"><b>F</b></span></span><span class="fl" data-c="I"><span class="h u"><b>I</b></span><span class="h l"><b>I</b></span></span><span class="fl" data-c="C"><span class="h u"><b>C</b></span><span class="h l"><b>C</b></span></span><span class="fl" data-c="E"><span class="h u"><b>E</b></span><span class="h l"><b>E</b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span><span class="fl" data-c="N"><span class="h u"><b>N</b></span><span class="h l"><b>N</b></span></span><span class="fl" data-c="E"><span class="h u"><b>E</b></span><span class="h l"><b>E</b></span></span><span class="fl" data-c="T"><span class="h u"><b>T</b></span><span class="h l"><b>T</b></span></span><span class="fl" data-c="W"><span class="h u"><b>W</b></span><span class="h l"><b>W</b></span></span><span class="fl" data-c="O"><span class="h u"><b>O</b></span><span class="h l"><b>O</b></span></span><span class="fl" data-c="R"><span class="h u"><b>R</b></span><span class="h l"><b>R</b></span></span><span class="fl" data-c="K"><span class="h u"><b>K</b></span><span class="h l"><b>K</b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span></span>
-          <span class="tiles status" aria-hidden="true"><span class="fl" data-c="A"><span class="h u"><b>A</b></span><span class="h l"><b>A</b></span></span><span class="fl" data-c="L"><span class="h u"><b>L</b></span><span class="h l"><b>L</b></span></span><span class="fl" data-c="L"><span class="h u"><b>L</b></span><span class="h l"><b>L</b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span><span class="fl" data-c="N"><span class="h u"><b>N</b></span><span class="h l"><b>N</b></span></span><span class="fl" data-c="O"><span class="h u"><b>O</b></span><span class="h l"><b>O</b></span></span><span class="fl" data-c="R"><span class="h u"><b>R</b></span><span class="h l"><b>R</b></span></span><span class="fl" data-c="M"><span class="h u"><b>M</b></span><span class="h l"><b>M</b></span></span><span class="fl" data-c="A"><span class="h u"><b>A</b></span><span class="h l"><b>A</b></span></span><span class="fl" data-c="L"><span class="h u"><b>L</b></span><span class="h l"><b>L</b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span><span class="fl" data-c=" "><span class="h u"><b> </b></span><span class="h l"><b> </b></span></span></span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec red">
-    <div class="wrap">
-      <p class="statement">We host the worlds you play in, print the parts you need, fix the vehicles you rely on and run the systems your business depends on — <em>with the same care, every time.</em></p>
-      <div class="promises">
-        <div class="promise reveal"><span class="n">01</span><h3>Written quote first</h3><p>Every job starts with scope and cost in writing. Nothing proceeds without your OK.</p></div>
-        <div class="promise reveal d1"><span class="n">02</span><h3>Talk to who does the work</h3><p>You deal directly with the person on your job — never a ticket queue.</p></div>
-        <div class="promise reveal d2"><span class="n">03</span><h3>Work that’s backed</h3><p>Every job is documented and backed by [WARRANTY / GUARANTEE TERMS].</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec light" id="services">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <div><span class="label">What we do</span><h2 class="display">Four bays.<br>One standard.</h2></div>
-        <p>Pick one, or bring us a project that needs a few of them.</p>
-      </div>
-      <div class="bays">
-      <article class="bay">
-        <div class="bay-copy reveal">
-          <span class="bay-num" aria-hidden="true">01</span>
-          <h3>Server hosting</h3>
-          <p>Managed Minecraft hosting for private worlds, modded communities and multi-server networks. Set up, updated and backed up for you.</p>
-          <ul class="ticks"><li>Paper, Fabric and Forge</li><li>Automated, scheduled backups</li><li>Full admin access</li></ul>
-          <a class="btn ink" href="minecraft-hosting.html"><span class="roll"><span data-text="Server hosting">Server hosting</span></span> <span class="ar" aria-hidden="true">→</span></a>
-        </div>
-        <div class="bay-media">
-<div class="live reveal d1">
-<div class="ui" aria-hidden="true">
-  <div class="ui-bar"><span class="ui-dots"><i></i><i></i><i></i></span><span class="ui-title">survival-smp · Paper</span><span class="pill ok">Online</span></div>
-  <div class="ui-stats">
-    <div class="ui-stat"><span>Players</span><b class="js-players">12 / 20</b></div>
-    <div class="ui-stat"><span>TPS</span><b>20.0</b></div>
-    <div class="ui-stat"><span>Memory</span><b>5.1 / 8 GB</b><div class="meter"><i style="width:64%"></i></div></div>
-    <div class="ui-stat"><span>Uptime</span><b>14d 6h</b></div>
+<!-- HERO: the screenshot starts filthy. Scrub it. -->
+<section class="hero" id="top" aria-labelledby="game-title">
+  <div class="hero-stage" id="stage">
+    <img class="hero-shot" src="assets/img/hero.webp" alt="The Mega Mansion from the air in the game, with its fountain, pool and long drive" width="1920" height="1080" fetchpriority="high">
+    <canvas class="grime" id="grime" aria-hidden="true"></canvas>
+    <div class="sparkles" id="sparkles" aria-hidden="true"></div>
   </div>
-<pre class="console js-console"><span class="ln" style="--i:0"><span class="t">[09:12:04 INFO]</span> Preparing level "world"</span><span class="ln" style="--i:1"><span class="t">[09:12:09 INFO]</span> <span class="g">Done (5.218s)! For help, type "help"</span></span><span class="ln" style="--i:2"><span class="t">[09:40:22 INFO]</span> alex_builds joined the game</span><span class="ln" style="--i:3"><span class="t">[10:00:00 INFO]</span> <span class="c">[Backup]</span> world snapshot saved (1.2 GB)</span><span class="ln" style="--i:4"><span class="t">[10:03:51 INFO]</span> mira_k joined the game</span><span class="ln" style="--i:5">&gt; <span class="caret"></span></span></pre>
-  <div class="ui-actions"><span class="ui-btn">Console</span><span class="ui-btn">Files</span><span class="ui-btn">Backups</span><span class="ui-btn pri">Restart</span></div>
-</div>
-</div>
-        </div>
+  <div class="hero-copy">
+    <p class="kicker">A first-person cleaning game by TripleJHQ</p>
+    <h1 class="title" id="game-title"><span>Mega</span> <span>Mansion</span> <span>Sweep</span></h1>
+    <p class="pitch">You failed at rap. A 16-year-old on Instogrom swears cleaning houses is a money glitch. Twelve filthy houses later, a trillionaire wants his mansion done.</p>
+    <div class="btn-row">
+      <a class="btn btn-gold" href="#steam">Get told when it's on Steam</a>
+      <a class="btn btn-ghost" href="#houses">Read the job offers</a>
+    </div>
+  </div>
+  <div class="hud" id="hud">
+    <div class="hud-meter" role="progressbar" aria-label="How clean the Mega Mansion is" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="meter">
+      <span class="hud-fill" id="meter-fill"></span>
+    </div>
+    <p class="hud-text" id="hud-text" aria-live="polite"><b id="pct">0%</b> clean. Drag across the picture to scrub it.</p>
+    <button class="btn btn-foam btn-sm" type="button" id="auto-clean">Spray Oxee Clean</button>
+  </div>
+</section>
+
+<!-- STORY: the intro slides, in their own colours -->
+<section class="story" id="story" aria-labelledby="story-title">
+  <h2 class="sr-only" id="story-title">The story</h2>
+  <ol class="slides">
+    <li class="slide s1"><p class="slide-time">A while ago</p><p class="slide-line">They offered you like $15 million. Maybe like $10 million. Something like that. So you could grind from the rap.</p></li>
+    <li class="slide s2"><p class="slide-time">However</p><p class="slide-line">Your mixtape "Grind From The Rap Vol. 1" got 0 streams. Even your mom skipped it.</p></li>
+    <li class="slide s3"><p class="slide-time">2:47 AM</p><p class="slide-line">Doom scrolling Instogrom in your tiny house on Elm St., a 16-year-old with no future explains a money glitch. Cleaning up houses?</p></li>
+    <li class="slide s4"><p class="slide-time">You wake up</p><p class="slide-line">New day, new grind. Your company owns a box of Cue-Tips and a bin of crusty paper towels. Step one: grab them. Step two: make a website.</p></li>
+  </ol>
+</section>
+
+<!-- HOUSES: Outsee Mail -->
+<section class="houses" id="houses" aria-labelledby="houses-title">
+  <div class="section-head">
+    <h2 id="houses-title">Twelve houses. Every one of them emailed you first.</h2>
+    <p>Jobs land in Outsee Mail on your phone. Each house is bigger, richer and somehow dirtier than the last, from Miss Darlene's apartment to the Mega Mansion itself.</p>
+  </div>
+
+  <div class="mail" data-mail>
+    <div class="mail-bar" aria-hidden="true"><span class="mail-app">Outsee Mail</span><span class="mail-count">12 unread</span></div>
+    <div class="mail-list" role="tablist" aria-label="Job offers" aria-orientation="vertical">
+      <button role="tab" id="t-projects" aria-controls="p-projects" aria-selected="true"><span class="m-from">Miss Darlene</span><span class="m-subj">u clean houses??</span><span class="m-pay">$120</span></button>
+      <button role="tab" id="t-frathouse" aria-controls="p-frathouse" aria-selected="false" tabindex="-1"><span class="m-from">Brad</span><span class="m-subj">URGENT house mom visit</span><span class="m-pay">$190</span></button>
+      <button role="tab" id="t-trailer" aria-controls="p-trailer" aria-selected="false" tabindex="-1"><span class="m-from">Bubba Ray</span><span class="m-subj">need a clean</span><span class="m-pay">$260</span></button>
+      <button role="tab" id="t-motel" aria-controls="p-motel" aria-selected="false" tabindex="-1"><span class="m-from">Linda (Manager)</span><span class="m-subj">Room turnover before trucker convention</span><span class="m-pay">$380</span></button>
+      <button role="tab" id="t-farmhouse" aria-controls="p-farmhouse" aria-selected="false" tabindex="-1"><span class="m-from">Grandpa Earl</span><span class="m-subj">GOATS</span><span class="m-pay">$480</span></button>
+      <button role="tab" id="t-suburb" aria-controls="p-suburb" aria-selected="false" tabindex="-1"><span class="m-from">Karen &amp; Greg</span><span class="m-subj">Cleaning Service Inquiry (URGENT)</span><span class="m-pay">$600</span></button>
+      <button role="tab" id="t-lakehouse" aria-controls="p-lakehouse" aria-selected="false" tabindex="-1"><span class="m-from">Chad Brogan</span><span class="m-subj">quick favor (paid)</span><span class="m-pay">$1,500</span></button>
+      <button role="tab" id="t-penthouse" aria-controls="p-penthouse" aria-selected="false" tabindex="-1"><span class="m-from">Skyler Vanderbank</span><span class="m-subj">post-launch party reset</span><span class="m-pay">$2,500</span></button>
+      <button role="tab" id="t-yacht" aria-controls="p-yacht" aria-selected="false" tabindex="-1"><span class="m-from">Captain Trent</span><span class="m-subj">Deep clean before the regatta</span><span class="m-pay">$3,200</span></button>
+      <button role="tab" id="t-celebrity" aria-controls="p-celebrity" aria-selected="false" tabindex="-1"><span class="m-from">DJ Kaleidoscope</span><span class="m-subj">Confidential - After Party</span><span class="m-pay">$4,000</span></button>
+      <button role="tab" id="t-guesthouse" aria-controls="p-guesthouse" aria-selected="false" tabindex="-1"><span class="m-from">Ewon Muss</span><span class="m-subj">A test.</span><span class="m-pay">$9,000</span></button>
+      <button role="tab" id="t-megamansion" aria-controls="p-megamansion" aria-selected="false" tabindex="-1" class="m-final"><span class="m-from">Ewon Muss</span><span class="m-subj">You have been selected.</span><span class="m-pay">$25,000</span></button>
+    </div>
+
+    <div class="mail-panes">
+      <article role="tabpanel" id="p-projects" aria-labelledby="t-projects" class="pane">
+        <header><h3>u clean houses??</h3><p class="pane-meta">From Miss Darlene &lt;darlene.4b@outsee.com&gt; for Apartment 4B, The Projects, Illinois</p></header>
+        <p class="pane-body">Hi I saw ur website. My grandson said you clean houses?? My apartment is a MESS and my landlord is doing inspection friday. I can pay $120. The door is unlocked just come in. Please don't touch the fish tank.<br><br>- Miss Darlene</p>
+        <figure><img src="assets/img/houses/projects.webp" alt="Miss Darlene's living room in the game, before cleaning" loading="lazy" width="1280" height="720"></figure>
       </article>
-      <article class="bay">
-        <div class="bay-copy reveal">
-          <span class="bay-num" aria-hidden="true">02</span>
-          <h3>3D printing</h3>
-          <p>Prototypes, replacement parts and short production runs — printed from your file, or modeled from your measurements.</p>
-          <ul class="ticks"><li>STL, 3MF and STEP files</li><li>PLA, PETG, TPU and ASA</li><li>CAD modeling available</li></ul>
-          <a class="btn ink" href="3d-printing.html"><span class="roll"><span data-text="3D printing">3D printing</span></span> <span class="ar" aria-hidden="true">→</span></a>
-        </div>
-        <div class="bay-media">
-<div class="live reveal d1">
-<div class="ui light js-print" aria-hidden="true">
-  <div class="ui-bar"><span class="ui-dots"><i></i><i></i><i></i></span><span class="ui-title">Print job · bracket_v3.step</span><span class="pill warn">Printing</span></div>
-  <div class="print">
-    <div class="print-viz"><i class="done" style="width:92%;--i:0"></i><i class="done" style="width:92%;--i:1"></i><i class="done" style="width:88%;--i:2"></i><i class="done" style="width:84%;--i:3"></i><i class="done" style="width:80%;--i:4"></i><i class="done" style="width:76%;--i:5"></i><i class="now" style="width:72%;--i:6"></i><i class="todo" style="width:68%;--i:7"></i><i class="todo" style="width:64%;--i:8"></i><i class="todo" style="width:60%;--i:9"></i><i class="todo" style="width:56%;--i:10"></i><i class="todo" style="width:52%;--i:11"></i><i class="todo" style="width:48%;--i:12"></i></div>
-    <ul class="ui-rows">
-    <li class="ui-row" style="--i:0"><span class="name">Material</span><span class="val">PETG · Black</span></li>
-    <li class="ui-row" style="--i:1"><span class="name">Layer height</span><span class="val">0.20 mm</span></li>
-    <li class="ui-row" style="--i:2"><span class="name">Infill</span><span class="val">40% gyroid</span></li>
-    <li class="ui-row" style="--i:3"><span class="name">Quantity</span><span class="val js-qty">3 of 12</span></li>
+      <article role="tabpanel" id="p-frathouse" aria-labelledby="t-frathouse" class="pane" hidden>
+        <header><h3>URGENT house mom visit</h3><p class="pane-meta">From Brad &lt;brad@chichipong.edu&gt; for Chi Chi Pong Frat House, Indiana</p></header>
+        <p class="pane-body">yo our house mom is visiting tomorrow and the house is not mom-ready. like at all. we found $190 in the couch cushions, it's yours.<br><br>do NOT open the bathtub. we don't know what's in there either.<br><br>- Brad, Social Chair</p>
+        <figure><img src="assets/img/houses/frathouse.webp" alt="The Chi Chi Pong frat house party room in the game, covered in red cups" loading="lazy" width="1280" height="720"></figure>
+      </article>
+      <article role="tabpanel" id="p-trailer" aria-labelledby="t-trailer" class="pane" hidden>
+        <header><h3>need a clean</h3><p class="pane-meta">From Bubba Ray &lt;bubbaray69@outsee.com&gt; for Double-Wide on Lot 12, Alabama</p></header>
+        <p class="pane-body">yo heard u cleaned darlenes place. my ex left and so did my standards. $260 cash. watch out for the possum he is chill tho</p>
+        <figure><img src="assets/img/houses/trailer.webp" alt="Inside Bubba Ray's double-wide trailer in the game" loading="lazy" width="1280" height="720"></figure>
+      </article>
+      <article role="tabpanel" id="p-motel" aria-labelledby="t-motel" class="pane" hidden>
+        <header><h3>Room turnover before trucker convention</h3><p class="pane-meta">From Linda &lt;frontdesk@snooze-inn.biz&gt; for Snooze-Inn Motel, Rooms 1-4, Arizona</p></header>
+        <p class="pane-body">Hi hon. Rooms 1 through 4 need turning over before the trucker convention checks in tonight. $380. Ignore the noises from the ice machine, it does that.<br><br>- Linda, Snooze-Inn Motel (Vacancy!)</p>
+        <figure><img src="assets/img/houses/motel.webp" alt="A Snooze-Inn motel room in the game" loading="lazy" width="1280" height="720"></figure>
+      </article>
+      <article role="tabpanel" id="p-farmhouse" aria-labelledby="t-farmhouse" class="pane" hidden>
+        <header><h3>GOATS</h3><p class="pane-meta">From Grandpa Earl &lt;earl.farms1952@outsee.com&gt; for Grandpa Earl's Farmhouse, Iowa</p></header>
+        <p class="pane-body">THE GOATS GOT IN THE HOUSE AGAIN. I DONT KNOW HOW TO TURN OFF CAPS LOCK. $480 AND A DOZEN EGGS.<br><br>EARL</p>
+        <figure><img src="assets/img/houses/farmhouse.webp" alt="Grandpa Earl's farmhouse in the game" loading="lazy" width="1280" height="720"></figure>
+      </article>
+      <article role="tabpanel" id="p-suburb" aria-labelledby="t-suburb" class="pane" hidden>
+        <header><h3>Cleaning Service Inquiry (URGENT)</h3><p class="pane-meta">From Karen &lt;karen.speaks.to.managers@outsee.com&gt; for Split-Level on Maple Ct., Ohio</p></header>
+        <p class="pane-body">Hello. We are hosting the HOA barbecue Saturday and the kids had a "sleepover" (3 weeks). Your reviews are adequate. $600, and I WILL be checking the baseboards.<br><br>- Karen</p>
+        <figure><img src="assets/img/houses/suburb.webp" alt="Karen and Greg's split-level house in the game" loading="lazy" width="1280" height="720"></figure>
+      </article>
+      <article role="tabpanel" id="p-lakehouse" aria-labelledby="t-lakehouse" class="pane" hidden>
+        <header><h3>quick favor (paid)</h3><p class="pane-meta">From Chad Brogan &lt;chad@brogancapital.vc&gt; for Lake House, Tahoe-ish, Nevada</p></header>
+        <p class="pane-body">bro. BRO. we threw a "small" pre-seed celebration. need it spotless before my LPs visit. $1.5k. NDA attached (not really)</p>
+        <figure><img src="assets/img/houses/lakehouse.webp" alt="Chad's lake house at sunset in the game" loading="lazy" width="1280" height="720"></figure>
+      </article>
+      <article role="tabpanel" id="p-penthouse" aria-labelledby="t-penthouse" class="pane" hidden>
+        <header><h3>post-launch party reset</h3><p class="pane-meta">From Skyler Vanderbank &lt;skyler@vanderbank.capital&gt; for Downtown Penthouse, 88th Floor, New York</p></header>
+        <p class="pane-body">My NFT launch party went great (the NFTs did not). Penthouse needs a full reset. $2,500 in real money, not tokens.<br><br>The elevator code is 1234. Please don't tell anyone the elevator code is 1234.<br><br>- Skyler</p>
+        <figure><img src="assets/img/houses/penthouse.webp" alt="Downtown Mopsville and Vanderbank Tower in the game" loading="lazy" width="1280" height="720"></figure>
+      </article>
+      <article role="tabpanel" id="p-yacht" aria-labelledby="t-yacht" class="pane" hidden>
+        <header><h3>Deep clean before the regatta</h3><p class="pane-meta">From Captain Trent &lt;captain@taxwriteoff.yacht&gt; for The S.S. Tax Write-Off, Florida</p></header>
+        <p class="pane-body">Ahoy. The S.S. Tax Write-Off needs a deep clean before Saturday's regatta. $3,200. Shoes off on deck. Do not touch the captain's hat collection.<br><br>- Captain Trent (not a real captain)</p>
+        <figure><img src="assets/img/houses/yacht.webp" alt="The yacht S.S. Tax Write-Off at the marina in the game" loading="lazy" width="1280" height="720"></figure>
+      </article>
+      <article role="tabpanel" id="p-celebrity" aria-labelledby="t-celebrity" class="pane" hidden>
+        <header><h3>Confidential - After Party</h3><p class="pane-meta">From DJ K's manager &lt;mgmt@djkaleidoscope.fm&gt; for Hollywood Hills Modern, California</p></header>
+        <p class="pane-body">Hi, this is DJ K's manager. After-party situation. Discretion required. $4,000. Do NOT open the walk-in fridge.</p>
+        <figure><img src="assets/img/houses/celebrity.webp" alt="DJ Kaleidoscope's modern house in the hills in the game" loading="lazy" width="1280" height="720"></figure>
+      </article>
+      <article role="tabpanel" id="p-guesthouse" aria-labelledby="t-guesthouse" class="pane" hidden>
+        <header><h3>A test.</h3><p class="pane-meta">From Ewon Muss &lt;ewon@x.muss&gt; for Ewon Muss's Guest House, Texas</p></header>
+        <p class="pane-body">I have seen your work. Before you may enter the Mega Mansion, you will clean my guest house. It is 40% larger than your home town. $9,000.<br><br>The robots will be watching.<br><br>- Ewon Muss</p>
+        <figure><img src="assets/img/houses/guesthouse.webp" alt="Ewon Muss's guest house behind the gates in the game" loading="lazy" width="1280" height="720"></figure>
+      </article>
+      <article role="tabpanel" id="p-megamansion" aria-labelledby="t-megamansion" class="pane" hidden>
+        <header><h3>You have been selected.</h3><p class="pane-meta">From Ewon Muss, Trillionaire &lt;ewon@x.muss&gt; for THE MEGA MANSION, Texas</p></header>
+        <p class="pane-body">You passed. I own 38% of your state's water, 12% of its corn, and the patent on the color beige. My mansion requires cleaning. My previous 400 cleaners have been "reassigned". $25,000.<br><br>Do not make eye contact with the robots.<br><br>- Ewon Muss, Trillionaire</p>
+        <figure><img src="assets/img/houses/megamansion.webp" alt="The Mega Mansion in the game" loading="lazy" width="1280" height="720"></figure>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS: Amozan -->
+<section class="tools" id="tools" aria-labelledby="tools-title">
+  <div class="section-head">
+    <h2 id="tools-title">Start with a used Cue-Tip. Finish with a Mini Zambroni.</h2>
+    <p>Every tool has a reach and a number of passes: how many times you scrub a spot before it comes clean. Buy upgrades on Amozan (shipping and state tax apply, unless you have Prime) or over the counter at Home Despot.</p>
+  </div>
+  <ul class="shelf">
+    <li class="item">
+      <img src="assets/img/tools/cuetip.webp" alt="" loading="lazy" width="480" height="480">
+      <h3>Dirty Cue-Tip</h3><p class="price">Free, sadly</p>
+      <p class="note">Has wax on it. Ew.</p>
+      <p class="passes" aria-label="8 passes a spot"><span style="--n:8"></span><b>8 passes</b></p>
+    </li>
+    <li class="item">
+      <img src="assets/img/tools/sponge.webp" alt="" loading="lazy" width="480" height="480">
+      <h3>Scrub Uncle</h3><p class="price">$25</p>
+      <p class="note">A nice smiley sponge.</p>
+      <p class="passes" aria-label="5 passes a spot"><span style="--n:5"></span><b>5 passes</b></p>
+    </li>
+    <li class="item">
+      <img src="assets/img/tools/squeegee.webp" alt="" loading="lazy" width="480" height="480">
+      <h3>Oxee Clean + Squeegee</h3><p class="price">$150</p>
+      <p class="note">Blue while it works, white when it's done.</p>
+      <p class="passes" aria-label="1 pass a spot"><span style="--n:1"></span><b>1 pass</b></p>
+    </li>
+    <li class="item">
+      <img src="assets/img/tools/eraser.webp" alt="" loading="lazy" width="480" height="480">
+      <h3>Majic Eraser</h3><p class="price">$100</p>
+      <p class="note">Tiny. Ruthless.</p>
+      <p class="passes" aria-label="1 pass a spot"><span style="--n:1"></span><b>1 pass</b></p>
+    </li>
+    <li class="item">
+      <img src="assets/img/tools/rumba.webp" alt="" loading="lazy" width="480" height="480">
+      <h3>Rumba Infinity</h3><p class="price">$4,500</p>
+      <p class="note">Ten robot vacuums, from Mini to Infinity. This one does the whole floor.</p>
+      <p class="passes"><b>Cleans while you don't</b></p>
+    </li>
+    <li class="item">
+      <img src="assets/img/tools/zambroni.webp" alt="" loading="lazy" width="480" height="480">
+      <h3>Mini Zambroni</h3><p class="price">$1,200</p>
+      <p class="note">One pass, any spill.</p>
+      <p class="passes" aria-label="1 pass a spot"><span style="--n:1"></span><b>1 pass</b></p>
+    </li>
+  </ul>
+</section>
+
+<!-- TOWN: Mopsville, IL, with Drizzl's forecast -->
+<section class="town" id="town" aria-labelledby="town-title">
+  <div class="section-head">
+    <h2 id="town-title">Mopsville, IL. Drive it, rain or shine.</h2>
+    <p>Between jobs the whole town is yours: a downtown of towers, a beach and marina, a gated community, the County Landfill and Old Man Hollis's cabin in the woods. The sun sets, storms roll in, snow settles on the roofs.</p>
+  </div>
+  <div class="forecast" data-forecast>
+    <div class="forecast-view">
+      <img src="assets/img/town/sunrise.webp" alt="" id="fc-img" width="1920" height="1080" loading="lazy">
+      <p class="forecast-cap" id="fc-cap" aria-live="polite">Sunrise on Elm St., where you live.</p>
+    </div>
+    <div class="forecast-picker" role="radiogroup" aria-label="Weather and time of day">
+      <button role="radio" aria-checked="true" data-src="assets/img/town/sunrise.webp" data-cap="Sunrise on Elm St., where you live."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h18M6 17a6 6 0 0 1 12 0M12 5v3M4.6 9.6l2 1.6M19.4 9.6l-2 1.6"/></svg>Sunrise</button>
+      <button role="radio" aria-checked="false" data-src="assets/img/town/sunset.webp" data-cap="Sunset over Main St."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h18M6 17a6 6 0 0 1 12 0M12 9v3M3 21h18"/></svg>Sunset</button>
+      <button role="radio" aria-checked="false" data-src="assets/img/town/storm.webp" data-cap="A thunderstorm downtown at night."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 15a4 4 0 1 1 1-7.9A5 5 0 0 1 17.6 9 3.5 3.5 0 0 1 17 15M12 13l-2 4h4l-2 4"/></svg>Storm</button>
+      <button role="radio" aria-checked="false" data-src="assets/img/town/snow.webp" data-cap="Snow in the suburbs. Mind the snowmen."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/></svg>Snow</button>
+      <button role="radio" aria-checked="false" data-src="assets/img/town/night.webp" data-cap="Main St. after dark, when the bars open."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 15.5A8 8 0 0 1 8.5 5 8 8 0 1 0 19 15.5z"/></svg>Night</button>
+    </div>
+  </div>
+
+  <div class="garage">
+    <h3>Your ride goes up with you</h3>
+    <p>Start on a unicycle, borrow your mom's minivan, and work up to a garbage truck. Crankshaft Carl will paint whatever you buy.</p>
+    <ul class="lineup" aria-label="Some of the vehicles in the game">
+      <li><img src="assets/img/rides/unicycle.webp" alt="" loading="lazy" width="560" height="315"><span>Unicycle</span></li>
+      <li><img src="assets/img/rides/minivan.webp" alt="" loading="lazy" width="560" height="315"><span>Mom's minivan</span></li>
+      <li><img src="assets/img/rides/cargovan.webp" alt="" loading="lazy" width="560" height="315"><span>Cargo van</span></li>
+      <li><img src="assets/img/rides/dumptruck.webp" alt="" loading="lazy" width="560" height="315"><span>Dump truck</span></li>
+      <li><img src="assets/img/rides/garbagetruck.webp" alt="" loading="lazy" width="560" height="315"><span>Garbage truck</span></li>
     </ul>
   </div>
-  <div class="print-progress">
-    <div class="row2"><span>Layer <b class="js-layer">142</b> of 310</span><span><b class="js-pct">46%</b> · <span class="js-left">about 2h 18m left</span></span></div>
-    <div class="meter red"><i class="js-meter" style="width:46%"></i></div>
+</section>
+
+<!-- AFTER HOURS -->
+<section class="after" aria-labelledby="after-title">
+  <div class="section-head">
+    <h2 id="after-title">Clock out whenever you like</h2>
+    <p>Mopsville keeps going after the last spill. Some of what's waiting:</p>
   </div>
-</div>
-</div>
-        </div>
-      </article>
-      <article class="bay">
-        <div class="bay-copy reveal">
-          <span class="bay-num" aria-hidden="true">03</span>
-          <h3>Car repair</h3>
-          <p>Diagnostics, maintenance and repair for cars and light trucks, domestic and import. You see what we found and approve it first.</p>
-          <ul class="ticks"><li>Diagnostics and electrical</li><li>Brakes and suspension</li><li>Scheduled maintenance</li></ul>
-          <a class="btn ink" href="car-repair.html"><span class="roll"><span data-text="Car repair">Car repair</span></span> <span class="ar" aria-hidden="true">→</span></a>
-        </div>
-        <div class="bay-media">
-<div class="live reveal d1">
-<div class="ui light" aria-hidden="true">
-  <div class="ui-bar"><span class="ui-dots"><i></i><i></i><i></i></span><span class="ui-title">Inspection report</span><span class="pill warn">Awaiting approval</span></div>
-  <div class="ui-sub"><span><b>2017 Ford F-150</b></span><span>98,214 mi</span></div>
-  <ul class="ui-rows">
-    <li class="ui-row" style="--i:0"><span class="name">Front brake pads<small>Worn below spec</small></span><span class="val">3 mm</span><span class="pill bad">Replace</span></li>
-    <li class="ui-row" style="--i:1"><span class="name">Rear brake pads</span><span class="val">7 mm</span><span class="pill ok">Good</span></li>
-    <li class="ui-row" style="--i:2"><span class="name">Tires</span><span class="val">6/32 in</span><span class="pill ok">Good</span></li>
-    <li class="ui-row" style="--i:3"><span class="name">Battery<small>Weak under load test</small></span><span class="val">12.3 V</span><span class="pill warn">Monitor</span></li>
-    <li class="ui-row" style="--i:4"><span class="name">Engine oil</span><span class="val">Due now</span><span class="pill warn">Service</span></li>
-  </ul>
-  <div class="ui-actions"><span class="note">Nothing starts until you approve.</span><span class="ui-btn">Call me</span><span class="ui-btn pri js-approve">Approve estimate</span></div>
-</div>
-</div>
-        </div>
-      </article>
-      <article class="bay">
-        <div class="bay-copy reveal">
-          <span class="bay-num" aria-hidden="true">04</span>
-          <h3>Managed IT</h3>
-          <p>Help desk, Microsoft 365, backup, networking and phones for small businesses and organizations — one monthly agreement.</p>
-          <ul class="ticks"><li>Remote and on-site help desk</li><li>Monitored backups</li><li>Network and security</li></ul>
-          <a class="btn ink" href="it-services.html"><span class="roll"><span data-text="Managed IT">Managed IT</span></span> <span class="ar" aria-hidden="true">→</span></a>
-        </div>
-        <div class="bay-media">
-<div class="live reveal d1">
-<div class="ui" aria-hidden="true">
-  <div class="ui-bar"><span class="ui-dots"><i></i><i></i><i></i></span><span class="ui-title">Office overview</span><span class="pill ok">All systems normal</span></div>
-  <ul class="ui-rows">
-    <li class="ui-row" style="--i:0"><span class="name">Backups<small>Last run 2:00 AM · restore verified</small></span><span class="pill ok">OK</span></li>
-    <li class="ui-row" style="--i:1"><span class="name">Updates<small>24 of 24 devices patched</small></span><span class="pill ok">OK</span></li>
-    <li class="ui-row" style="--i:2"><span class="name">Microsoft 365<small>MFA on for 18 of 18 users</small></span><span class="pill ok">OK</span></li>
-    <li class="ui-row" style="--i:3"><span class="name">Firewall<small>Online · no alerts</small></span><span class="pill ok">OK</span></li>
-    <li class="ui-row js-ticket" style="--i:4"><span class="name">Help desk<small>Printer offline, 2nd floor</small></span><span class="pill warn">In progress</span></li>
-  </ul>
-</div>
-</div>
-        </div>
-      </article>
-        <ol class="bay-index" aria-hidden="true"><li>Server hosting</li><li>3D printing</li><li>Car repair</li><li>Managed IT</li></ol>
-      </div>
-    </div>
-  </section>
+  <div class="after-grid">
+    <figure class="a-crew"><img src="assets/img/extra/crew.webp" alt="" loading="lazy" width="1280" height="720"><figcaption><b>Bring three friends.</b> Online co-op: one business, one bank account, everybody scrubbing at once.</figcaption></figure>
+    <figure class="a-night"><img src="assets/img/extra/night.webp" alt="" loading="lazy" width="900" height="900"><figcaption><b>The Rusty Bucket and Club Squeegee.</b> Pool and darts for money, a jukebox, a dance floor.</figcaption></figure>
+    <figure class="a-boss"><img src="assets/img/extra/boss.webp" alt="" loading="lazy" width="900" height="900"><figcaption><b>Bosses.</b> The Rat King, Chairman Chinchilla and JANITRON 9000 do not want you cleaning.</figcaption></figure>
+    <figure class="a-cat"><img src="assets/img/extra/cat.webp" alt="" loading="lazy" width="900" height="900"><figcaption><b>Mittens.</b> Your cat. She hunts the mice you miss.</figcaption></figure>
+    <figure class="a-arcade"><img src="assets/img/extra/arcade.webp" alt="" loading="lazy" width="900" height="900"><figcaption><b>Pixel Palace.</b> Skee-ball, pinball, air hockey against Slapshot Sal and a game called Mop Kombat.</figcaption></figure>
+  </div>
+</section>
 
-  <section class="sec dark">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <div><span class="label">How it works</span><h2 class="display">Same process.<br>Every job.</h2></div>
-        <p>Whether we’re setting up a server or replacing a timing belt.</p>
-      </div>
-      <div class="steps">
-        <span class="steps-line" aria-hidden="true"><i></i></span>
-        <div class="step reveal"><span class="step-n">01</span><h3>Talk it through</h3><p>Tell us your goals, your constraints and your timeline.</p></div>
-        <div class="step reveal d1"><span class="step-n">02</span><h3>Written estimate</h3><p>Scope and cost in writing, before any work begins.</p></div>
-        <div class="step reveal d2"><span class="step-n">03</span><h3>The work</h3><p>Done properly and documented as we go.</p></div>
-        <div class="step reveal d3"><span class="step-n">04</span><h3>Ongoing support</h3><p>We stay reachable after delivery. It doesn’t end at the invoice.</p></div>
-      </div>
-    </div>
-  </section>
+<!-- DEVLOG: the TripleJHQ Instogrom account -->
+<section class="devlog" id="devlog" aria-labelledby="devlog-title">
+  <div class="section-head">
+    <h2 id="devlog-title">332 updates since the first playable build</h2>
+    <p>Patch notes go up in the game itself, on the TripleJHQ account inside the Instogrom app on your phone. A few stops along the way:</p>
+  </div>
+  <ol class="timeline">
+    <li><p class="v">v0.1.0</p><h3>First playable!</h3><p>The intro, first-person cleaning of dust, grime, spills and trash, and a phone with Outsee Mail, the bank, Amozan and Instogrom.</p></li>
+    <li><p class="v">v0.10.0</p><h3>Bring the crew</h3><p>Online co-op for up to four. Every wipe, every bagged bit of trash, every Rumba shows up for everyone.</p></li>
+    <li><p class="v">v0.20.0</p><h3>Honest money</h3><p>Somebody finally added it all up. Prices across town now fit what a cleaner actually earns.</p></li>
+    <li><p class="v">v0.30.0</p><h3>Mag Dump</h3><p>Tow &amp; Go's clean-up crew hauls wrecks to the new junk yard at the landfill. Don't ask how they got wrecked.</p></li>
+    <li class="now"><p class="v">v0.40.99</p><h3>Up Top</h3><p>Slapshot Sal's red YOU! shakes, and the skee roller high-fives herself when nobody else will.</p></li>
+  </ol>
+</section>
 
-  <section class="contact" id="contact">
-    <div class="wrap">
-      <div class="contact-copy reveal">
-        <span class="label">Get a quote</span>
-        <h2 class="display">Let’s talk.</h2>
-        <p class="lead">Tell us what you need. We’ll reply within [TIMEFRAME] with a straight answer and a written quote.</p>
-        <dl class="contact-list">
-          <div><dt>Phone</dt><dd>[YOUR PHONE]</dd></div>
-          <div><dt>Email</dt><dd>[YOUR EMAIL]</dd></div>
-          <div><dt>Address</dt><dd>[YOUR ADDRESS]</dd></div>
-        </dl>
+<!-- STEAM -->
+<section class="steam" id="steam" aria-labelledby="steam-title">
+  <div class="steam-inner">
+    <h2 id="steam-title">Coming to Steam</h2>
+    <p>For Windows, Linux and Steam Deck (full controller support) and Mac. Leave your email and we'll tell you the day the store page goes up.</p>
+    <form class="signup" id="signup" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+      <label for="su-email">Your email</label>
+      <div class="signup-row">
+        <input id="su-email" name="email" type="email" autocomplete="email" required placeholder="you@outsee.com">
+        <button class="btn btn-gold" type="submit">Tell me</button>
       </div>
-      <form class="form reveal d1" id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-        <div class="form-grid">
-          <div class="field"><label for="tj-name">Full name</label><input id="tj-name" name="name" type="text" autocomplete="name" required></div>
-          <div class="field"><label for="tj-org">Organization (optional)</label><input id="tj-org" name="organization" type="text" autocomplete="organization"></div>
-          <div class="field"><label for="tj-email">Email</label><input id="tj-email" name="email" type="email" autocomplete="email" required></div>
-          <div class="field"><label for="tj-phone">Phone</label><input id="tj-phone" name="phone" type="tel" autocomplete="tel"></div>
-        </div>
-        <div class="field"><label for="tj-svc">Service</label>
-          <select id="tj-svc" name="division">
-              <option value="mc" selected>Minecraft Server Hosting</option>
-              <option value="p3">3D Printing</option>
-              <option value="car">Car Repair</option>
-              <option value="it">IT Managed Services</option>
-          </select>
-        </div>
-        <div class="field"><label for="tj-msg">How can we help?</label><textarea id="tj-msg" name="message" rows="4" required></textarea></div>
-        <div class="form-foot">
-          <p class="form-note" id="form-note" role="status"></p>
-          <button type="submit" class="btn"><span class="roll"><span data-text="Send request">Send request</span></span> <span class="ar" aria-hidden="true">→</span></button>
-        </div>
-      </form>
-    </div>
-  </section>
+      <p class="signup-note" id="signup-note" role="status"></p>
+    </form>
+  </div>
+</section>
 
 </main>
 
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="footer-grid">
-      <div class="footer-about">
-        <a class="logo" href="index.html" aria-label="TripleJ HQ home"><span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>TripleJ <b>HQ</b></span></a>
-        <p>Minecraft server hosting, 3D printing, car repair and managed IT. One shop, one standard.</p>
-      </div>
-      <div>
-        <h4>Services</h4>
-        <ul>
-            <li><a href="minecraft-hosting.html">Server Hosting</a></li>
-            <li><a href="3d-printing.html">3D Printing</a></li>
-            <li><a href="car-repair.html">Car Repair</a></li>
-            <li><a href="it-services.html">Managed IT</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Contact</h4>
-        <ul>
-          <li>[YOUR PHONE]</li>
-          <li>[YOUR EMAIL]</li>
-          <li>[YOUR ADDRESS]</li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-mark" aria-hidden="true">TripleJ <b>HQ</b></div>
-    <div class="footer-bottom">
-      <span>© <span id="yr">2026</span> TripleJ HQ. All rights reserved.</span>
-      <span>Privacy · Terms</span>
-    </div>
+<footer class="foot">
+  <div class="foot-inner">
+    <p class="foot-studio"><b>TripleJHQ</b> is a small independent studio making Mega Mansion Sweep in Godot. Every texture, house and car in the game is generated in code.</p>
+    <p class="foot-fine">Amozan, Instogrom, Outsee and Ewon Muss are parodies. No trillionaires were cleaned up after in the making of this game. &copy; <span id="yr">2026</span> TripleJHQ.</p>
   </div>
 </footer>
 
