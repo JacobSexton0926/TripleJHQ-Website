@@ -3,5 +3,7 @@
   "compatibility_date": "2025-09-01",
   "assets": {
     "directory": "./public"
-  }
+  },
+  // `npx wrangler preview` (the build's deploy command) needs this block, even empty.
+  "previews": {}
 }
