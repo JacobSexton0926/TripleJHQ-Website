@@ -1,0 +1,158 @@
+:root {
+  --ui: 2;            /* CSS pixels per Minecraft GUI pixel */
+  --slot: 36px;       /* 18 GUI px */
+  --mc-bg: #c6c6c6;
+  --mc-dark: #555555;
+  --mc-light: #ffffff;
+  --mc-text: #404040;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #1b1b1f radial-gradient(ellipse at 30% 20%, #2a2f3a 0%, #141418 70%);
+  color: #eee;
+  font: 14px/1.35 system-ui, -apple-system, "Segoe UI", sans-serif;
+  overflow: hidden;
+}
+
+button { font: inherit; }
+kbd {
+  background: #8b8b8b; color: #fff; border: 1px solid #373737;
+  border-radius: 2px; padding: 0 4px; font: 12px ui-monospace, monospace;
+}
+.dim { color: #6b6b6b; }
+
+/* Minecraft-style raised panel */
+.mc-panel {
+  background: var(--mc-bg);
+  color: var(--mc-text);
+  border: 2px solid #000;
+  border-radius: 4px;
+  box-shadow: inset 2px 2px 0 var(--mc-light), inset -2px -2px 0 var(--mc-dark);
+  padding: 8px;
+}
+
+.mc-btn {
+  min-width: 26px; height: 22px; padding: 0 6px;
+  background: #8b8b8b; color: #fff; text-shadow: 1px 1px 0 #3f3f3f;
+  border: 1px solid #000;
+  box-shadow: inset 1px 1px 0 #aaa, inset -1px -2px 0 #555;
+  cursor: pointer;
+}
+.mc-btn:hover { background: #7b8fc4; box-shadow: inset 1px 1px 0 #a8b8e8, inset -1px -2px 0 #3c4d80; }
+.mc-btn:disabled { opacity: .5; cursor: default; background: #6b6b6b; }
+
+/* Layout */
+#app { display: flex; height: 100vh; gap: 12px; padding: 12px; }
+.recipes-area { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.recipes-wrap { display: flex; gap: 4px; align-items: flex-start; max-height: 100%; min-height: 0; }
+.list-panel { width: clamp(260px, 30vw, 460px); display: flex; flex-direction: column; gap: 6px; }
+
+.sample-banner {
+  background: #3b3420; color: #f0d98a; border: 1px solid #6b5a22; border-radius: 4px;
+  padding: 6px 10px; font-size: 13px;
+}
+.sample-banner code { color: #fff; }
+
+/* Recipe GUI */
+.recipe-gui { width: 400px; display: flex; flex-direction: column; gap: 4px; max-height: calc(100vh - 24px); }
+.recipe-gui.has-recipes { width: auto; min-width: 320px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 2px; margin: -2px 0 2px; }
+.tab {
+  width: 30px; height: 30px; display: grid; place-items: center;
+  background: #8b8b8b; border: 1px solid #000; cursor: pointer;
+  box-shadow: inset 1px 1px 0 #aaa, inset -1px -1px 0 #555;
+}
+.tab.active { background: var(--mc-bg); box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #555; }
+.tab img { width: 24px; height: 24px; image-rendering: pixelated; }
+.nav-row { display: flex; align-items: center; gap: 4px; }
+.nav-title {
+  flex: 1; text-align: center; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  padding: 2px 4px; background: #8b8b8b; color: #fff; text-shadow: 1px 1px 0 #3f3f3f; border: 1px solid #373737;
+}
+.nav-title.clickable { cursor: pointer; }
+.nav-title.clickable:hover { color: #ffffa0; }
+.recipe-list { display: flex; flex-direction: column; align-items: center; gap: 6px; overflow: hidden; padding-top: 4px; }
+.empty { text-align: center; padding: 18px 8px; }
+.empty p { margin: 6px 0; }
+
+.recipe { position: relative; image-rendering: pixelated; }
+.recipe > img.bg { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; }
+.recipe .rid { position: absolute; right: 2px; bottom: -14px; font-size: 10px; color: #777; }
+
+.catalysts { display: flex; flex-direction: column; gap: 2px; padding: 6px; }
+
+/* Slots and icons */
+.slot {
+  position: absolute; display: block; cursor: pointer; z-index: 1;
+}
+.slot.frame::before {
+  content: ""; position: absolute; inset: calc(-1px * var(--ui));
+  background: #8b8b8b;
+  box-shadow: inset 2px 2px 0 #373737, inset -2px -2px 0 #fff;
+  z-index: -1;
+}
+.slot:hover::after, .cell:hover::after {
+  content: ""; position: absolute; inset: 0; background: rgba(255, 255, 255, .5); pointer-events: none;
+}
+.ico {
+  width: 100%; height: 100%;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+}
+.amount {
+  position: absolute; right: -2px; bottom: -3px;
+  color: #fff; font: 700 15px/1 ui-monospace, "Consolas", monospace;
+  text-shadow: 2px 2px 0 #3f3f3f; pointer-events: none;
+}
+
+.grid {
+  flex: 1; min-height: 0;
+  display: grid; grid-template-columns: repeat(auto-fill, var(--slot)); grid-auto-rows: var(--slot);
+  justify-content: center; align-content: start;
+  overflow: hidden;
+}
+.cell { position: relative; padding: 2px; cursor: pointer; }
+.cell .ico { width: 32px; height: 32px; }
+.cat-cell { width: var(--slot); height: var(--slot); position: relative; padding: 2px; cursor: pointer; }
+
+.search {
+  width: 100%; height: 30px; padding: 4px 8px;
+  background: #000; color: #fff; border: 2px solid #a0a0a0; outline: none;
+  font: 15px ui-monospace, "Consolas", monospace;
+}
+.search:focus { border-color: #fff; }
+.search.no-results { color: #ff5555; }
+.footer { font-size: 11px; text-align: center; color: #555; }
+
+/* Minecraft tooltip */
+.tooltip {
+  position: fixed; z-index: 100; pointer-events: none; max-width: 420px;
+  background: rgba(16, 0, 16, .94); color: #fff;
+  border: 2px solid #100010; border-radius: 3px;
+  box-shadow: inset 0 0 0 2px #2d0a63;
+  padding: 6px 9px; font-size: 14px; text-shadow: 1px 1px 0 #3f3f3f;
+}
+.tooltip .name { font-weight: 600; margin-bottom: 2px; }
+.tooltip .line { color: #aaa; }
+.tooltip .mod { color: #5555ff; font-style: italic; margin-top: 2px; }
+.tooltip .info { color: #555; font-size: 12px; }
+.tooltip .tag { color: #ffaa00; font-size: 12px; }
+
+/* Loading */
+.loading { position: fixed; inset: 0; display: grid; place-items: center; }
+.loading-box { width: 360px; text-align: center; }
+.loading-title { font-weight: 700; margin-bottom: 8px; }
+.bar { height: 10px; background: #555; border: 1px solid #000; }
+#loading-bar { height: 100%; width: 0; background: #7fff4a; transition: width .2s; }
+.loading-text { margin-top: 6px; font-size: 12px; }
+
+@media (max-width: 800px) {
+  #app { flex-direction: column-reverse; overflow: auto; height: auto; }
+  html, body { overflow: auto; }
+  .list-panel { width: 100%; height: 60vh; }
+}
