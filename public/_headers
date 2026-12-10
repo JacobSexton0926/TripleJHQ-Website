@@ -1,0 +1,3 @@
+# The JEI browser at /jei/ is unlisted: nothing links to it, and search engines are told not to index it.
+/jei/*
+  X-Robots-Tag: noindex, nofollow

@@ -18,6 +18,8 @@ public/
   assets/img/                Every picture, as WebP (see "Pictures" below)
   assets/favicon.svg         The TripleJHQ mark
   _redirects                 The old service pages (Minecraft hosting, 3D printing, car repair, IT) go to /
+  _headers                   Tells search engines not to index /jei/
+  jei/                       Unlisted JEI browser for the Project Infinity modpack (see below)
 wrangler.jsonc               Cloudflare config: serve public/ as static assets
 ```
 
@@ -81,6 +83,22 @@ sending anything.
 The devlog's headline counts the patch notes in the game ("332 updates", the number of
 `"version": "v` entries in `PATCH_NOTES` in `scripts/data/world_data.gd` on Dec 8 2026). When a new
 milestone ships, change the number and the last item of the timeline in `index.html`.
+
+## Unlisted JEI page (`/jei/`)
+
+`public/jei/` is a browser version of JEI for the Project Infinity modpack, built in
+`JacobSexton0926/BrowserBasedJEI`. It is reachable only by its address (`/jei/`): nothing on the
+site links to it, it is not in any sitemap, and both a `noindex` meta tag and an
+`X-Robots-Tag: noindex` header (from `public/_headers`) keep search engines from listing it.
+There is deliberately no `robots.txt` entry, since that file is public and would point at it.
+
+To update it after a new export, replace everything in `public/jei/` with the contents of the
+exporter's site zip and keep the `<meta name="robots" content="noindex, nofollow">` line in
+`public/jei/index.html`.
+
+Size: about 180 MB across ~5,900 files. Cloudflare Workers static assets allow 25 MiB per file;
+the biggest file (`data/recipes/8.json`) is about 23 MB, so a much larger modpack may need the
+exporter to split recipe files further.
 
 ## Deploy on Cloudflare
 
