@@ -27,12 +27,12 @@
       var c = document.createElement('span'); c.className = 'log-count'; c.textContent = byGroup[g].length + (byGroup[g].length === 1 ? ' update' : ' updates');
       h.appendChild(c); sec.appendChild(h);
       byGroup[g].forEach(function (n) {
-        var art = document.createElement('article'); art.className = 'note';
+        var art = document.createElement('article'); art.className = 'entry';
         art.id = n.version.replace(/[^a-z0-9]+/gi, '-').toLowerCase();
         var head = document.createElement('header');
-        var v = document.createElement('p'); v.className = 'note-v'; v.textContent = n.version + (n.date && n.date !== '???' ? ', ' + n.date : '');
+        var v = document.createElement('p'); v.className = 'entry-v'; v.textContent = n.version + (n.date && n.date !== '???' ? ', ' + n.date : '');
         var t = document.createElement('h3'); t.textContent = n.title;
-        var a = document.createElement('a'); a.className = 'note-link'; a.href = '#' + art.id; a.textContent = 'Link'; a.setAttribute('aria-label', 'Link to ' + n.version);
+        var a = document.createElement('a'); a.className = 'entry-link'; a.href = '#' + art.id; a.textContent = 'Link'; a.setAttribute('aria-label', 'Link to ' + n.version);
         head.appendChild(v); head.appendChild(t); head.appendChild(a); art.appendChild(head);
         var ul = document.createElement('ul');
         n.lines.forEach(function (l) { var li = document.createElement('li'); li.textContent = l; ul.appendChild(li); });
@@ -57,7 +57,7 @@
     t = setTimeout(function () {
       var words = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean), shown = 0;
       cards.forEach(function (c) { var hit = words.every(function (w) { return c._text.indexOf(w) !== -1; }); c.hidden = !hit; if (hit) shown++; });
-      Array.prototype.forEach.call(list.querySelectorAll('.log-group'), function (s) { s.hidden = !s.querySelector('.note:not([hidden])'); });
+      Array.prototype.forEach.call(list.querySelectorAll('.log-group'), function (s) { s.hidden = !s.querySelector('.entry:not([hidden])'); });
       status.textContent = words.length ? (shown ? shown + (shown === 1 ? ' update mentions that.' : ' updates mention that.') : 'Nothing mentions that yet. Try a shorter word.') : '';
     }, 120);
   });

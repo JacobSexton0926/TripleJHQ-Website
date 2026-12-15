@@ -17,23 +17,23 @@
 .log-group { padding: 0; margin-bottom: 3.5rem; scroll-margin-top: 10rem; }
 .log-group h2 { display: flex; align-items: baseline; gap: 1rem; font-size: clamp(2rem, 1.4rem + 2vw, 3rem); padding-bottom: .7rem; margin-bottom: 1.4rem; border-bottom: 4px solid var(--gold); }
 .log-count { font: 600 1.1rem/1 var(--label); color: var(--muted); }
-.note { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: .5rem 2rem; padding: 1.3rem 0; border-bottom: 1px solid rgba(169, 179, 214, .14); scroll-margin-top: 10rem; border-radius: 12px; }
-.note header { position: relative; }
-.note-v { font: 800 1.05rem/1 var(--label); color: var(--foam); margin-bottom: .4rem; }
-.note h3 { font-size: 1.35rem; line-height: 1.15; }
-.note-link { display: inline-block; margin-top: .5rem; font-size: .85rem; color: var(--muted); }
-.note ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .45rem; max-width: 46rem; }
-.note li { color: #DCE2F7; font-size: 1rem; line-height: 1.5; }
-.note li::marker { color: var(--gold); }
-.note.flash { animation: flash 1.6s ease; }
+.entry { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: .5rem 2rem; padding: 1.3rem 0; border-bottom: 1px solid rgba(169, 179, 214, .14); scroll-margin-top: 10rem; border-radius: 12px; }
+.entry header { position: relative; }
+.entry-v { font: 800 1.05rem/1 var(--label); color: var(--foam); margin-bottom: .4rem; }
+.entry h3 { font-size: 1.35rem; line-height: 1.15; }
+.entry-link { display: inline-block; margin-top: .5rem; font-size: .85rem; color: var(--muted); }
+.entry ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .45rem; max-width: 46rem; }
+.entry li { color: #DCE2F7; font-size: 1rem; line-height: 1.5; }
+.entry li::marker { color: var(--gold); }
+.entry.flash { animation: flash 1.6s ease; }
 @keyframes flash { 0%, 30% { background: rgba(255, 201, 60, .16); box-shadow: 0 0 0 .8rem rgba(255, 201, 60, .16); } 100% { background: transparent; box-shadow: 0 0 0 .8rem transparent; } }
 .log-empty { color: var(--muted); }
 @media (max-width: 860px) {
   .log { grid-template-columns: 1fr; }
   .log-tools { top: 6.2rem; }
   .log-jump { position: static; flex-direction: row; overflow-x: auto; max-height: none; }
-  .note { grid-template-columns: 1fr; }
-  .log-group, .note { scroll-margin-top: 13rem; }
+  .entry { grid-template-columns: 1fr; }
+  .log-group, .entry { scroll-margin-top: 13rem; }
 }
 
 /* ---------- press kit: a safety data sheet ---------- */
@@ -75,4 +75,4 @@
 .lost h1 { font-size: clamp(2.6rem, 1.6rem + 4vw, 5rem); margin-bottom: 1rem; }
 .lost p { color: var(--muted); max-width: 32rem; margin: 0 auto 2rem; font-size: 1.15rem; }
 .lost .btn-row { justify-content: center; }
-.lost-mop { font: 700 clamp(6rem, 4rem + 10vw, 12rem)/1 var(--display); color: var(--gold); text-shadow: 0 .05em 0 var(--gold-lip); margin-bottom: .5rem; }
+.lost .lost-mop { font: 700 clamp(6rem, 4rem + 10vw, 12rem)/1 var(--display); color: var(--gold); text-shadow: 0 .05em 0 var(--gold-lip); margin-bottom: .5rem; }

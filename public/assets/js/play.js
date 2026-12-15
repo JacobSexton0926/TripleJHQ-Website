@@ -108,6 +108,7 @@
     if (!imgs[id]) {
       var i = new Image();
       i.onerror = function () { i.onerror = null; i.src = '/assets/img/houses/' + id + '.webp'; };
+      i.addEventListener('load', function () { if (job && job.id === id) draw(); });
       i.src = '/assets/img/rooms/' + id + '.webp';
       imgs[id] = i;
     }
@@ -366,7 +367,7 @@
       save(); chaChing();
       $('e-title').textContent = last ? 'You cleaned the Mega Mansion' : 'Job done. ' + job.client + ' paid up.';
       $('e-text').textContent = last
-        ? 'Ewon Muss paid you ' + money(job.pay) + (bonus ? ' and a ' + money(bonus) + ' speed bonus' : '') + '. You went from a box of Cue-Tips to the cleanest house on Earth. In the real game, that is where it starts getting weird.'
+        ? 'Ewon Muss paid you ' + money(job.pay) + (bonus ? ' and a ' + money(bonus) + ' speed bonus' : '') + '. You went from a box of Cue-Tips to the cleanest house on Earth. In the real game, Mopsville is still out there after this.'
         : money(job.pay) + ' for ' + job.house + (bonus ? ', plus ' + money(bonus) + ' for finishing with ' + clock(tLeft) + ' to spare' : '') + '. You now have ' + money(state.money) + '. The next email is already in.';
       $('e-next').textContent = last ? 'Play it again from the start' : 'Next email';
       $('e-retry').hidden = true;
@@ -382,6 +383,7 @@
       $('e-steam').hidden = true;
     }
     $('e-money').textContent = money(state.money);
+    hud();
     show('s-end');
     $('e-next').dataset.won = won ? '1' : '0';
   }
@@ -453,9 +455,6 @@
     state = { job: 0, money: 0, owned: ['cuetip', 'papertowel'], tool: 'papertowel', sound: state.sound, best: {} };
     save(); belt(); mail();
   });
-  img.onload = draw;
   belt();
   mail();
-  // redraw once each picture has loaded
-  JOBS.forEach(function (j) { picture(j.id).addEventListener('load', function () { if (job && job.id === j.id) draw(); }); });
 })();

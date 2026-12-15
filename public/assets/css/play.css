@@ -1,6 +1,6 @@
 /* Sweep Shift (/play/): the game's job HUD, a board, the phone screens laid over it, and the tool belt. */
 
-.shift { padding: 5.2rem var(--gutter) 3rem; margin: 0 auto; width: min(100%, 88rem, calc((100svh - 13.5rem) * 16 / 9 + 2 * var(--gutter))); min-width: min(100%, 40rem); }
+.shift { padding: 5.2rem var(--gutter) 3rem; margin: 0 auto; width: min(100%, 88rem, calc((100svh - 16rem) * 16 / 9 + 2 * var(--gutter))); min-width: min(100%, 40rem); }
 
 /* the job bar along the top, like the game's HUD */
 .bar {
@@ -82,3 +82,4 @@
 .under p { max-width: 46rem; }
 .under a { color: var(--soap); }
 .under-btns { display: flex; gap: .7rem; }
+.phone .m-subj { color: var(--soap); white-space: normal; overflow: visible; }
