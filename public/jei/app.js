@@ -39,6 +39,7 @@
     bmPage: 0,
     bytes: 0,
     tipTarget: null,
+    ctrl: false,
   };
 
   // ------------------------------------------------------------------ loading
@@ -647,6 +648,7 @@
     if (remember && state.view) state.history.push(state.view);
     if (state.history.length > 100) state.history.shift();
     state.view = view;
+    updateHash();
     renderRecipes('fade');
     if (opening) animate($('recipe-gui'), [{ transform: 'scale(.97)', opacity: 0.6 }, { transform: 'none', opacity: 1 }], { duration: 160 });
   }
@@ -654,6 +656,7 @@
   function back() {
     if (!state.history.length) return;
     state.view = state.history.pop();
+    updateHash();
     renderRecipes('prev');
   }
 
@@ -838,7 +841,12 @@
       const id = Number(target.dataset.ing);
       const ing = state.ingredients[id];
       html += `<div class="name">${mcText(ing.n)}</div>`;
-      for (const line of ing.tt || []) html += `<div class="line">${mcText(line) || '&nbsp;'}</div>`;
+      const showTags = state.ctrl && (ing.tags || []).length;
+      for (const line of ing.tt || []) {
+        if (showTags && /hold\s+ctrl/i.test(stripFormatting(line))) continue;
+        html += `<div class="line">${mcText(line) || '&nbsp;'}</div>`;
+      }
+      if (showTags) for (const tag of ing.tags) html += `<div class="tagline">#${esc(tag)}</div>`;
       if (target.dataset.amount && ing.t === 'fluid') html += `<div class="line">${formatAmount(ing, Number(target.dataset.amount))}</div>`;
       const slot = target._slot;
       if (slot && slot.tag) html += `<div class="tag">Accepts any: #${esc(slot.tag)}</div>`;
@@ -871,6 +879,63 @@
     tip.style.top = `${Math.max(4, top)}px`;
   }
 
+  // ------------------------------------------------------------------ sound
+
+  let audio = null;
+  function soundOn() {
+    try { return localStorage.getItem('browserjei.sound') !== 'off'; } catch (e) { return true; }
+  }
+  function setSound(on) {
+    try { localStorage.setItem('browserjei.sound', on ? 'on' : 'off'); } catch (e) { /* ignore */ }
+    $('sound-btn').textContent = on ? 'Sound: On' : 'Sound: Off';
+    if (on) click();
+  }
+  // A short synthesized UI click.
+  function click() {
+    if (!soundOn()) return;
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      const t = audio.currentTime;
+      const osc = audio.createOscillator();
+      const gain = audio.createGain();
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(1100, t);
+      osc.frequency.exponentialRampToValueAtTime(380, t + 0.045);
+      gain.gain.setValueAtTime(0.05, t);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.06);
+      osc.connect(gain).connect(audio.destination);
+      osc.start(t);
+      osc.stop(t + 0.07);
+    } catch (e) { /* no audio */ }
+  }
+
+  // ------------------------------------------------------------------ links (#recipes=id, #uses=id, #category=uid)
+
+  function updateHash() {
+    const v = state.view;
+    let h = '';
+    if (v && (v.mode === 'recipes' || v.mode === 'uses') && v.focus != null) {
+      h = `#${v.mode}=${encodeURIComponent(state.ingredients[v.focus].id)}`;
+    } else if (v && v.mode === 'category') {
+      h = `#category=${encodeURIComponent(state.categories[v.tabs[0].cat].uid)}`;
+    }
+    state.hash = h;
+    if (location.hash !== h) history.replaceState(null, '', h || location.pathname + location.search);
+  }
+
+  function openFromHash() {
+    const m = /^#(recipes|uses|category)=(.+)$/.exec(location.hash);
+    if (!m) return;
+    const key = decodeURIComponent(m[2]);
+    if (m[1] === 'category') {
+      const c = state.catByUid.get(key);
+      if (c != null) showCategory(c);
+      return;
+    }
+    const id = state.byStringId.get(key);
+    if (id != null) showRecipes(id, m[1]);
+  }
+
   // ------------------------------------------------------------------ events
 
   function ingTarget(e) {
@@ -879,6 +944,25 @@
 
   function wire() {
     $('search').addEventListener('input', applySearch);
+    // Right-click the search box to clear it, like JEI.
+    $('search').addEventListener('contextmenu', (e) => {
+      e.preventDefault();
+      if (!$('search').value) return;
+      $('search').value = '';
+      applySearch();
+      click();
+    });
+
+    const setCtrl = (on) => {
+      if (state.ctrl === on) return;
+      state.ctrl = on;
+      if (state.hoverEl && !$('tooltip').hidden) showTooltip(state.hoverEl, state.mouse.x, state.mouse.y);
+    };
+    document.addEventListener('keydown', (e) => { if (e.key === 'Control' || e.key === 'Meta') setCtrl(true); });
+    document.addEventListener('keyup', (e) => { if (e.key === 'Control' || e.key === 'Meta') setCtrl(false); });
+    window.addEventListener('blur', () => setCtrl(false));
+
+    window.addEventListener('hashchange', () => { if (location.hash !== state.hash) openFromHash(); });
 
     document.addEventListener('mousemove', (e) => {
       state.mouse = { x: e.clientX, y: e.clientY };
@@ -899,8 +983,9 @@
 
     document.addEventListener('click', (e) => {
       const act = e.target.closest('[data-act]');
-      if (act) return action(act.dataset.act, act, e);
+      if (act) { if (!act.disabled) click(); return action(act.dataset.act, act, e); }
       const tab = e.target.closest('.tab');
+      if (tab) click();
       if (tab) {
         const i = Number(tab.dataset.tab);
         if (i === state.view.tab) return;
@@ -963,7 +1048,7 @@
         else toggleBookmark(target.bm, target.el);
         $('tooltip').hidden = true;
       } else if (e.key === 'Escape' && state.view) {
-        const close = () => { state.view = null; state.history = []; renderRecipes(); };
+        const close = () => { state.view = null; state.history = []; updateHash(); renderRecipes(); };
         const a = animate($('recipe-list'), [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.96)' }], { duration: 110, easing: 'ease-in' });
         if (a) a.onfinish = close; else close();
       }
@@ -999,6 +1084,7 @@
         break;
       }
       case 'scale': cycleScale(); break;
+      case 'sound': setSound(!soundOn()); break;
       default: break;
     }
   }
@@ -1033,6 +1119,8 @@
     applySearch();
     renderBookmarks();
     renderRecipes();
+    $('sound-btn').textContent = soundOn() ? 'Sound: On' : 'Sound: Off';
+    openFromHash();
   }).catch((err) => {
     console.error(err);
     loader.log(`Error: ${err.message}`);
