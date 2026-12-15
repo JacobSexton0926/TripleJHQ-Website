@@ -2,7 +2,9 @@
   "name": "triplejhq-website",
   "compatibility_date": "2025-09-01",
   "assets": {
-    "directory": "./public"
+    "directory": "./public",
+    // unknown paths get public/404.html with a 404 status
+    "not_found_handling": "404-page"
   },
   // `npx wrangler preview` (the build's deploy command) needs this block, even empty.
   "previews": {}
