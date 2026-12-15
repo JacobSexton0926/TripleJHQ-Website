@@ -11,34 +11,62 @@ with Cloudflare Workers (static assets); the site is in `public/` and runs as-is
 
 ```
 public/
-  index.html                 The whole site (one page)
-  assets/css/styles.css      All styles
-  assets/js/main.js          The scrub-the-hero effect, Outsee Mail tabs, weather viewer, sign-up form
-  assets/fonts/              Fredoka + Inter (the game's own fonts, SIL Open Font License, licences included)
-  assets/img/                Every picture, as WebP (see "Pictures" below)
-  assets/favicon.svg         The TripleJHQ mark
+  index.html                 The game page: scrub-the-mansion hero, story, the "label", houses, Mopsville, tools, devlog, sign-up
+  play/index.html            Sweep Shift, a small cleaning game you play in the browser (see below)
+  devlog/index.html          Every patch note from the game, searchable
+  presskit/                  The press kit (laid out as a safety data sheet), its art/, shots/ and a zip of both
+  404.html                   "This room is already clean" (wrangler.jsonc: not_found_handling = 404-page)
+  data/patch-notes.json      The game's PATCH_NOTES, made by tools/patch_notes.py
+  assets/css/styles.css      Shared styles + the game page
+  assets/css/play.css        Sweep Shift
+  assets/css/pages.css       Devlog, press kit, 404
+  assets/js/main.js          Scrub hero, Outsee Mail tabs, weather viewer, newest patch notes, sign-up form
+  assets/js/play.js          Sweep Shift
+  assets/js/devlog.js        The devlog list, search and "random one"
+  assets/fonts/              Fredoka + Inter (the game's own fonts) + Barlow Condensed (label fine print), all SIL OFL
+  assets/img/                Every picture, as WebP
   _redirects                 The old service pages (Minecraft hosting, 3D printing, car repair, IT) go to /
   _headers                   Tells search engines not to index /jei/
   jei/                       Unlisted JEI browser for the Project Infinity modpack (see below)
+tools/
+  patch_notes.py             Game repo -> public/data/patch-notes.json
+  stamp.py                   Copies tools/partials/footer.html into every page
 wrangler.jsonc               Cloudflare config: serve public/ as static assets
 ```
 
-## What is on the page
+## Keeping it current
 
-1. **Hero.** A picture of the Mega Mansion, covered in procedurally drawn grime. Visitors drag
-   across it to scrub it off. Like the game, a spot takes a couple of passes, and the "job" is done
-   at 85% clean (the game's `finish_at`). "Spray Oxee Clean" cleans it in one go, for keyboard users,
-   phones and anyone in a hurry. With reduced motion turned on, the sparkles are off.
+After the game ships new patch notes, refresh the devlog, the "newest" cards and every update count:
+
+```bash
+python3 tools/patch_notes.py ../Clean-Mega-Mansion-Game public/data/patch-notes.json
+```
+
+The footer is the same on every page. Edit `tools/partials/footer.html`, then run `python3 tools/stamp.py`.
+
+## Sweep Shift (/play/)
+
+A small 2D cleaning game made for the site, so visitors can play something before the Steam page
+is up. The twelve houses, clients, emails, pay and clean targets are the game's own
+(`scripts/data/job_data.gd`), and so are the tools' prices and passes (`scripts/data/tool_data.gd`).
+The board is a 64 x 36 grid over a picture of the room; a dirty cell loses 1 / passes of a tool each
+time the brush crosses it. Trash counts for 20% of the meter. Robot vacuums from the shop clean on
+their own. Progress is saved in `localStorage` (`sweepshift.v1`). The room pictures in
+`assets/img/rooms/` are clean renders from `scripts/dev/house_preview.gd`, so scrubbing reveals the
+real room.
+
+## What is on the game page
+
+1. **Hero.** The game's logo over a picture of the Mega Mansion, covered in procedurally drawn
+   grime. Visitors drag across it to scrub it off; the job is done at 85% clean (the game's
+   `finish_at`). "Spray Oxee Clean" cleans it in one go. The starburst sticker shows the update count.
 2. **Story.** The game's intro slides, in the intro's own background colours.
-3. **Houses.** The twelve job offers as an Outsee Mail inbox, word for word from
-   `scripts/data/job_data.gd`, each with a picture of that house in the game.
-4. **Tools.** Six tools from the Amozan catalogue with their price and passes, drawn with the
-   game's own item icons (`scripts/ui/item_icon.gd`).
-5. **Mopsville.** A weather picker (sunrise, sunset, storm, snow, night) that swaps the town
-   picture, then the vehicle lineup.
-6. **After hours.** Clients, the bar and club, bosses, Mittens, the townspeople.
-7. **Devlog.** Milestones from the patch notes in `scripts/data/world_data.gd`.
-8. **Coming to Steam.** Email sign-up.
+3. **The label.** "Directions for use" (the working day, in order) and a "Cleaning Facts" panel.
+4. **Houses.** The twelve job offers as an Outsee Mail inbox, word for word from `job_data.gd`.
+5. **Mopsville.** A weather picker, a strip of places, the vehicle lineup.
+6. **Tools.** Six tools from the Amozan catalogue, drawn with the game's own item icons.
+7. **After hours.** Clients, the bar and club, bosses, Mittens, Pixel Palace.
+8. **Play teaser**, the **newest patch notes** and the **Steam sign-up** (a mail-in coupon).
 
 ## Design
 
@@ -54,7 +82,11 @@ read as one thing. Colours are CSS variables at the top of `styles.css`:
 | `--soap` | `#F5F8FF` | Text, the tools section |
 | `--grime` | `#5A4526` | Dirt |
 
-Titles are **Fredoka** (bold, rounded, the game's title font). Body text is **Inter**.
+Titles are **Fredoka** (bold, rounded, the game's title font). Body text is **Inter**. The fine
+print is **Barlow Condensed**: the site borrows the look of a cleaning product's label for its
+"Directions for use", "Cleaning Facts" panel, caution box, the Steam coupon and the press kit's
+safety data sheet. The logo (`img/logo.webp`) and capsule art are the game's own
+(`assets/steam/` in the game repo, made by `scripts/dev/capsule_art.gd`).
 
 ## Pictures
 
@@ -63,7 +95,10 @@ Every picture is rendered from the game itself, with the game repo's own dev too
 
 | Picture | Tool in the game repo |
 |---|---|
-| `img/hero.webp`, `img/town/*` | `godot -- --townshots --out=DIR --views=megamansion,sunrise_elm,sunset_lake,storm_night,snow_suburb,night_main` (the hero is the `megamansion` view, flipped left to right so the house sits beside the title) |
+| `img/hero.webp` | the `megamansion` town view, flipped left to right so the house sits beside the title |
+| `img/town/*`, `img/places/*`, `presskit/shots/*` | `godot --resolution 1920x1080 -- --townshots --out=DIR --views=sunrise_elm,sunset_lake,storm_night,snow_elm,night_main,overview,school_front,beach,marina,yacht_air,gated,landfill,park,rain_main,downtown,snow_main` (v0.40.203) |
+| `img/rooms/*` | `godot --resolution 1280x720 -s res://scripts/dev/house_preview.gd -- --job=ID --rooms=living --out=DIR` (a clean room, no HUD; the motel uses `bedroom`) |
+| `img/logo.webp`, `img/capsule*.webp`, `presskit/art/*` | `assets/steam/` in the game repo |
 | `img/houses/*` | `godot -- --autotest --tour --jobs=projects,... --out=DIR` (a picture inside each house, with the game's HUD) |
 | `img/tools/*` | `ItemIcon.make(id, 480)` from `scripts/ui/item_icon.gd`, drawn on a transparent window |
 | `img/rides/*` | `godot -s res://scripts/dev/vehicle_preview.gd -- --out=DIR` |
@@ -77,12 +112,6 @@ Convert a PNG with Pillow: `Image.open(src).convert("RGB").save(dst, "WEBP", qua
 The Steam sign-up posts to `https://formspree.io/f/YOUR_FORM_ID`. Make a free form at formspree.io
 and put its id in `public/index.html`. Until then the form says sign-ups open soon instead of
 sending anything.
-
-## Updating the devlog
-
-The devlog's headline counts the patch notes in the game ("332 updates", the number of
-`"version": "v` entries in `PATCH_NOTES` in `scripts/data/world_data.gd` on Dec 8 2026). When a new
-milestone ships, change the number and the last item of the timeline in `index.html`.
 
 ## Unlisted JEI page (`/jei/`)
 

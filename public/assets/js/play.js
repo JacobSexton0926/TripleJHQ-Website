@@ -7,7 +7,7 @@
   'use strict';
 
   var JOBS = [
-    { id: 'projects', house: 'Apartment 4B, The Projects', client: 'Miss Darlene', subj: 'u clean houses??', pay: 120, goal: 0.85, time: 75, dirt: 0.42, trash: 5,
+    { id: 'projects', house: 'Apartment 4B, The Projects', client: 'Miss Darlene', subj: 'u clean houses??', pay: 120, goal: 0.85, time: 90, dirt: 0.38, trash: 5,
       text: "Hi I saw ur website. My grandson said you clean houses?? My apartment is a MESS and my landlord is doing inspection friday. I can pay $120. The door is unlocked just come in. Please don't touch the fish tank." },
     { id: 'frathouse', house: 'Chi Chi Pong Frat House', client: 'Brad', subj: 'URGENT house mom visit', pay: 190, goal: 0.85, time: 80, dirt: 0.5, trash: 9,
       text: "yo our house mom is visiting tomorrow and the house is not mom-ready. like at all. we found $190 in the couch cushions, it's yours. do NOT open the bathtub. we don't know what's in there." },
@@ -103,7 +103,16 @@
   // ---------- the job ----------
   var job, img = new Image(), hp, dirty, hitAt, trash, robots, grimeLayer, maskCanvas, mctx, tLeft, running = false, lastT = 0, dirtTotal = 0, cleaned = 0, bagged = 0, sparks = [];
   var imgs = {};
-  function picture(id) { if (!imgs[id]) { var i = new Image(); i.src = '/assets/img/houses/' + id + '.webp'; imgs[id] = i; } return imgs[id]; }
+  // a clean render of the room (scrubbing reveals it); the in-game picture if there is none
+  function picture(id) {
+    if (!imgs[id]) {
+      var i = new Image();
+      i.onerror = function () { i.onerror = null; i.src = '/assets/img/houses/' + id + '.webp'; };
+      i.src = '/assets/img/rooms/' + id + '.webp';
+      imgs[id] = i;
+    }
+    return imgs[id];
+  }
 
   function setup(n) {
     job = JOBS[n];
@@ -116,13 +125,14 @@
     var count = 10 + Math.round(job.dirt * 22);
     for (var b = 0; b < count; b++) blobs.push({ x: rand() * COLS, y: ROWS * (0.2 + rand() * 0.8), r: 3 + rand() * 7 * (0.6 + job.dirt), k: rand() < 0.25 ? 2 : (rand() < 0.5 ? 1.5 : 1) });
     dirtTotal = 0;
+    var tough = 1 + n * 0.14 + Math.max(0, n - 7) * 0.35;   // later houses are dirtier: more passes per spot, so the big tools still take work
     for (var y = 0; y < ROWS; y++) for (var x = 0; x < COLS; x++) {
       var best = 0, kind = 1;
       for (var i = 0; i < blobs.length; i++) {
         var bl = blobs[i], dx = (x - bl.x) / bl.r, dy = (y - bl.y) / (bl.r * 0.7), v = 1 - (dx * dx + dy * dy);
         if (v > best) { best = v; kind = bl.k; }
       }
-      if (best > 0.08 + rand() * 0.12) { var k = y * COLS + x; dirty[k] = 1; hp[k] = kind; dirtTotal += kind; }
+      if (best > 0.08 + rand() * 0.12) { var k = y * COLS + x; dirty[k] = 1; hp[k] = kind * tough; dirtTotal += hp[k]; }
     }
     // trash: things to tap and bag
     var kinds = ['cup', 'can', 'pizza', 'bag', 'bottle', 'sock', 'banana'];
@@ -163,7 +173,7 @@
     // the mask: one pixel per cell, alpha = how dirty it still is, smoothed up to the board
     if (!maskData) maskData = mctx.createImageData(COLS, ROWS);
     var d = maskData.data;
-    for (var k = 0; k < COLS * ROWS; k++) { var a = dirty[k] ? Math.min(0.92, hp[k] * 0.75 + (hp[k] > 0 ? 0.22 : 0)) : 0; d[k * 4 + 3] = Math.round(a * 255); }
+    for (var k = 0; k < COLS * ROWS; k++) { var a = dirty[k] ? Math.min(0.92, Math.min(1, hp[k]) * 0.75 + (hp[k] > 0 ? 0.22 : 0)) : 0; d[k * 4 + 3] = Math.round(a * 255); }
     mctx.putImageData(maskData, 0, 0);
     cctx.globalCompositeOperation = 'source-over';
     cctx.clearRect(0, 0, BW, BH);

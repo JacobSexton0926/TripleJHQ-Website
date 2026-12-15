@@ -14,7 +14,7 @@
 .log-jump { position: sticky; top: 10rem; align-self: start; display: flex; flex-direction: column; gap: .15rem; max-height: calc(100svh - 12rem); overflow-y: auto; scrollbar-width: thin; }
 .log-jump a { padding: .3rem .6rem; border-radius: 8px; text-decoration: none; color: var(--muted); font: 600 1.05rem/1.2 var(--label); }
 .log-jump a:hover { color: var(--soap); background: var(--night-2); }
-.log-group { margin-bottom: 3.5rem; scroll-margin-top: 10rem; }
+.log-group { padding: 0; margin-bottom: 3.5rem; scroll-margin-top: 10rem; }
 .log-group h2 { display: flex; align-items: baseline; gap: 1rem; font-size: clamp(2rem, 1.4rem + 2vw, 3rem); padding-bottom: .7rem; margin-bottom: 1.4rem; border-bottom: 4px solid var(--gold); }
 .log-count { font: 600 1.1rem/1 var(--label); color: var(--muted); }
 .note { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: .5rem 2rem; padding: 1.3rem 0; border-bottom: 1px solid rgba(169, 179, 214, .14); scroll-margin-top: 10rem; border-radius: 12px; }

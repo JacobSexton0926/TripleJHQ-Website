@@ -282,11 +282,12 @@
   });
   /* ---------------- 5. patch notes + barcode ---------------- */
   var fresh = document.getElementById('fresh');
-  var counts = document.querySelectorAll('[data-count]');
-  if (fresh || counts.length) {
+  var counts = document.querySelectorAll('[data-count]'), latest = document.querySelectorAll('[data-latest]');
+  if (fresh || counts.length || latest.length) {
     fetch('/data/patch-notes.json').then(function (r) { return r.json(); }).then(function (notes) {
       notes = notes.filter(function (n) { return /^v\d/.test(n.version); });
       Array.prototype.forEach.call(counts, function (el) { el.textContent = notes.length; });
+      Array.prototype.forEach.call(latest, function (el) { el.textContent = notes[0].version; });
       if (!fresh) return;
       notes.slice(0, 6).forEach(function (n) {
         var li = document.createElement('li');
