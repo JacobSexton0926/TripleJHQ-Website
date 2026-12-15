@@ -9,14 +9,36 @@
 </head>
 <body>
   <div id="loading" class="loading">
-    <div class="mc-panel loading-box">
-      <div class="loading-title">Loading recipes…</div>
-      <div class="bar"><div id="loading-bar"></div></div>
-      <div id="loading-text" class="loading-text"></div>
+    <div class="ld-memory">
+      <div id="ld-mem-bar" class="ld-bar ld-thin"><div class="ld-fill"><span class="ld-label">Memory</span></div><span class="ld-label">Memory</span></div>
     </div>
+    <div class="ld-center">
+      <div class="ld-logo"><span>PROJECT</span><span>INFINITY</span></div>
+      <div class="ld-sub">Just Enough Items · Web</div>
+      <div class="ld-bars">
+        <div id="ld-bar-mods" class="ld-bar"><div class="ld-fill"><span class="ld-label">Loading mods</span></div><span class="ld-label">Loading mods</span></div>
+        <div id="ld-bar-recipes" class="ld-bar"><div class="ld-fill"><span class="ld-label">Loading recipes</span></div><span class="ld-label">Loading recipes</span></div>
+      </div>
+    </div>
+    <div id="ld-log" class="ld-log"></div>
+    <div id="loading-text" class="ld-status"></div>
   </div>
 
   <main id="app" hidden>
+    <aside id="bm-panel" class="mc-panel side-panel bm-panel">
+      <div class="nav-row">
+        <button class="mc-btn" data-act="bm-prev" title="Previous page">&lt;</button>
+        <div id="bm-title" class="nav-title clickable" title="Show bookmarked recipes">Bookmarks</div>
+        <button class="mc-btn" data-act="bm-next" title="Next page">&gt;</button>
+      </div>
+      <div id="bm-grid" class="grid"></div>
+      <div id="bm-empty" class="bm-empty">
+        <p>Hover an item or a recipe and press <kbd>A</kbd> to bookmark it.</p>
+        <p class="dim">Click the title above to see all bookmarked recipes.</p>
+      </div>
+      <div id="bm-page" class="footer dim"></div>
+    </aside>
+
     <section id="recipes-area" class="recipes-area">
       <div id="sample-banner" class="sample-banner" hidden>
         Showing sample data. Run <code>/jeiexport</code> in game and copy the output into <code>site/data</code>.
@@ -39,7 +61,8 @@
           <div id="empty" class="empty">
             <p>Click an item to see how it's made.</p>
             <p>Right-click it (or press <kbd>U</kbd>) to see what it's used in.</p>
-            <p class="dim"><kbd>R</kbd> recipes · <kbd>U</kbd> uses · <kbd>Backspace</kbd> back · <kbd>Ctrl</kbd>+<kbd>F</kbd> search</p>
+            <p>Hover an item or recipe and press <kbd>A</kbd> to bookmark it.</p>
+            <p class="dim"><kbd>R</kbd> recipes · <kbd>U</kbd> uses · <kbd>A</kbd> bookmark · <kbd>Backspace</kbd> back · <kbd>Ctrl</kbd>+<kbd>F</kbd> search</p>
           </div>
         </div>
       </div>
@@ -54,7 +77,10 @@
       <div id="grid" class="grid"></div>
       <input id="search" class="search" type="text" spellcheck="false" autocomplete="off"
              placeholder="Search   @mod  #tag  $tooltip  -exclude  a|b">
-      <div id="footer" class="footer dim"></div>
+      <div class="footer-row">
+        <div id="footer" class="footer dim"></div>
+        <button id="scale-btn" class="mc-btn" data-act="scale" title="GUI scale (sharpest at Auto)"></button>
+      </div>
     </aside>
   </main>
 
