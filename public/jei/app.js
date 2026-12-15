@@ -38,6 +38,7 @@
     bookmarks: [],       // { kind: 'item', ing } | { kind: 'recipe', cat, r }
     bmPage: 0,
     bytes: 0,
+    tipTarget: null,
   };
 
   // ------------------------------------------------------------------ loading
@@ -95,6 +96,7 @@
         d.textContent = t;
         // Older lines fade out, like the game's loading log.
         d.style.opacity = String(Math.max(0.15, 1 - (this.lines.length - 1 - i) * 0.08));
+        if (i === this.lines.length - 1) d.className = 'new';
         return d;
       }));
     },
@@ -354,6 +356,13 @@
     return animate(el, [{ opacity: 0, transform: `translateX(${dx}px)` }, { opacity: 1, transform: 'none' }]);
   }
 
+  function restartClass(el, cls, on = true) {
+    el.classList.remove(cls);
+    if (!on || reducedMotion.matches) return;
+    void el.offsetWidth; // restart CSS animations
+    el.classList.add(cls);
+  }
+
   function shake(el) {
     animate(el, [
       { transform: 'translateX(0)' }, { transform: 'translateX(-4px)' }, { transform: 'translateX(4px)' },
@@ -395,7 +404,9 @@
       ? state.listed.filter((id) => groups.some((g) => matches(id, g)))
       : state.listed.slice();
     state.listPage = 0;
-    $('search').classList.toggle('no-results', state.filtered.length === 0 && text !== '');
+    const none = state.filtered.length === 0 && text !== '';
+    if (none && !$('search').classList.contains('no-results')) shake($('search'));
+    $('search').classList.toggle('no-results', none);
     renderGrid();
     try { localStorage.setItem('browserjei.search', $('search').value); } catch (e) { /* ignore */ }
   }
@@ -420,12 +431,13 @@
       const cell = document.createElement('div');
       cell.className = 'cell';
       cell.dataset.ing = id;
+      cell.style.setProperty('--i', frag.childNodes.length);
       cell.appendChild(iconEl(id));
       frag.appendChild(cell);
     }
     grid.replaceChildren(frag);
     $('list-page').textContent = `${state.listPage + 1} / ${pages}`;
-    slideIn(grid, anim);
+    restartClass(grid, 'stagger', !!anim);
   }
 
   // ------------------------------------------------------------------ bookmarks
@@ -542,6 +554,7 @@
       const cell = document.createElement('div');
       cell.className = 'cell';
       cell.dataset.bm = start + k;
+      cell.style.setProperty('--i', k);
       if (bm.kind === 'item') {
         cell.dataset.ing = bm.ing;
         cell.appendChild(iconEl(bm.ing));
@@ -563,7 +576,7 @@
     });
     grid.replaceChildren(frag);
     $('bm-page').textContent = pages > 1 ? `${state.bmPage + 1} / ${pages} · ${state.bookmarks.length} bookmarks` : `${state.bookmarks.length} bookmark${state.bookmarks.length === 1 ? '' : 's'}`;
-    slideIn(grid, anim);
+    restartClass(grid, 'stagger', !!anim);
   }
 
   function refreshBookmarkButtons() {
@@ -668,6 +681,7 @@
   function renderRecipes(anim) {
     const view = state.view;
     const has = !!view;
+    if (!has && $('empty').hidden) restartClass($('empty'), 'stagger');
     $('empty').hidden = has;
     $('recipe-gui').classList.toggle('has-recipes', has);
     for (const b of document.querySelectorAll('[data-act^="cat-"],[data-act^="page-"]')) b.disabled = !has;
@@ -687,6 +701,7 @@
       const el = document.createElement('div');
       el.className = 'tab' + (i === view.tab ? ' active' : '');
       el.dataset.tab = i;
+      el.style.setProperty('--i', i);
       el.dataset.tip = `${cat.title}\n${(state.manifest.mods || {})[cat.m] || cat.m}`;
       if (cat.icon) {
         const img = document.createElement('img');
@@ -699,11 +714,13 @@
       tabs.appendChild(el);
     });
     $('tabs').replaceChildren(tabs);
+    restartClass($('tabs'), 'stagger', anim === 'fade');
     const activeTab = $('tabs').children[view.tab];
     if (activeTab && activeTab.scrollIntoView) activeTab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 
     const tab = view.tabs[view.tab];
     const cat = state.categories[tab.cat];
+    if (anim) restartClass($('cat-title'), 'tick');
     $('cat-title').textContent = view.mode === 'bookmarks' ? `★ ${cat.title}` : cat.title;
 
     // Catalysts
@@ -713,6 +730,7 @@
       const cell = document.createElement('div');
       cell.className = 'cat-cell';
       cell.dataset.ing = id;
+      cell.style.setProperty('--i', cats.childNodes.length);
       cell.appendChild(iconEl(id));
       cats.appendChild(cell);
     }
@@ -723,17 +741,22 @@
     const per = perPage(tab);
     const pages = Math.max(1, Math.ceil(tab.list.length / per));
     view.page = Math.min(Math.max(0, view.page), pages - 1);
-    $('page-title').textContent = `${view.page + 1} / ${pages}`;
+    const pt = `${view.page + 1} / ${pages}`;
+    if ($('page-title').textContent !== pt) restartClass($('page-title'), 'tick', !!anim);
+    $('page-title').textContent = pt;
     const frag = document.createDocumentFragment();
     for (const r of tab.list.slice(view.page * per, view.page * per + per)) {
-      frag.appendChild(recipeEl(tab.cat, r));
+      const el = recipeEl(tab.cat, r);
+      el.style.setProperty('--i', frag.childNodes.length);
+      frag.appendChild(el);
     }
     $('recipe-list').replaceChildren(frag);
     state.hoverRecipe = null;
     updateCycling();
     refreshBookmarkButtons();
-    slideIn($('recipe-list'), anim);
-    if (anim === 'fade') slideIn(cats, 'fade');
+    if (anim === 'fade') restartClass($('recipe-list'), 'stagger');
+    else { $('recipe-list').classList.remove('stagger'); slideIn($('recipe-list'), anim); }
+    restartClass(cats, 'stagger', anim === 'fade');
   }
 
   function recipeEl(c, r) {
@@ -835,7 +858,10 @@
       return;
     }
     tip.innerHTML = html;
+    const fresh = tip.hidden || state.tipTarget !== target;
+    state.tipTarget = target;
     tip.hidden = false;
+    if (fresh) restartClass(tip, 'pop');
     const r = tip.getBoundingClientRect();
     let left = x + 14;
     let top = y - 14;
@@ -936,7 +962,11 @@
         if (target.remove != null) toggleBookmark(state.bookmarks[target.remove], target.el);
         else toggleBookmark(target.bm, target.el);
         $('tooltip').hidden = true;
-      } else if (e.key === 'Escape') { state.view = null; state.history = []; renderRecipes(); }
+      } else if (e.key === 'Escape' && state.view) {
+        const close = () => { state.view = null; state.history = []; renderRecipes(); };
+        const a = animate($('recipe-list'), [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.96)' }], { duration: 110, easing: 'ease-in' });
+        if (a) a.onfinish = close; else close();
+      }
     });
 
     let resizeTimer;
@@ -989,6 +1019,7 @@
   applyScale();
   load().then(() => {
     $('app').hidden = false;
+    restartClass($('app'), 'intro');
     const ld = $('loading');
     const fade = animate(ld, [{ opacity: 1 }, { opacity: 0 }], { duration: 350, easing: 'ease-in', fill: 'forwards' });
     if (fade) fade.onfinish = () => { ld.hidden = true; }; else ld.hidden = true;

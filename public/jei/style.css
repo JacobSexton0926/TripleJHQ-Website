@@ -227,6 +227,62 @@ kbd {
   .bm-panel { width: 100%; height: auto; max-height: 30vh; order: 3; }
 }
 
+/* Motion: short, snappy, JEI-like */
+@keyframes jei-pop { from { opacity: 0; transform: scale(.55); } to { opacity: 1; transform: none; } }
+@keyframes jei-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes jei-in-l { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+@keyframes jei-in-r { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+@keyframes jei-in-d { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: none; } }
+@keyframes jei-tip { from { opacity: 0; transform: translateY(3px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes jei-tick { 0% { transform: translateY(-3px); opacity: .4; } 100% { transform: none; opacity: 1; } }
+@keyframes jei-line { from { opacity: 0; transform: translateX(-10px); } }
+
+/* Buttons press down like Minecraft buttons */
+.mc-btn { transition: background-color .08s, transform .06s; }
+.mc-btn:active:not(:disabled) { transform: translateY(1px); background: #6f7fae; box-shadow: inset 1px 2px 0 #3c4d80, inset -1px -1px 0 #a8b8e8; }
+
+/* Category tabs lift, the active one sits raised */
+.tab { transition: transform .12s cubic-bezier(.2,.7,.3,1), background-color .1s, box-shadow .1s; }
+.tab:hover:not(.active) { transform: translateY(-2px); }
+.tab.active { transform: translateY(-3px); box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #555, 0 3px 0 var(--mc-bg); }
+.tab img { transition: transform .12s; }
+.tab:hover img { transform: scale(1.08); }
+.tabs.stagger .tab { animation: jei-pop .18s cubic-bezier(.2,.8,.3,1.2) backwards; animation-delay: calc(min(var(--i, 0), 30) * 12ms); }
+
+/* Item list and bookmarks: cells pop in on page turns, icons nudge on hover */
+.grid.stagger .cell { animation: jei-pop .16s ease-out backwards; animation-delay: calc(min(var(--i, 0), 60) * 3ms); }
+.cell .ico { transition: transform .08s ease-out; }
+.cell:hover .ico { transform: scale(1.12); }
+.cell:active .ico { transform: scale(.94); }
+
+/* Recipe view */
+.recipe-list.stagger .recipe { animation: jei-rise .2s cubic-bezier(.2,.7,.3,1) backwards; animation-delay: calc(min(var(--i, 0), 10) * 35ms); }
+.catalysts.stagger .cat-cell { animation: jei-in-r .18s ease-out backwards; animation-delay: calc(min(var(--i, 0), 20) * 18ms); }
+.slot .ico { transition: transform .08s ease-out; }
+.slot:hover .ico { transform: scale(1.08); }
+.nav-title.tick { animation: jei-tick .16s ease-out; }
+.empty.stagger p { animation: jei-rise .25s ease-out backwards; }
+.empty.stagger p:nth-child(2) { animation-delay: 40ms; }
+.empty.stagger p:nth-child(3) { animation-delay: 80ms; }
+.empty.stagger p:nth-child(4) { animation-delay: 120ms; }
+
+/* Tooltip fades in when you move onto a new thing */
+.tooltip.pop { animation: jei-tip .09s ease-out; transform-origin: top left; }
+
+/* Search box */
+.search { transition: border-color .12s, box-shadow .12s; }
+.search:focus { box-shadow: 0 0 0 2px rgba(255, 255, 255, .15); }
+.search.no-results { border-color: #ff5555; }
+
+/* Panels slide in when the page opens */
+#app.intro .bm-panel { animation: jei-in-l .35s cubic-bezier(.2,.7,.3,1) backwards; }
+#app.intro .list-panel { animation: jei-in-r .35s cubic-bezier(.2,.7,.3,1) backwards; }
+#app.intro .recipes-area { animation: jei-in-d .35s cubic-bezier(.2,.7,.3,1) .08s backwards; }
+
+/* Loading screen log lines slide in */
+.ld-log .new { animation: jei-line .18s ease-out; }
+.ld-logo { animation: jei-rise .5s ease-out backwards; }
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition: none !important; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
 }
