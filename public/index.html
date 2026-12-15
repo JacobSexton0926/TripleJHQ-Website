@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mega Mansion Sweep, a first-person cleaning game by TripleJHQ</title>
-<meta name="description" content="You failed at rap, so you started a cleaning business. Scrub your way from Apartment 4B to a trillionaire's Mega Mansion, alone or with three friends. Coming to Steam.">
+<meta name="description" content="You failed at rap, so you started a cleaning business. Scrub your way from Apartment 4B to a trillionaire's Mega Mansion, alone or with three friends. Coming to Steam. Play a shift in your browser now.">
 <meta property="og:title" content="Mega Mansion Sweep">
 <meta property="og:description" content="A first-person cleaning game. Twelve filthy houses, one free-roam town, one trillionaire's mansion. Coming to Steam.">
-<meta property="og:image" content="assets/img/og.jpg">
+<meta property="og:image" content="https://triplejhq.com/assets/img/og.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0E1530">
@@ -18,27 +18,27 @@
 <script>document.documentElement.classList.add('js')</script>
 <script src="assets/js/main.js" defer></script>
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="top">
-  <a class="studio" href="#top" aria-label="TripleJHQ, back to the top">
+  <a class="studio" href="/" aria-label="TripleJHQ home">
     <svg class="studio-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#FFC93C"/><path d="M9 8h3.4v13.2a3 3 0 0 1-3 3H8v-3h1z M14.6 8H18v13.2a3 3 0 0 1-3 3h-1.4v-3h1z M20.2 8h3.4v13.2a3 3 0 0 1-3 3h-1.4v-3h1z" fill="#0E1530"/></svg>
     <span>TripleJHQ</span>
   </a>
-  <nav class="nav" aria-label="Sections">
-    <a href="#story">Story</a>
+  <nav class="nav" aria-label="Site">
     <a href="#houses">Houses</a>
-    <a href="#tools">Tools</a>
     <a href="#town">Mopsville</a>
-    <a href="#devlog">Devlog</a>
+    <a href="/play/">Play a shift</a>
+    <a href="/devlog/">Devlog</a>
+    <a href="/presskit/">Press kit</a>
   </nav>
   <a class="btn btn-gold btn-sm" href="#steam">Coming to Steam</a>
 </header>
 
 <main id="main">
 
-<!-- HERO: the screenshot starts filthy. Scrub it. -->
+<!-- HERO: the mansion starts filthy. Scrub it. -->
 <section class="hero" id="top" aria-labelledby="game-title">
   <div class="hero-stage" id="stage">
     <img class="hero-shot" src="assets/img/hero.webp" alt="The Mega Mansion from the air in the game, with its fountain, pool and long drive" width="1920" height="1080" fetchpriority="high">
@@ -46,14 +46,17 @@
     <div class="sparkles" id="sparkles" aria-hidden="true"></div>
   </div>
   <div class="hero-copy">
-    <p class="kicker">A first-person cleaning game by TripleJHQ</p>
-    <h1 class="title" id="game-title"><span>Mega</span> <span>Mansion</span> <span>Sweep</span></h1>
-    <p class="pitch">You failed at rap. A 16-year-old on Instogrom swears cleaning houses is a money glitch. Twelve filthy houses later, a trillionaire wants his mansion done.</p>
+    <h1 class="logo" id="game-title"><img src="assets/img/logo.webp" alt="Mega Mansion Sweep" width="1009" height="397"></h1>
+    <p class="pitch">A first-person cleaning game. You failed at rap, a 16-year-old on Instogrom swears cleaning houses is a money glitch, and twelve filthy houses later a trillionaire wants his mansion done.</p>
     <div class="btn-row">
-      <a class="btn btn-gold" href="#steam">Get told when it's on Steam</a>
-      <a class="btn btn-ghost" href="#houses">Read the job offers</a>
+      <a class="btn btn-gold" href="/play/">Play a shift in your browser</a>
+      <a class="btn btn-ghost" href="#steam">Get the Steam date</a>
     </div>
   </div>
+  <a class="sticker" href="/devlog/" aria-label="Read the devlog: the game has been updated hundreds of times">
+    <span class="sticker-big" data-count>436</span>
+    <span class="sticker-small">updates and counting</span>
+  </a>
   <div class="hud" id="hud">
     <div class="hud-meter" role="progressbar" aria-label="How clean the Mega Mansion is" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="meter">
       <span class="hud-fill" id="meter-fill"></span>
@@ -65,7 +68,7 @@
 
 <!-- STORY: the intro slides, in their own colours -->
 <section class="story" id="story" aria-labelledby="story-title">
-  <h2 class="sr-only" id="story-title">The story</h2>
+  <h2 class="sr-only" id="story-title">The story so far</h2>
   <ol class="slides">
     <li class="slide s1"><p class="slide-time">A while ago</p><p class="slide-line">They offered you like $15 million. Maybe like $10 million. Something like that. So you could grind from the rap.</p></li>
     <li class="slide s2"><p class="slide-time">However</p><p class="slide-line">Your mixtape "Grind From The Rap Vol. 1" got 0 streams. Even your mom skipped it.</p></li>
@@ -74,11 +77,46 @@
   </ol>
 </section>
 
+<!-- THE LABEL: directions for use + cleaning facts, like the back of a spray bottle -->
+<section class="label-sec" aria-labelledby="label-title">
+  <div class="bottle">
+    <div class="bottle-main">
+      <h2 id="label-title" class="label-title">Directions for use</h2>
+      <p class="label-lede">One working day in Mega Mansion Sweep, start to finish. Repeat until you own the town.</p>
+      <ol class="directions">
+        <li><h3>Check your phone.</h3><p>Job offers land in Outsee Mail. The client tells you what they'll pay and what not to touch.</p></li>
+        <li><h3>Load the van.</h3><p>Pick your tools off the garage wall. Each one has a reach and a number of passes per spot.</p></li>
+        <li><h3>Scrub, bag, mop.</h3><p>Dust, grime, spills and trash, room by room, while the client watches TV on the couch.</p></li>
+        <li><h3>Hit the number.</h3><p>Every house has a clean target. Reach it, close the job on the laptop and get paid.</p></li>
+        <li><h3>Spend it.</h3><p>Better tools, bigger rides, a nicer house, ten kinds of robot vacuum. Then the next email comes in.</p></li>
+      </ol>
+      <p class="caution"><b>Caution:</b> contains goats, a possum named nothing, a rat king, the Cleaning Cartel and a robot janitor that would rather you didn't. Keep out of reach of Karen.</p>
+    </div>
+    <aside class="facts" aria-labelledby="facts-title">
+      <h2 id="facts-title" class="facts-title">Cleaning Facts</h2>
+      <p class="facts-serving">Serving size: one shift. Servings per game: as many as you like.</p>
+      <dl class="facts-rows">
+        <div class="fr fr-big"><dt>Client houses</dt><dd>12</dd></div>
+        <div class="fr"><dt>Free-roam town</dt><dd>1</dd></div>
+        <div class="fr"><dt>Walk-in shops</dt><dd>20</dd></div>
+        <div class="fr"><dt>Players online, co-op</dt><dd>1 to 4</dd></div>
+        <div class="fr"><dt>Vehicles you can drive</dt><dd>Unicycle to garbage truck</dd></div>
+        <div class="fr"><dt>Bosses</dt><dd>5</dd></div>
+        <div class="fr"><dt>Arcade cabinets</dt><dd>5</dd></div>
+        <div class="fr"><dt>Weather</dt><dd>Sun, rain, storms, snow</dd></div>
+        <div class="fr fr-big"><dt>Updates so far</dt><dd data-count>436</dd></div>
+      </dl>
+      <p class="facts-fine">Made in Godot. Every house, car and texture is generated in code. Controller supported.</p>
+      <svg class="barcode" viewBox="0 0 120 34" aria-hidden="true" preserveAspectRatio="none"></svg>
+    </aside>
+  </div>
+</section>
+
 <!-- HOUSES: Outsee Mail -->
 <section class="houses" id="houses" aria-labelledby="houses-title">
   <div class="section-head">
     <h2 id="houses-title">Twelve houses. Every one of them emailed you first.</h2>
-    <p>Jobs land in Outsee Mail on your phone. Each house is bigger, richer and somehow dirtier than the last, from Miss Darlene's apartment to the Mega Mansion itself.</p>
+    <p>Each house is bigger, richer and somehow dirtier than the last, from Miss Darlene's apartment to the Mega Mansion itself. Open an email to see the house.</p>
   </div>
 
   <div class="mail" data-mail>
@@ -97,7 +135,6 @@
       <button role="tab" id="t-guesthouse" aria-controls="p-guesthouse" aria-selected="false" tabindex="-1"><span class="m-from">Ewon Muss</span><span class="m-subj">A test.</span><span class="m-pay">$9,000</span></button>
       <button role="tab" id="t-megamansion" aria-controls="p-megamansion" aria-selected="false" tabindex="-1" class="m-final"><span class="m-from">Ewon Muss</span><span class="m-subj">You have been selected.</span><span class="m-pay">$25,000</span></button>
     </div>
-
     <div class="mail-panes">
       <article role="tabpanel" id="p-projects" aria-labelledby="t-projects" class="pane">
         <header><h3>u clean houses??</h3><p class="pane-meta">From Miss Darlene &lt;darlene.4b@outsee.com&gt; for Apartment 4B, The Projects, Illinois</p></header>
@@ -163,57 +200,11 @@
   </div>
 </section>
 
-<!-- TOOLS: Amozan -->
-<section class="tools" id="tools" aria-labelledby="tools-title">
-  <div class="section-head">
-    <h2 id="tools-title">Start with a used Cue-Tip. Finish with a Mini Zambroni.</h2>
-    <p>Every tool has a reach and a number of passes: how many times you scrub a spot before it comes clean. Buy upgrades on Amozan (shipping and state tax apply, unless you have Prime) or over the counter at Home Despot.</p>
-  </div>
-  <ul class="shelf">
-    <li class="item">
-      <img src="assets/img/tools/cuetip.webp" alt="" loading="lazy" width="480" height="480">
-      <h3>Dirty Cue-Tip</h3><p class="price">Free, sadly</p>
-      <p class="note">Has wax on it. Ew.</p>
-      <p class="passes" aria-label="8 passes a spot"><span style="--n:8"></span><b>8 passes</b></p>
-    </li>
-    <li class="item">
-      <img src="assets/img/tools/sponge.webp" alt="" loading="lazy" width="480" height="480">
-      <h3>Scrub Uncle</h3><p class="price">$25</p>
-      <p class="note">A nice smiley sponge.</p>
-      <p class="passes" aria-label="5 passes a spot"><span style="--n:5"></span><b>5 passes</b></p>
-    </li>
-    <li class="item">
-      <img src="assets/img/tools/squeegee.webp" alt="" loading="lazy" width="480" height="480">
-      <h3>Oxee Clean + Squeegee</h3><p class="price">$150</p>
-      <p class="note">Blue while it works, white when it's done.</p>
-      <p class="passes" aria-label="1 pass a spot"><span style="--n:1"></span><b>1 pass</b></p>
-    </li>
-    <li class="item">
-      <img src="assets/img/tools/eraser.webp" alt="" loading="lazy" width="480" height="480">
-      <h3>Majic Eraser</h3><p class="price">$100</p>
-      <p class="note">Tiny. Ruthless.</p>
-      <p class="passes" aria-label="1 pass a spot"><span style="--n:1"></span><b>1 pass</b></p>
-    </li>
-    <li class="item">
-      <img src="assets/img/tools/rumba.webp" alt="" loading="lazy" width="480" height="480">
-      <h3>Rumba Infinity</h3><p class="price">$4,500</p>
-      <p class="note">Ten robot vacuums, from Mini to Infinity. This one does the whole floor.</p>
-      <p class="passes"><b>Cleans while you don't</b></p>
-    </li>
-    <li class="item">
-      <img src="assets/img/tools/zambroni.webp" alt="" loading="lazy" width="480" height="480">
-      <h3>Mini Zambroni</h3><p class="price">$1,200</p>
-      <p class="note">One pass, any spill.</p>
-      <p class="passes" aria-label="1 pass a spot"><span style="--n:1"></span><b>1 pass</b></p>
-    </li>
-  </ul>
-</section>
-
-<!-- TOWN: Mopsville, IL, with Drizzl's forecast -->
+<!-- MOPSVILLE -->
 <section class="town" id="town" aria-labelledby="town-title">
   <div class="section-head">
     <h2 id="town-title">Mopsville, IL. Drive it, rain or shine.</h2>
-    <p>Between jobs the whole town is yours: a downtown of towers, a beach and marina, a gated community, the County Landfill and Old Man Hollis's cabin in the woods. The sun sets, storms roll in, snow settles on the roofs.</p>
+    <p>Between jobs the whole town is yours. The sun sets, storms roll in, snow settles on the roofs and the neighbours build snowmen on their lawns. Pick the weather.</p>
   </div>
   <div class="forecast" data-forecast>
     <div class="forecast-view">
@@ -221,12 +212,19 @@
       <p class="forecast-cap" id="fc-cap" aria-live="polite">Sunrise on Elm St., where you live.</p>
     </div>
     <div class="forecast-picker" role="radiogroup" aria-label="Weather and time of day">
-      <button role="radio" aria-checked="true" data-src="assets/img/town/sunrise.webp" data-cap="Sunrise on Elm St., where you live."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h18M6 17a6 6 0 0 1 12 0M12 5v3M4.6 9.6l2 1.6M19.4 9.6l-2 1.6"/></svg>Sunrise</button>
-      <button role="radio" aria-checked="false" data-src="assets/img/town/sunset.webp" data-cap="Sunset over Main St."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h18M6 17a6 6 0 0 1 12 0M12 9v3M3 21h18"/></svg>Sunset</button>
-      <button role="radio" aria-checked="false" data-src="assets/img/town/storm.webp" data-cap="A thunderstorm downtown at night."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 15a4 4 0 1 1 1-7.9A5 5 0 0 1 17.6 9 3.5 3.5 0 0 1 17 15M12 13l-2 4h4l-2 4"/></svg>Storm</button>
-      <button role="radio" aria-checked="false" data-src="assets/img/town/snow.webp" data-cap="Snow in the suburbs. Mind the snowmen."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/></svg>Snow</button>
+      <button role="radio" aria-checked="true" data-src="assets/img/town/sunrise.webp" data-cap="Sunrise on Elm St., where you live."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h18M6 17a6 6 0 0 1 12 0M12 5v3M4.9 9.9l2.1 2.1M19.1 9.9 17 12M3 21h18"/></svg>Sunrise</button>
+      <button role="radio" aria-checked="false" data-src="assets/img/town/sunset.webp" data-cap="Sunset over the lake."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h18M6 17a6 6 0 0 1 12 0M12 9v3M3 21h18"/></svg>Sunset</button>
+      <button role="radio" aria-checked="false" data-src="assets/img/town/storm.webp" data-cap="A thunderstorm downtown at night."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 15a4 4 0 1 1 1-7.9A5 5 0 0 1 17.6 8 3.5 3.5 0 0 1 17 15M12 13l-2 4h4l-2 4"/></svg>Storm</button>
+      <button role="radio" aria-checked="false" data-src="assets/img/town/snow.webp" data-cap="Snow on Elm St. Mind the snowmen."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/></svg>Snow</button>
       <button role="radio" aria-checked="false" data-src="assets/img/town/night.webp" data-cap="Main St. after dark, when the bars open."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 15.5A8 8 0 0 1 8.5 5 8 8 0 1 0 19 15.5z"/></svg>Night</button>
     </div>
+  </div>
+
+  <div class="places">
+    <h3 class="places-title">Places to be</h3>
+    <ul class="strip" aria-label="Places in Mopsville">
+PLACES
+    </ul>
   </div>
 
   <div class="garage">
@@ -242,61 +240,95 @@
   </div>
 </section>
 
+<!-- TOOLS: Amozan -->
+<section class="tools" id="tools" aria-labelledby="tools-title">
+  <div class="section-head">
+    <h2 id="tools-title">Start with a used Cue-Tip. Finish with a Mini Zambroni.</h2>
+    <p>The fewer passes a tool needs, the faster a spot comes clean. Buy upgrades on Amozan (shipping and state tax apply, unless you have Prime) or carry the box to the till at Home Despot.</p>
+  </div>
+  <ul class="shelf">
+    <li class="item"><img src="assets/img/tools/cuetip.webp" alt="" loading="lazy" width="480" height="480"><h3>Dirty Cue-Tip</h3><p class="price">Free, sadly</p><p class="note">Has wax on it. Ew.</p><p class="passes" aria-label="8 passes a spot"><span style="--n:8"></span><b>8 passes</b></p></li>
+    <li class="item"><img src="assets/img/tools/sponge.webp" alt="" loading="lazy" width="480" height="480"><h3>Scrub Uncle</h3><p class="price">$25</p><p class="note">A nice smiley sponge.</p><p class="passes" aria-label="5 passes a spot"><span style="--n:5"></span><b>5 passes</b></p></li>
+    <li class="item"><img src="assets/img/tools/squeegee.webp" alt="" loading="lazy" width="480" height="480"><h3>Oxee Clean + Squeegee</h3><p class="price">$150</p><p class="note">Blue while it works, white when it's done.</p><p class="passes" aria-label="1 pass a spot"><span style="--n:1"></span><b>1 pass</b></p></li>
+    <li class="item"><img src="assets/img/tools/eraser.webp" alt="" loading="lazy" width="480" height="480"><h3>Majic Eraser</h3><p class="price">$100</p><p class="note">Tiny. Ruthless.</p><p class="passes" aria-label="1 pass a spot"><span style="--n:1"></span><b>1 pass</b></p></li>
+    <li class="item"><img src="assets/img/tools/rumba.webp" alt="" loading="lazy" width="480" height="480"><h3>Rumba Infinity</h3><p class="price">$4,500</p><p class="note">Ten robot vacuums, from Mini to Infinity. This one does the whole floor.</p><p class="passes"><b>Cleans while you don't</b></p></li>
+    <li class="item"><img src="assets/img/tools/zambroni.webp" alt="" loading="lazy" width="480" height="480"><h3>Mini Zambroni</h3><p class="price">$1,200</p><p class="note">One pass, any spill.</p><p class="passes" aria-label="1 pass a spot"><span style="--n:1"></span><b>1 pass</b></p></li>
+  </ul>
+</section>
+
 <!-- AFTER HOURS -->
 <section class="after" aria-labelledby="after-title">
   <div class="section-head">
     <h2 id="after-title">Clock out whenever you like</h2>
-    <p>Mopsville keeps going after the last spill. Some of what's waiting:</p>
+    <p>Mopsville keeps going after the last spill.</p>
   </div>
   <div class="after-grid">
-    <figure class="a-wide"><img src="assets/img/extra/clients.webp" alt="" loading="lazy" width="1280" height="720"><figcaption><b>The clients are home.</b> They sit on their couch, raid their fridge and fall asleep in front of the TV while you scrub around them.</figcaption></figure>
-    <figure class="a-night"><img src="assets/img/extra/club.webp" alt="" loading="lazy" width="900" height="900"><figcaption><b>The Rusty Bucket and Club Squeegee.</b> Pool and darts for money, a jukebox, a dance floor with a light show.</figcaption></figure>
-    <figure class="a-boss"><img src="assets/img/extra/bosses.webp" alt="" loading="lazy" width="900" height="900"><figcaption><b>Bosses.</b> The Rat King, Chairman Chinchilla and JANITRON 9000 would rather you didn't clean.</figcaption></figure>
-    <figure class="a-cat"><img src="assets/img/extra/cat.webp" alt="" loading="lazy" width="900" height="900"><figcaption><b>Mittens.</b> A professional mouser, $240 on Amozan. She hunts the mice you miss.</figcaption></figure>
-    <figure class="a-people"><img src="assets/img/extra/people.webp" alt="" loading="lazy" width="900" height="900"><figcaption><b>A town full of people.</b> Clerks close up at 9 p.m., the garbage truck comes on Wednesdays, and the sheriff gets a call if you misbehave.</figcaption></figure>
+    <figure class="a-wide"><img src="assets/img/extra/clients.webp" alt="Clients relaxing in their living room in the game" loading="lazy" width="1280" height="720"><figcaption><b>The clients are home.</b> They sit on their couch, raid their fridge and fall asleep in front of the TV while you scrub around them.</figcaption></figure>
+    <figure class="a-night"><img src="assets/img/extra/club.webp" alt="The dance floor at Club Squeegee in the game, under its light show" loading="lazy" width="900" height="900"><figcaption><b>The Rusty Bucket and Club Squeegee.</b> Pool and darts for money, a jukebox, a dance floor with a light show.</figcaption></figure>
+    <figure class="a-boss"><img src="assets/img/extra/bosses.webp" alt="The game's rodent bosses" loading="lazy" width="900" height="900"><figcaption><b>Bosses.</b> The Rat King, Chairman Chinchilla and JANITRON 9000 would rather you didn't clean.</figcaption></figure>
+    <figure class="a-cat"><img src="assets/img/extra/cat.webp" alt="Mittens the cat in the game" loading="lazy" width="900" height="900"><figcaption><b>Mittens.</b> A professional mouser, $240 on Amozan. She hunts the mice you miss.</figcaption></figure>
+    <figure class="a-people"><img src="assets/img/extra/people.webp" alt="Townspeople of Mopsville in the game" loading="lazy" width="900" height="900"><figcaption><b>Pixel Palace.</b> Skee-ball, pinball, a claw machine, Mop Kombat and air hockey against Slapshot Sal, who does not go easy.</figcaption></figure>
   </div>
 </section>
 
-<!-- DEVLOG: the TripleJHQ Instogrom account -->
+<!-- PLAY TEASER -->
+<section class="play-cta" aria-labelledby="play-title">
+  <div class="play-cta-inner">
+    <h2 id="play-title">Got two minutes? Take a shift.</h2>
+    <p>Sweep Shift is a small cleaning game you play right here: real houses from the game, real pay, a ticking clock and a tool shop. Work your way from Miss Darlene's apartment to the Mega Mansion.</p>
+    <a class="btn btn-gold" href="/play/">Clock in</a>
+  </div>
+  <img class="play-cta-shot" src="assets/img/houses/frathouse.webp" alt="" loading="lazy" width="1280" height="720">
+</section>
+
+<!-- DEVLOG: newest patch notes from the game -->
 <section class="devlog" id="devlog" aria-labelledby="devlog-title">
   <div class="section-head">
-    <h2 id="devlog-title">332 updates since the first playable build</h2>
-    <p>Patch notes go up in the game itself, on the TripleJHQ account inside the Instogrom app on your phone. A few stops along the way:</p>
+    <h2 id="devlog-title">New and improved, almost every day</h2>
+    <p>Patch notes go up inside the game, on the TripleJHQ account in the Instogrom app on your phone. These are the newest.</p>
   </div>
-  <ol class="timeline">
-    <li><p class="v">v0.1.0</p><h3>First playable!</h3><p>The intro, first-person cleaning of dust, grime, spills and trash, and a phone with Outsee Mail, the bank, Amozan and Instogrom.</p></li>
-    <li><p class="v">v0.10.0</p><h3>Bring the crew</h3><p>Online co-op for up to four. Every wipe, every bagged bit of trash, every Rumba shows up for everyone.</p></li>
-    <li><p class="v">v0.20.0</p><h3>Honest money</h3><p>Somebody finally added it all up. Prices across town now fit what a cleaner actually earns.</p></li>
-    <li><p class="v">v0.30.0</p><h3>Mag Dump</h3><p>Tow &amp; Go's clean-up crew hauls wrecks to the new junk yard at the landfill. Don't ask how they got wrecked.</p></li>
-    <li class="now"><p class="v">v0.40.99</p><h3>Up Top</h3><p>Slapshot Sal's red YOU! shakes, and the skee roller high-fives herself when nobody else will.</p></li>
-  </ol>
+  <ol class="fresh" id="fresh" aria-live="polite"></ol>
+  <p class="fresh-more"><a class="btn btn-ghost" href="/devlog/">Read every patch note</a></p>
 </section>
 
-<!-- STEAM -->
+<!-- STEAM: a mail-in coupon -->
 <section class="steam" id="steam" aria-labelledby="steam-title">
-  <div class="steam-inner">
-    <h2 id="steam-title">Coming to Steam</h2>
-    <p>Play alone or with up to three friends online, on Windows, Linux, Steam Deck (full controller support) and Mac. Leave your email and we'll tell you the day the store page goes up.</p>
-    <form class="signup" id="signup" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-      <label for="su-email">Your email</label>
-      <div class="signup-row">
-        <input id="su-email" name="email" type="email" autocomplete="email" required placeholder="you@outsee.com">
-        <button class="btn btn-gold" type="submit">Tell me</button>
-      </div>
-      <p class="signup-note" id="signup-note" role="status"></p>
-    </form>
+  <div class="coupon">
+    <div class="coupon-main">
+      <h2 id="steam-title">Coming to Steam</h2>
+      <p>Play alone or with up to three friends online, on Windows, Linux, Steam Deck (full controller support) and Mac. Leave your email and we'll tell you the day the store page goes up.</p>
+      <form class="signup" id="signup" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <label for="su-email">Your email</label>
+        <div class="signup-row">
+          <input id="su-email" name="email" type="email" autocomplete="email" required placeholder="you@outsee.com">
+          <button class="btn btn-night" type="submit">Tell me</button>
+        </div>
+        <p class="signup-note" id="signup-note" role="status"></p>
+      </form>
+    </div>
+    <div class="coupon-stub" aria-hidden="true">
+      <img src="assets/img/capsule-tall.webp" alt="" loading="lazy" width="600" height="900">
+    </div>
   </div>
-  <figure class="steam-shot"><img src="assets/img/title-screen.webp" alt="The game's title screen: the Mega Mansion in silhouette against a sunset, with soap bubbles" loading="lazy" width="1280" height="720"></figure>
 </section>
 
 </main>
 
+<!-- footer -->
 <footer class="foot">
   <div class="foot-inner">
-    <p class="foot-studio"><b>TripleJHQ</b> is a small independent studio making Mega Mansion Sweep in Godot. Every texture, house and car in the game is generated in code.</p>
-    <p class="foot-fine">Amozan, Instogrom, Outsee and Ewon Muss are parodies. No trillionaires were cleaned up after in the making of this game. &copy; <span id="yr">2026</span> TripleJHQ.</p>
+    <div class="foot-studio">
+      <p><b>TripleJHQ</b> is a small independent studio making Mega Mansion Sweep in Godot. Every texture, house and car in the game is generated in code.</p>
+      <nav class="foot-nav" aria-label="More">
+        <a href="/">Mega Mansion Sweep</a>
+        <a href="/play/">Play a shift</a>
+        <a href="/devlog/">Devlog</a>
+        <a href="/presskit/">Press kit</a>
+      </nav>
+    </div>
+    <p class="foot-fine">Amozan, Instogrom, Outsee, Ewon Muss and friends are parodies. No trillionaires were cleaned up after in the making of this game. &copy; <span class="yr">2026</span> TripleJHQ.</p>
   </div>
 </footer>
-
+<!-- /footer -->
 </body>
 </html>

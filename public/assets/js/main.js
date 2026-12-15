@@ -3,7 +3,9 @@
       a spot takes a few passes, and the job counts as done at 85% (the game's finish_at).
    2. Outsee Mail: the twelve job offers as tabs.
    3. Drizzl: the town picture swaps with the weather buttons.
-   4. Header turns solid once you scroll, and the Steam sign-up form. */
+   4. Header turns solid once you scroll, and the Steam sign-up form.
+   5. The newest patch notes (data/patch-notes.json, made from the game by tools/patch_notes.py),
+      the update count on the sticker and the Cleaning Facts, and the label's barcode. */
 (function () {
   'use strict';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -265,7 +267,7 @@
   var onScroll = function () { top.classList.toggle('solid', window.scrollY > 40); };
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-  var yr = document.getElementById('yr'); if (yr) yr.textContent = new Date().getFullYear();
+  Array.prototype.forEach.call(document.querySelectorAll('.yr'), function (el) { el.textContent = new Date().getFullYear(); });
 
   var form = document.getElementById('signup');
   if (form) form.addEventListener('submit', function (e) {
@@ -277,5 +279,28 @@
       .then(function (r) { if (!r.ok) throw 0; form.reset(); note.textContent = "You're on the list. We'll email you when the Steam page is up."; })
       .catch(function () { note.textContent = 'That did not go through. Check your connection and try again.'; })
       .then(function () { b.disabled = false; });
+  });
+  /* ---------------- 5. patch notes + barcode ---------------- */
+  var fresh = document.getElementById('fresh');
+  var counts = document.querySelectorAll('[data-count]');
+  if (fresh || counts.length) {
+    fetch('/data/patch-notes.json').then(function (r) { return r.json(); }).then(function (notes) {
+      notes = notes.filter(function (n) { return /^v\d/.test(n.version); });
+      Array.prototype.forEach.call(counts, function (el) { el.textContent = notes.length; });
+      if (!fresh) return;
+      notes.slice(0, 6).forEach(function (n) {
+        var li = document.createElement('li');
+        var v = document.createElement('p'); v.className = 'v'; v.textContent = n.version + ', ' + n.date;
+        var h = document.createElement('h3'); h.textContent = n.title;
+        var p = document.createElement('p'); p.textContent = n.lines[0] + (n.lines.length > 1 ? ' (+' + (n.lines.length - 1) + ' more)' : '');
+        li.appendChild(v); li.appendChild(h); li.appendChild(p); fresh.appendChild(li);
+      });
+    }).catch(function () { if (fresh) fresh.innerHTML = '<li><h3>Patch notes are on the devlog</h3><p><a href="/devlog/">Open the devlog</a> to read them.</p></li>'; });
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.barcode'), function (svg) {
+    var x = 0, seed = 7, out = '';
+    while (x < 120) { seed = (seed * 9301 + 49297) % 233280; var w = 1 + (seed % 4); if ((seed >> 3) % 3) out += '<rect x="' + x + '" y="0" width="' + w + '" height="34"/>'; x += w + 1; }
+    svg.innerHTML = out;
   });
 })();

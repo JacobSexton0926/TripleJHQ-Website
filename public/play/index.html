@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sweep Shift: play a cleaning shift from Mega Mansion Sweep in your browser</title>
+<meta name="description" content="A small cleaning game you play in your browser: the twelve houses from Mega Mansion Sweep, the real pay, a clock and a tool shop. From Miss Darlene's apartment to the Mega Mansion.">
+<meta property="og:title" content="Sweep Shift, a browser game from Mega Mansion Sweep">
+<meta property="og:description" content="Scrub twelve houses against the clock, buy better tools, and get to the Mega Mansion.">
+<meta property="og:image" content="https://triplejhq.com/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E1530">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/Fredoka-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/styles.css">
+<link rel="stylesheet" href="/assets/css/play.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="/assets/js/main.js" defer></script>
+<script src="/assets/js/play.js" defer></script>
+</head>
+<body class="play">
+<a class="skip" href="#game">Skip to the game</a>
+
+<header class="top solid">
+  <a class="studio" href="/" aria-label="TripleJHQ home">
+    <svg class="studio-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#FFC93C"/><path d="M9 8h3.4v13.2a3 3 0 0 1-3 3H8v-3h1z M14.6 8H18v13.2a3 3 0 0 1-3 3h-1.4v-3h1z M20.2 8h3.4v13.2a3 3 0 0 1-3 3h-1.4v-3h1z" fill="#0E1530"/></svg>
+    <span>TripleJHQ</span>
+  </a>
+  <nav class="nav" aria-label="Site">
+    <a href="/">The game</a>
+    <a href="/play/" aria-current="page">Play a shift</a>
+    <a href="/devlog/">Devlog</a>
+    <a href="/presskit/">Press kit</a>
+  </nav>
+  <a class="btn btn-gold btn-sm" href="/#steam">Coming to Steam</a>
+</header>
+
+<main id="main">
+<section class="shift" id="game" aria-labelledby="shift-title">
+  <h1 class="sr-only" id="shift-title">Sweep Shift</h1>
+
+  <div class="bar" id="bar">
+    <div class="bar-job">
+      <p class="bar-house" id="b-house">Apartment 4B, The Projects</p>
+      <p class="bar-client" id="b-client">For Miss Darlene, $120</p>
+    </div>
+    <div class="bar-meter">
+      <div class="meter" role="progressbar" aria-label="How clean the house is" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="b-meter">
+        <span class="meter-fill" id="b-fill"></span>
+        <span class="meter-goal" id="b-goal"></span>
+      </div>
+      <p class="bar-pct"><b id="b-pct">0%</b> clean, <span id="b-need">85% to get paid</span></p>
+    </div>
+    <p class="bar-clock" id="b-clock" aria-label="Time left">1:30</p>
+    <p class="bar-money" id="b-money" aria-label="Your money">$0</p>
+  </div>
+
+  <div class="stage" id="stage">
+    <canvas id="board" width="1280" height="720" aria-label="The house you are cleaning. Drag across the dirt to scrub it, tap trash to bag it."></canvas>
+
+    <!-- screens laid over the board -->
+    <div class="screen" id="s-mail">
+      <div class="phone">
+        <div class="phone-bar"><span>Outsee Mail</span><span class="phone-day" id="m-day">Day 1</span></div>
+        <div class="phone-body">
+          <p class="m-meta" id="m-meta">From Miss Darlene</p>
+          <h2 class="m-subj" id="m-subj">u clean houses??</h2>
+          <p class="m-text" id="m-text"></p>
+          <dl class="m-terms">
+            <div><dt>Pay</dt><dd id="m-pay">$120</dd></div>
+            <div><dt>Clean target</dt><dd id="m-goal">85%</dd></div>
+            <div><dt>Time</dt><dd id="m-time">1:30</dd></div>
+          </dl>
+          <div class="m-actions">
+            <button class="btn btn-gold" type="button" id="m-go">Take the job</button>
+            <button class="btn btn-ghost" type="button" id="m-shop">Shop on Amozan</button>
+          </div>
+          <p class="m-how" id="m-how">Drag across the dirt to scrub it. Most spots take more than one pass. Tap trash to bag it. Number keys swap tools.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen" id="s-shop" hidden>
+      <div class="phone phone-wide">
+        <div class="phone-bar"><span>Amozan</span><span id="shop-money">$0</span></div>
+        <div class="phone-body">
+          <h2 class="shop-title">Free shipping, sadly, does not exist</h2>
+          <ul class="shop" id="shop"></ul>
+          <div class="m-actions"><button class="btn btn-gold" type="button" id="shop-done">Back to the email</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen" id="s-end" hidden>
+      <div class="phone">
+        <div class="phone-bar"><span>Bank</span><span id="e-money">$0</span></div>
+        <div class="phone-body">
+          <h2 class="e-title" id="e-title">Job done</h2>
+          <p class="e-text" id="e-text"></p>
+          <div class="m-actions">
+            <button class="btn btn-gold" type="button" id="e-next">Next email</button>
+            <button class="btn btn-ghost" type="button" id="e-retry">Try it again</button>
+          </div>
+          <p class="e-steam" id="e-steam" hidden>The real game has all of this in 3D, plus a whole town, co-op for four and a trillionaire. <a href="/#steam">Get the Steam date</a>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="belt" id="belt" role="toolbar" aria-label="Your tools"></div>
+
+  <div class="under">
+    <p>Sweep Shift is a small taste of <a href="/">Mega Mansion Sweep</a>, made for this website. The houses, clients, pay, prices and passes are the game's own. Your progress stays in this browser.</p>
+    <div class="under-btns">
+      <button class="btn btn-ghost btn-sm" type="button" id="sound">Sound: on</button>
+      <button class="btn btn-ghost btn-sm" type="button" id="reset">Start over</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- footer -->
+<footer class="foot">
+  <div class="foot-inner">
+    <div class="foot-studio">
+      <p><b>TripleJHQ</b> is a small independent studio making Mega Mansion Sweep in Godot. Every texture, house and car in the game is generated in code.</p>
+      <nav class="foot-nav" aria-label="More">
+        <a href="/">Mega Mansion Sweep</a>
+        <a href="/play/">Play a shift</a>
+        <a href="/devlog/">Devlog</a>
+        <a href="/presskit/">Press kit</a>
+      </nav>
+    </div>
+    <p class="foot-fine">Amozan, Instogrom, Outsee, Ewon Muss and friends are parodies. No trillionaires were cleaned up after in the making of this game. &copy; <span class="yr">2026</span> TripleJHQ.</p>
+  </div>
+</footer>
+<!-- /footer -->
+</body>
+</html>
