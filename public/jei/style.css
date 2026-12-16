@@ -1,6 +1,5 @@
-/* Pixelify Sans, SIL Open Font License 1.1 (fonts/OFL.txt) */
-@font-face { font-family: "Pixelify Sans"; font-weight: 400; font-display: swap; src: url(fonts/pixelify-sans-latin-400-normal.woff2) format("woff2"); }
-@font-face { font-family: "Pixelify Sans"; font-weight: 600 700; font-display: swap; src: url(fonts/pixelify-sans-latin-600-normal.woff2) format("woff2"); }
+/* Jersey 10, SIL Open Font License 1.1 (fonts/OFL.txt) */
+@font-face { font-family: "Jersey 10"; font-weight: 400; font-display: swap; src: url(fonts/jersey-10-latin-400-normal.woff2) format("woff2"); }
 
 :root {
   --ui: 2;            /* CSS pixels per Minecraft GUI pixel */
@@ -9,7 +8,7 @@
   --mc-dark: #555555;
   --mc-light: #ffffff;
   --mc-text: #404040;
-  --mc-font: "Pixelify Sans", system-ui, sans-serif;
+  --mc-font: "Jersey 10", system-ui, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -134,7 +133,7 @@ kbd {
 }
 .search:focus { border-color: #fff; }
 .search.no-results { color: #ff5555; }
-.footer { font-size: 11px; text-align: center; color: #555; }
+.footer { font-size: 15px; text-align: center; color: #555; }
 
 /* Minecraft tooltip */
 .tooltip {
@@ -147,7 +146,7 @@ kbd {
 .tooltip .name { font-weight: 600; margin-bottom: 2px; }
 .tooltip .line { color: #aaa; }
 .tooltip .mod { color: #5555ff; font-style: italic; margin-top: 2px; }
-.tooltip .info { color: #555; font-size: 12px; }
+.tooltip .info { color: #555; font-size: 16px; }
 .tooltip .tag { color: #ffaa00; font-size: 12px; }
 
 /* Loading screen, in the style of the modded Minecraft startup screen */
@@ -222,7 +221,7 @@ kbd {
 .fly { position: fixed; z-index: 150; pointer-events: none; image-rendering: pixelated; }
 .footer-row { display: flex; align-items: center; gap: 6px; }
 .footer-row .footer { flex: 1; }
-.footer-row .mc-btn { font-size: 11px; white-space: nowrap; }
+.footer-row .mc-btn { font-size: 15px; white-space: nowrap; }
 .nav-title.warn { color: #ff8080; }
 
 @media (max-width: 800px) {
@@ -294,15 +293,15 @@ kbd {
 
 /* Pixel font, like the game's own text */
 .tooltip, .nav-title, .mc-btn, .empty, .bm-empty, .footer, .loading-text { font-family: var(--mc-font); }
-.nav-title { font-weight: 400; letter-spacing: .02em; font-size: 16px; }
-.empty, .bm-empty { font-size: 16px; }
-.mc-btn { font-size: 14px; }
-.tooltip { font-size: 17px; line-height: 1.25; text-shadow: 2px 2px 0 #3f3f3f; padding: 5px 9px 6px; }
+.nav-title { font-weight: 400; letter-spacing: .04em; font-size: 20px; }
+.empty, .bm-empty { font-size: 19px; }
+.mc-btn { font-size: 17px; letter-spacing: .03em; }
+.tooltip { font-size: 21px; line-height: 1.1; text-shadow: 2px 2px 0 #3f3f3f; padding: 5px 9px 6px; }
 .tooltip .name { font-weight: 400; }
 .tooltip .mod { font-style: normal; color: #5555ff; }
-.tooltip .tagline { color: #8a8a8a; font-size: 15px; }
+.tooltip .tagline { color: #8a8a8a; font-size: 19px; }
 .amount {
   font-family: var(--mc-font); font-weight: 400;
-  font-size: calc(9px * var(--ui));
+  font-size: calc(11px * var(--ui));
   text-shadow: calc(1px * var(--ui)) calc(1px * var(--ui)) 0 #3f3f3f;
 }
