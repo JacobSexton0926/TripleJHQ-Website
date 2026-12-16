@@ -600,11 +600,12 @@
     // What "A" acts on: a bookmark (remove), a recipe (toggle), or an ingredient (toggle).
     const el = state.hoverEl;
     if (el && el.dataset.bm != null) return { remove: Number(el.dataset.bm), el };
+    // An item under the mouse wins, even inside a recipe, like JEI.
+    if (state.hovered != null) return { bm: { kind: 'item', ing: state.hovered }, el };
     if (state.hoverRecipe) {
       const r = state.hoverRecipe;
-      return { bm: { kind: 'recipe', cat: r._cat, r: r._r }, el: el && el.dataset.ing != null ? el : r };
+      return { bm: { kind: 'recipe', cat: r._cat, r: r._r }, el: r };
     }
-    if (state.hovered != null) return { bm: { kind: 'item', ing: state.hovered }, el };
     return null;
   }
 
@@ -798,7 +799,7 @@
     const btn = document.createElement('button');
     btn.className = 'bm-btn';
     btn.dataset.act = 'bm-recipe';
-    btn.dataset.tip = 'Bookmark this recipe\nor hover it and press A';
+    btn.dataset.tip = 'Bookmark this recipe\nor press A over an empty part of it';
     btn.textContent = '★';
     el.appendChild(btn);
     return el;
